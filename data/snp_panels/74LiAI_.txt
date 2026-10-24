@@ -1,0 +1,2872 @@
+"POP_UID"	"SAMPLE_NAME"	"NUMBER_CHROMOSOMES"	"RS_NUMBER"	"PHENOTYPE"	"FREQZERO"
+"PO000017I"	"Adygei"	108	"rs10496971"	"GG"	0.0168
+"PO000017I"	"Adygei"	108	"rs10496971"	"GT"	0.2256
+"PO000017I"	"Adygei"	108	"rs10496971"	"TT"	0.7576
+"PO000098R"	"African American"	182	"rs10496971"	"GG"	0.00912
+"PO000098R"	"African American"	182	"rs10496971"	"GT"	0.1728
+"PO000098R"	"African American"	182	"rs10496971"	"TT"	0.8181
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs10496971"	"GG"	0.003249
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs10496971"	"GT"	0.1075
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs10496971"	"TT"	0.8892
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs10496971"	"GG"	0.004624
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs10496971"	"GT"	0.1268
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs10496971"	"TT"	0.8686
+"PO000002C"	"Ami, males"	80	"rs10496971"	"GG"	0.6602
+"PO000002C"	"Ami, males"	80	"rs10496971"	"GT"	0.3047
+"PO000002C"	"Ami, males"	80	"rs10496971"	"TT"	0.03516
+"PO000033G"	"Arizona Pima"	104	"rs10496971"	"GG"	0.2215
+"PO000033G"	"Arizona Pima"	104	"rs10496971"	"GT"	0.4983
+"PO000033G"	"Arizona Pima"	104	"rs10496971"	"TT"	0.2803
+"PO000038L"	"Ashkenazi Jews"	166	"rs10496971"	"GG"	0.004844
+"PO000038L"	"Ashkenazi Jews"	166	"rs10496971"	"GT"	0.1295
+"PO000038L"	"Ashkenazi Jews"	166	"rs10496971"	"TT"	0.8656
+"PO000021D"	"Atayal"	84	"rs10496971"	"GG"	0.8845
+"PO000021D"	"Atayal"	84	"rs10496971"	"GT"	0.1119
+"PO000021D"	"Atayal"	84	"rs10496971"	"TT"	0.00354
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs10496971"	"GG"	0.156
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs10496971"	"GT"	0.478
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs10496971"	"TT"	0.366
+"PO000005F"	"Biaka Pygmies"	140	"rs10496971"	"GG"	0.001892
+"PO000005F"	"Biaka Pygmies"	140	"rs10496971"	"GT"	0.08322
+"PO000005F"	"Biaka Pygmies"	140	"rs10496971"	"TT"	0.9149
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs10496971"	"GG"	0.005929
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs10496971"	"GT"	0.1421
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs10496971"	"TT"	0.8519
+"PO000022E"	"Cambodian Americans"	52	"rs10496971"	"GG"	0.5317
+"PO000022E"	"Cambodian Americans"	52	"rs10496971"	"GT"	0.3949
+"PO000022E"	"Cambodian Americans"	52	"rs10496971"	"TT"	0.07333
+"PO000324J"	"Chagga"	90	"rs10496971"	"GG"	0.001109
+"PO000324J"	"Chagga"	90	"rs10496971"	"GT"	0.06438
+"PO000324J"	"Chagga"	90	"rs10496971"	"TT"	0.9345
+"PO000023F"	"Cheyenne, Southern"	112	"rs10496971"	"GG"	0.16
+"PO000023F"	"Cheyenne, Southern"	112	"rs10496971"	"GT"	0.48
+"PO000023F"	"Cheyenne, Southern"	112	"rs10496971"	"TT"	0.36
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs10496971"	"GG"	0.7208
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs10496971"	"GT"	0.2564
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs10496971"	"TT"	0.0228
+"PO000327M"	"Chuvash"	84	"rs10496971"	"GG"	0.02042
+"PO000327M"	"Chuvash"	84	"rs10496971"	"GT"	0.245
+"PO000327M"	"Chuvash"	84	"rs10496971"	"TT"	0.7346
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs10496971"	"GG"	0.05244
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs10496971"	"GT"	0.3531
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs10496971"	"TT"	0.5944
+"PO000007H"	"Danes"	102	"rs10496971"	"GG"	0.006147
+"PO000007H"	"Danes"	102	"rs10496971"	"GT"	0.1445
+"PO000007H"	"Danes"	102	"rs10496971"	"TT"	0.8493
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs10496971"	"GG"	0.005776
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs10496971"	"GT"	0.1404
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs10496971"	"TT"	0.8538
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs10496971"	"GG"	0.04787
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs10496971"	"GT"	0.3419
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs10496971"	"TT"	0.6103
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs10496971"	"GG"	0.003136
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs10496971"	"GT"	0.1057
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs10496971"	"TT"	0.8911
+"PO000018J"	"Finns"	72	"rs10496971"	"GG"	0.005098
+"PO000018J"	"Finns"	72	"rs10496971"	"GT"	0.1326
+"PO000018J"	"Finns"	72	"rs10496971"	"TT"	0.8623
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs10496971"	"GG"	0.01124
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs10496971"	"GT"	0.1895
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs10496971"	"TT"	0.7992
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs10496971"	"GG"	0.1122
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs10496971"	"GT"	0.4456
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs10496971"	"TT"	0.4422
+"PO000003D"	"Hakka, males"	86	"rs10496971"	"GG"	0.6877
+"PO000003D"	"Hakka, males"	86	"rs10496971"	"GT"	0.2831
+"PO000003D"	"Hakka, males"	86	"rs10496971"	"TT"	0.02914
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs10496971"	"GG"	0.6872
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs10496971"	"GT"	0.2835
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs10496971"	"TT"	0.02924
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs10496971"	"GG"	0.552
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs10496971"	"GT"	0.3819
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs10496971"	"TT"	0.06605
+"PO000097Q"	"Hausa"	78	"rs10496971"	"GG"	0.008046
+"PO000097Q"	"Hausa"	78	"rs10496971"	"GT"	0.1633
+"PO000097Q"	"Hausa"	78	"rs10496971"	"TT"	0.8286
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs10496971"	"GG"	0.002209
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs10496971"	"GT"	0.08958
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs10496971"	"TT"	0.9082
+"PO000096P"	"Ibo"	96	"rs10496971"	"GG"	0.002714
+"PO000096P"	"Ibo"	96	"rs10496971"	"GT"	0.09877
+"PO000096P"	"Ibo"	96	"rs10496971"	"TT"	0.8985
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs10496971"	"GG"	0.1142
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs10496971"	"GT"	0.4475
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs10496971"	"TT"	0.4382
+"PO000057M"	"Irish"	232	"rs10496971"	"GG"	0.003249
+"PO000057M"	"Irish"	232	"rs10496971"	"GT"	0.1075
+"PO000057M"	"Irish"	232	"rs10496971"	"TT"	0.8892
+"PO000010B"	"Japanese"	112	"rs10496971"	"GG"	0.5122
+"PO000010B"	"Japanese"	112	"rs10496971"	"GT"	0.4069
+"PO000010B"	"Japanese"	112	"rs10496971"	"TT"	0.08083
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs10496971"	"GG"	0.6068
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs10496971"	"GT"	0.3443
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs10496971"	"TT"	0.04884
+"PO000028K"	"Karitiana"	114	"rs10496971"	"GG"	0.0119
+"PO000028K"	"Karitiana"	114	"rs10496971"	"GT"	0.1944
+"PO000028K"	"Karitiana"	114	"rs10496971"	"TT"	0.7937
+"PO000325K"	"Khanty"	100	"rs10496971"	"GG"	0.0841
+"PO000325K"	"Khanty"	100	"rs10496971"	"GT"	0.4118
+"PO000325K"	"Khanty"	100	"rs10496971"	"TT"	0.5041
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs10496971"	"GG"	0.5975
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs10496971"	"GT"	0.3509
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs10496971"	"TT"	0.05153
+"PO000326L"	"Komi-Zyrian"	94	"rs10496971"	"GG"	0.01132
+"PO000326L"	"Komi-Zyrian"	94	"rs10496971"	"GT"	0.1902
+"PO000326L"	"Komi-Zyrian"	94	"rs10496971"	"TT"	0.7985
+"PO000030D"	"Korean"	132	"rs10496971"	"GG"	0.4695
+"PO000030D"	"Korean"	132	"rs10496971"	"GT"	0.4314
+"PO000030D"	"Korean"	132	"rs10496971"	"TT"	0.0991
+"PO000671O"	"Lao Long"	238	"rs10496971"	"GG"	0.7418
+"PO000671O"	"Lao Long"	238	"rs10496971"	"GT"	0.2389
+"PO000671O"	"Lao Long"	238	"rs10496971"	"TT"	0.01924
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs10496971"	"GG"	0.003721
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs10496971"	"GT"	0.1146
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs10496971"	"TT"	0.8817
+"PO000456P"	"Masai"	44	"rs10496971"	"GG"	0.0025
+"PO000456P"	"Masai"	44	"rs10496971"	"GT"	0.095
+"PO000456P"	"Masai"	44	"rs10496971"	"TT"	0.9025
+"PO000013E"	"Maya, Yucatec"	106	"rs10496971"	"GG"	0.3576
+"PO000013E"	"Maya, Yucatec"	106	"rs10496971"	"GT"	0.4808
+"PO000013E"	"Maya, Yucatec"	106	"rs10496971"	"TT"	0.1616
+"PO000006G"	"Mbuti Pygmies"	78	"rs10496971"	"GG"	0.004109
+"PO000006G"	"Mbuti Pygmies"	78	"rs10496971"	"GT"	0.12
+"PO000006G"	"Mbuti Pygmies"	78	"rs10496971"	"TT"	0.8759
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs10496971"	"GG"	0.005776
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs10496971"	"GT"	0.1404
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs10496971"	"TT"	0.8538
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs10496971"	"GG"	0.1024
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs10496971"	"GT"	0.4352
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs10496971"	"TT"	0.4624
+"PO000063J"	"Micronesia, unrelated"	78	"rs10496971"	"GG"	0.2363
+"PO000063J"	"Micronesia, unrelated"	78	"rs10496971"	"GT"	0.4996
+"PO000063J"	"Micronesia, unrelated"	78	"rs10496971"	"TT"	0.2641
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs10496971"	"GG"	0.008538
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs10496971"	"GT"	0.1677
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs10496971"	"TT"	0.8237
+"PO000012D"	"Nasioi speakers"	48	"rs10496971"	"GG"	0.484
+"PO000012D"	"Nasioi speakers"	48	"rs10496971"	"GT"	0.4234
+"PO000012D"	"Nasioi speakers"	48	"rs10496971"	"TT"	0.0926
+"PO000069P"	"Peruvian Quechuan"	46	"rs10496971"	"GG"	0.25
+"PO000069P"	"Peruvian Quechuan"	46	"rs10496971"	"GT"	0.5
+"PO000069P"	"Peruvian Quechuan"	46	"rs10496971"	"TT"	0.25
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs10496971"	"GG"	0.16
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs10496971"	"GT"	0.48
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs10496971"	"TT"	0.36
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs10496971"	"GG"	0.0222
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs10496971"	"GT"	0.2536
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs10496971"	"TT"	0.7242
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs10496971"	"GG"	0.0912
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs10496971"	"GT"	0.4216
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs10496971"	"TT"	0.4872
+"PO000019K"	"Russians"	96	"rs10496971"	"GG"	0.01833
+"PO000019K"	"Russians"	96	"rs10496971"	"GT"	0.2341
+"PO000019K"	"Russians"	96	"rs10496971"	"TT"	0.7475
+"PO000019K"	"Russians, Archangel'sk"	68	"rs10496971"	"GG"	0.0009181
+"PO000019K"	"Russians, Archangel'sk"	68	"rs10496971"	"GT"	0.05876
+"PO000019K"	"Russians, Archangel'sk"	68	"rs10496971"	"TT"	0.9403
+"PO000095O"	"Samaritans"	82	"rs10496971"	"GG"	0.0001417
+"PO000095O"	"Samaritans"	82	"rs10496971"	"GT"	0.02381
+"PO000095O"	"Samaritans"	82	"rs10496971"	"TT"	1
+"PO000009J"	"San Francisco Chinese"	124	"rs10496971"	"GG"	0.6655
+"PO000009J"	"San Francisco Chinese"	124	"rs10496971"	"GT"	0.3005
+"PO000009J"	"San Francisco Chinese"	124	"rs10496971"	"TT"	0.03393
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs10496971"	"GG"	0.105
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs10496971"	"GT"	0.438
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs10496971"	"TT"	0.457
+"PO000014F"	"Surui, Rondonia"	100	"rs10496971"	"GG"	0.4153
+"PO000014F"	"Surui, Rondonia"	100	"rs10496971"	"GT"	0.4583
+"PO000014F"	"Surui, Rondonia"	100	"rs10496971"	"TT"	0.1265
+"PO000009J"	"Taiwanese Han"	100	"rs10496971"	"GG"	0.6561
+"PO000009J"	"Taiwanese Han"	100	"rs10496971"	"GT"	0.3078
+"PO000009J"	"Taiwanese Han"	100	"rs10496971"	"TT"	0.0361
+"PO000027J"	"Ticuna, Related"	134	"rs10496971"	"GG"	0.1923
+"PO000027J"	"Ticuna, Related"	134	"rs10496971"	"GT"	0.4924
+"PO000027J"	"Ticuna, Related"	134	"rs10496971"	"TT"	0.3153
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs10496971"	"GG"	0.0049
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs10496971"	"GT"	0.1302
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs10496971"	"TT"	0.8649
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs10496971"	"GG"	0.006561
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs10496971"	"GT"	0.1489
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs10496971"	"TT"	0.8446
+"PO000011C"	"Yakut"	102	"rs10496971"	"GG"	0.1696
+"PO000011C"	"Yakut"	102	"rs10496971"	"GT"	0.4844
+"PO000011C"	"Yakut"	102	"rs10496971"	"TT"	0.346
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs10496971"	"GG"	0.008649
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs10496971"	"GT"	0.1687
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs10496971"	"TT"	0.8226
+"PO000036J"	"Yoruba"	156	"rs10496971"	"GG"	0.00207
+"PO000036J"	"Yoruba"	156	"rs10496971"	"GT"	0.08686
+"PO000036J"	"Yoruba"	156	"rs10496971"	"TT"	0.9111
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs10496971"	"GG"	0.002601
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs10496971"	"GT"	0.0968
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs10496971"	"TT"	0.9006
+"PO000017I"	"Adygei"	108	"rs12913832"	"AA"	0.5198
+"PO000017I"	"Adygei"	108	"rs12913832"	"AG"	0.4023
+"PO000017I"	"Adygei"	108	"rs12913832"	"GG"	0.07784
+"PO000098R"	"African American"	182	"rs12913832"	"AA"	0.743
+"PO000098R"	"African American"	182	"rs12913832"	"AG"	0.2379
+"PO000098R"	"African American"	182	"rs12913832"	"GG"	0.01904
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs12913832"	"AA"	0.7656
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs12913832"	"AG"	0.2725
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs12913832"	"GG"	0.02425
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs12913832"	"AA"	0.8501
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs12913832"	"AG"	0.1438
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs12913832"	"GG"	0.006084
+"PO000002C"	"Ami, males"	80	"rs12913832"	"AA"	1
+"PO000002C"	"Ami, males"	80	"rs12913832"	"AG"	0.02439
+"PO000002C"	"Ami, males"	80	"rs12913832"	"GG"	0.0001487
+"PO000033G"	"Arizona Pima"	104	"rs12913832"	"AA"	1
+"PO000033G"	"Arizona Pima"	104	"rs12913832"	"AG"	0.01887
+"PO000033G"	"Arizona Pima"	104	"rs12913832"	"GG"	0.000089
+"PO000038L"	"Ashkenazi Jews"	166	"rs12913832"	"AA"	0.1849
+"PO000038L"	"Ashkenazi Jews"	166	"rs12913832"	"AG"	0.4902
+"PO000038L"	"Ashkenazi Jews"	166	"rs12913832"	"GG"	0.3249
+"PO000021D"	"Atayal"	84	"rs12913832"	"AA"	1
+"PO000021D"	"Atayal"	84	"rs12913832"	"AG"	0.02326
+"PO000021D"	"Atayal"	84	"rs12913832"	"GG"	0.0001352
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs12913832"	"AA"	0.8118
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs12913832"	"AG"	0.1784
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs12913832"	"GG"	0.009801
+"PO000005F"	"Biaka Pygmies"	140	"rs12913832"	"AA"	1
+"PO000005F"	"Biaka Pygmies"	140	"rs12913832"	"AG"	0.01408
+"PO000005F"	"Biaka Pygmies"	140	"rs12913832"	"GG"	0.00004959
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs12913832"	"AA"	0.03276
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs12913832"	"AG"	0.2965
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs12913832"	"GG"	0.6708
+"PO000022E"	"Cambodian Americans"	52	"rs12913832"	"AA"	0.9565
+"PO000022E"	"Cambodian Americans"	52	"rs12913832"	"AG"	0.04303
+"PO000022E"	"Cambodian Americans"	52	"rs12913832"	"GG"	0.000484
+"PO000324J"	"Chagga"	90	"rs12913832"	"AA"	1
+"PO000324J"	"Chagga"	90	"rs12913832"	"AG"	0.02174
+"PO000324J"	"Chagga"	90	"rs12913832"	"GG"	0.0001181
+"PO000023F"	"Cheyenne, Southern"	112	"rs12913832"	"AA"	0.9111
+"PO000023F"	"Cheyenne, Southern"	112	"rs12913832"	"AG"	0.08686
+"PO000023F"	"Cheyenne, Southern"	112	"rs12913832"	"GG"	0.00207
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs12913832"	"AA"	1
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs12913832"	"AG"	0.01064
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs12913832"	"GG"	0.00002829
+"PO000327M"	"Chuvash"	84	"rs12913832"	"AA"	0.06554
+"PO000327M"	"Chuvash"	84	"rs12913832"	"AG"	0.3809
+"PO000327M"	"Chuvash"	84	"rs12913832"	"GG"	0.5535
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs12913832"	"AA"	0.5388
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs12913832"	"AG"	0.3905
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs12913832"	"GG"	0.07076
+"PO000007H"	"Danes"	102	"rs12913832"	"AA"	0.0169
+"PO000007H"	"Danes"	102	"rs12913832"	"AG"	0.2262
+"PO000007H"	"Danes"	102	"rs12913832"	"GG"	0.7569
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs12913832"	"AA"	1
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs12913832"	"AG"	0.01
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs12913832"	"GG"	0.000025
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs12913832"	"AA"	0.8911
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs12913832"	"AG"	0.1057
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs12913832"	"GG"	0.003136
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs12913832"	"AA"	0.008281
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs12913832"	"AG"	0.1654
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs12913832"	"GG"	0.8263
+"PO000018J"	"Finns"	72	"rs12913832"	"AA"	0.0231
+"PO000018J"	"Finns"	72	"rs12913832"	"AG"	0.2578
+"PO000018J"	"Finns"	72	"rs12913832"	"GG"	0.7191
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs12913832"	"AA"	0.9565
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs12913832"	"AG"	0.04303
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs12913832"	"GG"	0.000484
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs12913832"	"AA"	0.8409
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs12913832"	"AG"	0.1522
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs12913832"	"GG"	0.006889
+"PO000003D"	"Hakka, males"	86	"rs12913832"	"AA"	1
+"PO000003D"	"Hakka, males"	86	"rs12913832"	"AG"	0.02273
+"PO000003D"	"Hakka, males"	86	"rs12913832"	"GG"	0.0001291
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs12913832"	"AA"	0.9801
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs12913832"	"AG"	0.0198
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs12913832"	"GG"	0.0001
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs12913832"	"AA"	1
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs12913832"	"AG"	0.009615
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs12913832"	"GG"	0.00002311
+"PO000097Q"	"Hausa"	78	"rs12913832"	"AA"	1
+"PO000097Q"	"Hausa"	78	"rs12913832"	"AG"	0.025
+"PO000097Q"	"Hausa"	78	"rs12913832"	"GG"	0.0001563
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs12913832"	"AA"	0.4597
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs12913832"	"AG"	0.4366
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs12913832"	"GG"	0.1037
+"PO000096P"	"Ibo"	96	"rs12913832"	"AA"	1
+"PO000096P"	"Ibo"	96	"rs12913832"	"AG"	0.02041
+"PO000096P"	"Ibo"	96	"rs12913832"	"GG"	0.0001041
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs12913832"	"AA"	0.9044
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs12913832"	"AG"	0.0932
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs12913832"	"GG"	0.002401
+"PO000057M"	"Irish"	232	"rs12913832"	"AA"	0.04162
+"PO000057M"	"Irish"	232	"rs12913832"	"AG"	0.3248
+"PO000057M"	"Irish"	232	"rs12913832"	"GG"	0.6336
+"PO000010B"	"Japanese"	112	"rs12913832"	"AA"	1
+"PO000010B"	"Japanese"	112	"rs12913832"	"AG"	0.01754
+"PO000010B"	"Japanese"	112	"rs12913832"	"GG"	0.00007695
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs12913832"	"AA"	1
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs12913832"	"AG"	0.009524
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs12913832"	"GG"	0.00002268
+"PO000028K"	"Karitiana"	114	"rs12913832"	"AA"	0.5558
+"PO000028K"	"Karitiana"	114	"rs12913832"	"AG"	0.3795
+"PO000028K"	"Karitiana"	114	"rs12913832"	"GG"	0.06477
+"PO000325K"	"Khanty"	100	"rs12913832"	"AA"	0.3147
+"PO000325K"	"Khanty"	100	"rs12913832"	"AG"	0.4926
+"PO000325K"	"Khanty"	100	"rs12913832"	"GG"	0.1927
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs12913832"	"AA"	1
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs12913832"	"AG"	0.009804
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs12913832"	"GG"	0.00002403
+"PO000326L"	"Komi-Zyrian"	94	"rs12913832"	"AA"	0.04202
+"PO000326L"	"Komi-Zyrian"	94	"rs12913832"	"AG"	0.326
+"PO000326L"	"Komi-Zyrian"	94	"rs12913832"	"GG"	0.632
+"PO000030D"	"Korean"	132	"rs12913832"	"AA"	1
+"PO000030D"	"Korean"	132	"rs12913832"	"AG"	0.01493
+"PO000030D"	"Korean"	132	"rs12913832"	"GG"	0.00005569
+"PO000671O"	"Lao Long"	238	"rs12913832"	"AA"	1
+"PO000671O"	"Lao Long"	238	"rs12913832"	"AG"	0.008333
+"PO000671O"	"Lao Long"	238	"rs12913832"	"GG"	0.00001736
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs12913832"	"AA"	1
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs12913832"	"AG"	0.01
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs12913832"	"GG"	0.000025
+"PO000456P"	"Masai"	44	"rs12913832"	"AA"	0.9487
+"PO000456P"	"Masai"	44	"rs12913832"	"AG"	0.05065
+"PO000456P"	"Masai"	44	"rs12913832"	"GG"	0.000676
+"PO000013E"	"Maya, Yucatec"	106	"rs12913832"	"AA"	0.863
+"PO000013E"	"Maya, Yucatec"	106	"rs12913832"	"AG"	0.1319
+"PO000013E"	"Maya, Yucatec"	106	"rs12913832"	"GG"	0.005041
+"PO000006G"	"Mbuti Pygmies"	78	"rs12913832"	"AA"	1
+"PO000006G"	"Mbuti Pygmies"	78	"rs12913832"	"AG"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs12913832"	"GG"	0.0001563
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs12913832"	"AA"	1
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs12913832"	"AG"	0.01163
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs12913832"	"GG"	0.0000338
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs12913832"	"AA"	0.6944
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs12913832"	"AG"	0.3
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs12913832"	"GG"	0.0324
+"PO000063J"	"Micronesia, unrelated"	78	"rs12913832"	"AA"	1
+"PO000063J"	"Micronesia, unrelated"	78	"rs12913832"	"AG"	0.025
+"PO000063J"	"Micronesia, unrelated"	78	"rs12913832"	"GG"	0.0001563
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs12913832"	"AA"	0.0557
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs12913832"	"AG"	0.3606
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs12913832"	"GG"	0.5837
+"PO000012D"	"Nasioi speakers"	48	"rs12913832"	"AA"	1
+"PO000012D"	"Nasioi speakers"	48	"rs12913832"	"AG"	0.04
+"PO000012D"	"Nasioi speakers"	48	"rs12913832"	"GG"	0.0004
+"PO000069P"	"Peruvian Quechuan"	46	"rs12913832"	"AA"	0.863
+"PO000069P"	"Peruvian Quechuan"	46	"rs12913832"	"AG"	0.1319
+"PO000069P"	"Peruvian Quechuan"	46	"rs12913832"	"GG"	0.005041
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs12913832"	"AA"	0.7885
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs12913832"	"AG"	0.1989
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs12913832"	"GG"	0.01254
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs12913832"	"AA"	0.5914
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs12913832"	"AG"	0.3076
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs12913832"	"GG"	0.04
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs12913832"	"AA"	0.8118
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs12913832"	"AG"	0.1784
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs12913832"	"GG"	0.009801
+"PO000019K"	"Russians"	96	"rs12913832"	"AA"	0.03028
+"PO000019K"	"Russians"	96	"rs12913832"	"AG"	0.2874
+"PO000019K"	"Russians"	96	"rs12913832"	"GG"	0.6823
+"PO000019K"	"Russians, Archangel'sk"	68	"rs12913832"	"AA"	0.006084
+"PO000019K"	"Russians, Archangel'sk"	68	"rs12913832"	"AG"	0.1438
+"PO000019K"	"Russians, Archangel'sk"	68	"rs12913832"	"GG"	0.8501
+"PO000095O"	"Samaritans"	82	"rs12913832"	"AA"	0.2632
+"PO000095O"	"Samaritans"	82	"rs12913832"	"AG"	0.4997
+"PO000095O"	"Samaritans"	82	"rs12913832"	"GG"	0.2372
+"PO000009J"	"San Francisco Chinese"	124	"rs12913832"	"AA"	1
+"PO000009J"	"San Francisco Chinese"	124	"rs12913832"	"AG"	0.01587
+"PO000009J"	"San Francisco Chinese"	124	"rs12913832"	"GG"	0.00006299
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs12913832"	"AA"	0.9428
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs12913832"	"AG"	0.05632
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs12913832"	"GG"	0.000841
+"PO000014F"	"Surui, Rondonia"	100	"rs12913832"	"AA"	0.714
+"PO000014F"	"Surui, Rondonia"	100	"rs12913832"	"AG"	0.262
+"PO000014F"	"Surui, Rondonia"	100	"rs12913832"	"GG"	0.02403
+"PO000009J"	"Taiwanese Han"	100	"rs12913832"	"AA"	1
+"PO000009J"	"Taiwanese Han"	100	"rs12913832"	"AG"	0.01961
+"PO000009J"	"Taiwanese Han"	100	"rs12913832"	"GG"	0.00009612
+"PO000027J"	"Ticuna, Related"	134	"rs12913832"	"AA"	1
+"PO000027J"	"Ticuna, Related"	134	"rs12913832"	"AG"	0.01471
+"PO000027J"	"Ticuna, Related"	134	"rs12913832"	"GG"	0.00005407
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs12913832"	"AA"	0.3265
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs12913832"	"AG"	0.4811
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs12913832"	"GG"	0.1772
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs12913832"	"AA"	0.05382
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs12913832"	"AG"	0.3564
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs12913832"	"GG"	0.5898
+"PO000011C"	"Yakut"	102	"rs12913832"	"AA"	0.8281
+"PO000011C"	"Yakut"	102	"rs12913832"	"AG"	0.1638
+"PO000011C"	"Yakut"	102	"rs12913832"	"GG"	0.0081
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs12913832"	"AA"	0.7022
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs12913832"	"AG"	0.2715
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs12913832"	"GG"	0.02624
+"PO000036J"	"Yoruba"	156	"rs12913832"	"AA"	1
+"PO000036J"	"Yoruba"	156	"rs12913832"	"AG"	0.01266
+"PO000036J"	"Yoruba"	156	"rs12913832"	"GG"	0.00004006
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs12913832"	"AA"	1
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs12913832"	"AG"	0.009174
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs12913832"	"GG"	0.00002104
+"PO000017I"	"Adygei"	108	"rs1426654"	"AA"	0.9624
+"PO000017I"	"Adygei"	108	"rs1426654"	"AG"	0.03728
+"PO000017I"	"Adygei"	108	"rs1426654"	"GG"	0.000361
+"PO000098R"	"African American"	182	"rs1426654"	"AA"	0.05429
+"PO000098R"	"African American"	182	"rs1426654"	"AG"	0.3574
+"PO000098R"	"African American"	182	"rs1426654"	"GG"	0.5883
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs1426654"	"AA"	0.0434
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs1426654"	"AG"	0.3299
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs1426654"	"GG"	0.6267
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs1426654"	"AA"	0.01082
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs1426654"	"AG"	0.1864
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs1426654"	"GG"	0.8028
+"PO000002C"	"Ami, males"	80	"rs1426654"	"AA"	0.0001487
+"PO000002C"	"Ami, males"	80	"rs1426654"	"AG"	0.02439
+"PO000002C"	"Ami, males"	80	"rs1426654"	"GG"	1
+"PO000033G"	"Arizona Pima"	104	"rs1426654"	"AA"	0.0001
+"PO000033G"	"Arizona Pima"	104	"rs1426654"	"AG"	0.0198
+"PO000033G"	"Arizona Pima"	104	"rs1426654"	"GG"	0.9801
+"PO000038L"	"Ashkenazi Jews"	166	"rs1426654"	"AA"	1
+"PO000038L"	"Ashkenazi Jews"	166	"rs1426654"	"AG"	0.0119
+"PO000038L"	"Ashkenazi Jews"	166	"rs1426654"	"GG"	0.00003543
+"PO000021D"	"Atayal"	84	"rs1426654"	"AA"	0.0001352
+"PO000021D"	"Atayal"	84	"rs1426654"	"AG"	0.02326
+"PO000021D"	"Atayal"	84	"rs1426654"	"GG"	1
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs1426654"	"AA"	0.2862
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs1426654"	"AG"	0.4976
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs1426654"	"GG"	0.2162
+"PO000005F"	"Biaka Pygmies"	140	"rs1426654"	"AA"	0.000049
+"PO000005F"	"Biaka Pygmies"	140	"rs1426654"	"AG"	0.0139
+"PO000005F"	"Biaka Pygmies"	140	"rs1426654"	"GG"	0.986
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs1426654"	"AA"	1
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs1426654"	"AG"	0.01087
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs1426654"	"GG"	0.00002954
+"PO000022E"	"Cambodian Americans"	52	"rs1426654"	"AA"	0.004225
+"PO000022E"	"Cambodian Americans"	52	"rs1426654"	"AG"	0.1216
+"PO000022E"	"Cambodian Americans"	52	"rs1426654"	"GG"	0.8742
+"PO000324J"	"Chagga"	90	"rs1426654"	"AA"	0.07453
+"PO000324J"	"Chagga"	90	"rs1426654"	"AG"	0.3969
+"PO000324J"	"Chagga"	90	"rs1426654"	"GG"	0.5285
+"PO000023F"	"Cheyenne, Southern"	112	"rs1426654"	"AA"	0.001989
+"PO000023F"	"Cheyenne, Southern"	112	"rs1426654"	"AG"	0.08522
+"PO000023F"	"Cheyenne, Southern"	112	"rs1426654"	"GG"	0.9128
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs1426654"	"AA"	0.00002829
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs1426654"	"AG"	0.01064
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs1426654"	"GG"	1
+"PO000327M"	"Chuvash"	84	"rs1426654"	"AA"	0.8593
+"PO000327M"	"Chuvash"	84	"rs1426654"	"AG"	0.1353
+"PO000327M"	"Chuvash"	84	"rs1426654"	"GG"	0.005329
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs1426654"	"AA"	0.5256
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs1426654"	"AG"	0.4089
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs1426654"	"GG"	0.07952
+"PO000007H"	"Danes"	102	"rs1426654"	"AA"	0.9604
+"PO000007H"	"Danes"	102	"rs1426654"	"AG"	0.0392
+"PO000007H"	"Danes"	102	"rs1426654"	"GG"	0.0004
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs1426654"	"AA"	0.000625
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs1426654"	"AG"	0.04875
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs1426654"	"GG"	0.9506
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs1426654"	"AA"	0.3091
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs1426654"	"AG"	0.4937
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs1426654"	"GG"	0.1971
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs1426654"	"AA"	0.9786
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs1426654"	"AG"	0.02127
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs1426654"	"GG"	0.0001156
+"PO000018J"	"Finns"	72	"rs1426654"	"AA"	0.912
+"PO000018J"	"Finns"	72	"rs1426654"	"AG"	0.08595
+"PO000018J"	"Finns"	72	"rs1426654"	"GG"	0.002025
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs1426654"	"AA"	0.005625
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs1426654"	"AG"	0.1388
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs1426654"	"GG"	0.8556
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs1426654"	"AA"	0.9044
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs1426654"	"AG"	0.0932
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs1426654"	"GG"	0.002401
+"PO000003D"	"Hakka, males"	86	"rs1426654"	"AA"	0.000169
+"PO000003D"	"Hakka, males"	86	"rs1426654"	"AG"	0.02566
+"PO000003D"	"Hakka, males"	86	"rs1426654"	"GG"	0.9742
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs1426654"	"AA"	0.000225
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs1426654"	"AG"	0.0288
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs1426654"	"GG"	0.9216
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs1426654"	"AA"	0.0006643
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs1426654"	"AG"	0.05022
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs1426654"	"GG"	0.9491
+"PO000097Q"	"Hausa"	78	"rs1426654"	"AA"	0.01102
+"PO000097Q"	"Hausa"	78	"rs1426654"	"AG"	0.188
+"PO000097Q"	"Hausa"	78	"rs1426654"	"GG"	0.801
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs1426654"	"AA"	1
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs1426654"	"AG"	0.009259
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs1426654"	"GG"	0.00002143
+"PO000096P"	"Ibo"	96	"rs1426654"	"AA"	0.001849
+"PO000096P"	"Ibo"	96	"rs1426654"	"AG"	0.0823
+"PO000096P"	"Ibo"	96	"rs1426654"	"GG"	0.9158
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs1426654"	"AA"	0.4251
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs1426654"	"AG"	0.4538
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs1426654"	"GG"	0.1211
+"PO000057M"	"Irish"	232	"rs1426654"	"AA"	1
+"PO000057M"	"Irish"	232	"rs1426654"	"AG"	0.008547
+"PO000057M"	"Irish"	232	"rs1426654"	"GG"	0.00001826
+"PO000010B"	"Japanese"	112	"rs1426654"	"AA"	0.00007695
+"PO000010B"	"Japanese"	112	"rs1426654"	"AG"	0.01754
+"PO000010B"	"Japanese"	112	"rs1426654"	"GG"	1
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs1426654"	"AA"	0.000025
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs1426654"	"AG"	0.01
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs1426654"	"GG"	1
+"PO000028K"	"Karitiana"	114	"rs1426654"	"AA"	0.00007432
+"PO000028K"	"Karitiana"	114	"rs1426654"	"AG"	0.01724
+"PO000028K"	"Karitiana"	114	"rs1426654"	"GG"	1
+"PO000325K"	"Khanty"	100	"rs1426654"	"AA"	0.6432
+"PO000325K"	"Khanty"	100	"rs1426654"	"AG"	0.3176
+"PO000325K"	"Khanty"	100	"rs1426654"	"GG"	0.0392
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs1426654"	"AA"	0.000025
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs1426654"	"AG"	0.00995
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs1426654"	"GG"	0.99
+"PO000326L"	"Komi-Zyrian"	94	"rs1426654"	"AA"	0.8299
+"PO000326L"	"Komi-Zyrian"	94	"rs1426654"	"AG"	0.1622
+"PO000326L"	"Komi-Zyrian"	94	"rs1426654"	"GG"	0.007921
+"PO000030D"	"Korean"	132	"rs1426654"	"AA"	0.00005569
+"PO000030D"	"Korean"	132	"rs1426654"	"AG"	0.01493
+"PO000030D"	"Korean"	132	"rs1426654"	"GG"	1
+"PO000671O"	"Lao Long"	238	"rs1426654"	"AA"	0.0009
+"PO000671O"	"Lao Long"	238	"rs1426654"	"AG"	0.0582
+"PO000671O"	"Lao Long"	238	"rs1426654"	"GG"	0.9409
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs1426654"	"AA"	0.005776
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs1426654"	"AG"	0.1418
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs1426654"	"GG"	0.8705
+"PO000456P"	"Masai"	44	"rs1426654"	"AA"	0.06917
+"PO000456P"	"Masai"	44	"rs1426654"	"AG"	0.3877
+"PO000456P"	"Masai"	44	"rs1426654"	"GG"	0.5432
+"PO000013E"	"Maya, Yucatec"	106	"rs1426654"	"AA"	0.0169
+"PO000013E"	"Maya, Yucatec"	106	"rs1426654"	"AG"	0.2262
+"PO000013E"	"Maya, Yucatec"	106	"rs1426654"	"GG"	0.7569
+"PO000006G"	"Mbuti Pygmies"	78	"rs1426654"	"AA"	0.0001563
+"PO000006G"	"Mbuti Pygmies"	78	"rs1426654"	"AG"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs1426654"	"GG"	1
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs1426654"	"AA"	0.007744
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs1426654"	"AG"	0.1605
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs1426654"	"GG"	0.8317
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs1426654"	"AA"	0.2654
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs1426654"	"AG"	0.4995
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs1426654"	"GG"	0.2351
+"PO000063J"	"Micronesia, unrelated"	78	"rs1426654"	"AA"	0.003721
+"PO000063J"	"Micronesia, unrelated"	78	"rs1426654"	"AG"	0.1146
+"PO000063J"	"Micronesia, unrelated"	78	"rs1426654"	"GG"	0.8817
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs1426654"	"AA"	1
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs1426654"	"AG"	0.01042
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs1426654"	"GG"	0.00002713
+"PO000012D"	"Nasioi speakers"	48	"rs1426654"	"AA"	0.0004
+"PO000012D"	"Nasioi speakers"	48	"rs1426654"	"AG"	0.04
+"PO000012D"	"Nasioi speakers"	48	"rs1426654"	"GG"	1
+"PO000069P"	"Peruvian Quechuan"	46	"rs1426654"	"AA"	0.01416
+"PO000069P"	"Peruvian Quechuan"	46	"rs1426654"	"AG"	0.2097
+"PO000069P"	"Peruvian Quechuan"	46	"rs1426654"	"GG"	0.7762
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs1426654"	"AA"	0.07952
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs1426654"	"AG"	0.405
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs1426654"	"GG"	0.5155
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs1426654"	"AA"	0.5914
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs1426654"	"AG"	0.3076
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs1426654"	"GG"	0.04
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs1426654"	"AA"	0.61
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs1426654"	"AG"	0.3421
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs1426654"	"GG"	0.04796
+"PO000019K"	"Russians"	96	"rs1426654"	"AA"	1
+"PO000019K"	"Russians"	96	"rs1426654"	"AG"	0.02041
+"PO000019K"	"Russians"	96	"rs1426654"	"GG"	0.0001041
+"PO000019K"	"Russians, Archangel'sk"	68	"rs1426654"	"AA"	1
+"PO000019K"	"Russians, Archangel'sk"	68	"rs1426654"	"AG"	0.02857
+"PO000019K"	"Russians, Archangel'sk"	68	"rs1426654"	"GG"	0.0002041
+"PO000095O"	"Samaritans"	82	"rs1426654"	"AA"	1
+"PO000095O"	"Samaritans"	82	"rs1426654"	"AG"	0.02381
+"PO000095O"	"Samaritans"	82	"rs1426654"	"GG"	0.0001417
+"PO000009J"	"San Francisco Chinese"	124	"rs1426654"	"AA"	0.000324
+"PO000009J"	"San Francisco Chinese"	124	"rs1426654"	"AG"	0.03535
+"PO000009J"	"San Francisco Chinese"	124	"rs1426654"	"GG"	0.9643
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs1426654"	"AA"	0.2352
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs1426654"	"AG"	0.4996
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs1426654"	"GG"	0.2652
+"PO000014F"	"Surui, Rondonia"	100	"rs1426654"	"AA"	0.000576
+"PO000014F"	"Surui, Rondonia"	100	"rs1426654"	"AG"	0.04685
+"PO000014F"	"Surui, Rondonia"	100	"rs1426654"	"GG"	0.9526
+"PO000009J"	"Taiwanese Han"	100	"rs1426654"	"AA"	0.000441
+"PO000009J"	"Taiwanese Han"	100	"rs1426654"	"AG"	0.04112
+"PO000009J"	"Taiwanese Han"	100	"rs1426654"	"GG"	0.9584
+"PO000027J"	"Ticuna, Related"	134	"rs1426654"	"AA"	0.002209
+"PO000027J"	"Ticuna, Related"	134	"rs1426654"	"AG"	0.08958
+"PO000027J"	"Ticuna, Related"	134	"rs1426654"	"GG"	0.9082
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs1426654"	"AA"	0.9892
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs1426654"	"AG"	0.01015
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs1426654"	"GG"	0.00002603
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs1426654"	"AA"	1
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs1426654"	"AG"	0.01
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs1426654"	"GG"	0.000025
+"PO000011C"	"Yakut"	102	"rs1426654"	"AA"	0.0441
+"PO000011C"	"Yakut"	102	"rs1426654"	"AG"	0.3318
+"PO000011C"	"Yakut"	102	"rs1426654"	"GG"	0.6241
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs1426654"	"AA"	0.9487
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs1426654"	"AG"	0.05065
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs1426654"	"GG"	0.000676
+"PO000036J"	"Yoruba"	156	"rs1426654"	"AA"	0.000169
+"PO000036J"	"Yoruba"	156	"rs1426654"	"AG"	0.02566
+"PO000036J"	"Yoruba"	156	"rs1426654"	"GG"	0.9742
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs1426654"	"AA"	0.0002905
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs1426654"	"AG"	0.03361
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs1426654"	"GG"	0.9722
+"PO000017I"	"Adygei"	108	"rs1572018"	"CC"	0.6131
+"PO000017I"	"Adygei"	108	"rs1572018"	"CT"	0.3398
+"PO000017I"	"Adygei"	108	"rs1572018"	"TT"	0.04709
+"PO000098R"	"African American"	182	"rs1572018"	"CC"	0.01716
+"PO000098R"	"African American"	182	"rs1572018"	"CT"	0.2277
+"PO000098R"	"African American"	182	"rs1572018"	"TT"	0.7552
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs1572018"	"CC"	0.04202
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs1572018"	"CT"	0.326
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs1572018"	"TT"	0.632
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs1572018"	"CC"	0.02592
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs1572018"	"CT"	0.2702
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs1572018"	"TT"	0.7039
+"PO000002C"	"Ami, males"	80	"rs1572018"	"CC"	0.05336
+"PO000002C"	"Ami, males"	80	"rs1572018"	"CT"	0.3553
+"PO000002C"	"Ami, males"	80	"rs1572018"	"TT"	0.5914
+"PO000033G"	"Arizona Pima"	104	"rs1572018"	"CC"	0.5999
+"PO000033G"	"Arizona Pima"	104	"rs1572018"	"CT"	0.3493
+"PO000033G"	"Arizona Pima"	104	"rs1572018"	"TT"	0.05085
+"PO000038L"	"Ashkenazi Jews"	166	"rs1572018"	"CC"	0.6989
+"PO000038L"	"Ashkenazi Jews"	166	"rs1572018"	"CT"	0.2742
+"PO000038L"	"Ashkenazi Jews"	166	"rs1572018"	"TT"	0.0269
+"PO000021D"	"Atayal"	84	"rs1572018"	"CC"	0.1806
+"PO000021D"	"Atayal"	84	"rs1572018"	"CT"	0.4887
+"PO000021D"	"Atayal"	84	"rs1572018"	"TT"	0.3306
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs1572018"	"CC"	0.4096
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs1572018"	"CT"	0.4608
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs1572018"	"TT"	0.1296
+"PO000005F"	"Biaka Pygmies"	140	"rs1572018"	"CC"	0.000196
+"PO000005F"	"Biaka Pygmies"	140	"rs1572018"	"CT"	0.02761
+"PO000005F"	"Biaka Pygmies"	140	"rs1572018"	"TT"	0.9722
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs1572018"	"CC"	0.7259
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs1572018"	"CT"	0.2522
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs1572018"	"TT"	0.0219
+"PO000022E"	"Cambodian Americans"	52	"rs1572018"	"CC"	0.1325
+"PO000022E"	"Cambodian Americans"	52	"rs1572018"	"CT"	0.463
+"PO000022E"	"Cambodian Americans"	52	"rs1572018"	"TT"	0.4045
+"PO000324J"	"Chagga"	90	"rs1572018"	"CC"	0.004624
+"PO000324J"	"Chagga"	90	"rs1572018"	"CT"	0.1268
+"PO000324J"	"Chagga"	90	"rs1572018"	"TT"	0.8686
+"PO000023F"	"Cheyenne, Southern"	112	"rs1572018"	"CC"	0.7813
+"PO000023F"	"Cheyenne, Southern"	112	"rs1572018"	"CT"	0.2052
+"PO000023F"	"Cheyenne, Southern"	112	"rs1572018"	"TT"	0.01348
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs1572018"	"CC"	0.06917
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs1572018"	"CT"	0.3877
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs1572018"	"TT"	0.5432
+"PO000327M"	"Chuvash"	84	"rs1572018"	"CC"	0.5535
+"PO000327M"	"Chuvash"	84	"rs1572018"	"CT"	0.3809
+"PO000327M"	"Chuvash"	84	"rs1572018"	"TT"	0.06554
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs1572018"	"CC"	0.679
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs1572018"	"CT"	0.29
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs1572018"	"TT"	0.03098
+"PO000007H"	"Danes"	102	"rs1572018"	"CC"	0.5476
+"PO000007H"	"Danes"	102	"rs1572018"	"CT"	0.3848
+"PO000007H"	"Danes"	102	"rs1572018"	"TT"	0.0676
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs1572018"	"CC"	0.0009
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs1572018"	"CT"	0.0582
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs1572018"	"TT"	0.9409
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs1572018"	"CC"	0.1204
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs1572018"	"CT"	0.4532
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs1572018"	"TT"	0.4264
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs1572018"	"CC"	0.6053
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs1572018"	"CT"	0.3454
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs1572018"	"TT"	0.04928
+"PO000018J"	"Finns"	72	"rs1572018"	"CC"	0.7191
+"PO000018J"	"Finns"	72	"rs1572018"	"CT"	0.2578
+"PO000018J"	"Finns"	72	"rs1572018"	"TT"	0.0231
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs1572018"	"CC"	0.000729
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs1572018"	"CT"	0.05254
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs1572018"	"TT"	0.9467
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs1572018"	"CC"	0.5373
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs1572018"	"CT"	0.3914
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs1572018"	"TT"	0.07129
+"PO000003D"	"Hakka, males"	86	"rs1572018"	"CC"	0.1056
+"PO000003D"	"Hakka, males"	86	"rs1572018"	"CT"	0.4388
+"PO000003D"	"Hakka, males"	86	"rs1572018"	"TT"	0.4556
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs1572018"	"CC"	0.1521
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs1572018"	"CT"	0.4758
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs1572018"	"TT"	0.3721
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs1572018"	"CC"	0.1467
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs1572018"	"CT"	0.4726
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs1572018"	"TT"	0.3807
+"PO000097Q"	"Hausa"	78	"rs1572018"	"CC"	0.000784
+"PO000097Q"	"Hausa"	78	"rs1572018"	"CT"	0.05443
+"PO000097Q"	"Hausa"	78	"rs1572018"	"TT"	0.9448
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs1572018"	"CC"	0.7073
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs1572018"	"CT"	0.2674
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs1572018"	"TT"	0.02528
+"PO000096P"	"Ibo"	96	"rs1572018"	"CC"	0.0001041
+"PO000096P"	"Ibo"	96	"rs1572018"	"CT"	0.02041
+"PO000096P"	"Ibo"	96	"rs1572018"	"TT"	1
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs1572018"	"CC"	0.4316
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs1572018"	"CT"	0.4507
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs1572018"	"TT"	0.1176
+"PO000057M"	"Irish"	232	"rs1572018"	"CC"	0.7276
+"PO000057M"	"Irish"	232	"rs1572018"	"CT"	0.2508
+"PO000057M"	"Irish"	232	"rs1572018"	"TT"	0.02161
+"PO000010B"	"Japanese"	112	"rs1572018"	"CC"	0.09672
+"PO000010B"	"Japanese"	112	"rs1572018"	"CT"	0.4286
+"PO000010B"	"Japanese"	112	"rs1572018"	"TT"	0.4747
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs1572018"	"CC"	0.1832
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs1572018"	"CT"	0.4896
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs1572018"	"TT"	0.3272
+"PO000028K"	"Karitiana"	114	"rs1572018"	"CC"	1
+"PO000028K"	"Karitiana"	114	"rs1572018"	"CT"	0.01724
+"PO000028K"	"Karitiana"	114	"rs1572018"	"TT"	0.00007432
+"PO000325K"	"Khanty"	100	"rs1572018"	"CC"	0.4816
+"PO000325K"	"Khanty"	100	"rs1572018"	"CT"	0.4247
+"PO000325K"	"Khanty"	100	"rs1572018"	"TT"	0.09364
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs1572018"	"CC"	0.07728
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs1572018"	"CT"	0.4014
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs1572018"	"TT"	0.5213
+"PO000326L"	"Komi-Zyrian"	94	"rs1572018"	"CC"	0.596
+"PO000326L"	"Komi-Zyrian"	94	"rs1572018"	"CT"	0.352
+"PO000326L"	"Komi-Zyrian"	94	"rs1572018"	"TT"	0.05198
+"PO000030D"	"Korean"	132	"rs1572018"	"CC"	0.1089
+"PO000030D"	"Korean"	132	"rs1572018"	"CT"	0.4422
+"PO000030D"	"Korean"	132	"rs1572018"	"TT"	0.4489
+"PO000671O"	"Lao Long"	238	"rs1572018"	"CC"	0.09734
+"PO000671O"	"Lao Long"	238	"rs1572018"	"CT"	0.4293
+"PO000671O"	"Lao Long"	238	"rs1572018"	"TT"	0.4733
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs1572018"	"CC"	0.002025
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs1572018"	"CT"	0.08595
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs1572018"	"TT"	0.912
+"PO000456P"	"Masai"	44	"rs1572018"	"CC"	0.01742
+"PO000456P"	"Masai"	44	"rs1572018"	"CT"	0.2292
+"PO000456P"	"Masai"	44	"rs1572018"	"TT"	0.7534
+"PO000013E"	"Maya, Yucatec"	106	"rs1572018"	"CC"	0.7344
+"PO000013E"	"Maya, Yucatec"	106	"rs1572018"	"CT"	0.2451
+"PO000013E"	"Maya, Yucatec"	106	"rs1572018"	"TT"	0.02045
+"PO000006G"	"Mbuti Pygmies"	78	"rs1572018"	"CC"	0.0001563
+"PO000006G"	"Mbuti Pygmies"	78	"rs1572018"	"CT"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs1572018"	"TT"	1
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs1572018"	"CC"	0.000576
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs1572018"	"CT"	0.04685
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs1572018"	"TT"	0.9526
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs1572018"	"CC"	0.7259
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs1572018"	"CT"	0.2522
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs1572018"	"TT"	0.0219
+"PO000063J"	"Micronesia, unrelated"	78	"rs1572018"	"CC"	0.02789
+"PO000063J"	"Micronesia, unrelated"	78	"rs1572018"	"CT"	0.2782
+"PO000063J"	"Micronesia, unrelated"	78	"rs1572018"	"TT"	0.6939
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs1572018"	"CC"	0.7726
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs1572018"	"CT"	0.2127
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs1572018"	"TT"	0.01464
+"PO000012D"	"Nasioi speakers"	48	"rs1572018"	"CC"	0.002025
+"PO000012D"	"Nasioi speakers"	48	"rs1572018"	"CT"	0.08595
+"PO000012D"	"Nasioi speakers"	48	"rs1572018"	"TT"	0.912
+"PO000069P"	"Peruvian Quechuan"	46	"rs1572018"	"CC"	0.863
+"PO000069P"	"Peruvian Quechuan"	46	"rs1572018"	"CT"	0.1319
+"PO000069P"	"Peruvian Quechuan"	46	"rs1572018"	"TT"	0.005041
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs1572018"	"CC"	0.7276
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs1572018"	"CT"	0.2508
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs1572018"	"TT"	0.02161
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs1572018"	"CC"	0.5417
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs1572018"	"CT"	0.3886
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs1572018"	"TT"	0.0697
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs1572018"	"CC"	0.4802
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs1572018"	"CT"	0.4255
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs1572018"	"TT"	0.09425
+"PO000019K"	"Russians"	96	"rs1572018"	"CC"	0.6464
+"PO000019K"	"Russians"	96	"rs1572018"	"CT"	0.3152
+"PO000019K"	"Russians"	96	"rs1572018"	"TT"	0.03842
+"PO000019K"	"Russians, Archangel'sk"	68	"rs1572018"	"CC"	0.731
+"PO000019K"	"Russians, Archangel'sk"	68	"rs1572018"	"CT"	0.2479
+"PO000019K"	"Russians, Archangel'sk"	68	"rs1572018"	"TT"	0.02103
+"PO000095O"	"Samaritans"	82	"rs1572018"	"CC"	0.3352
+"PO000095O"	"Samaritans"	82	"rs1572018"	"CT"	0.4875
+"PO000095O"	"Samaritans"	82	"rs1572018"	"TT"	0.1772
+"PO000009J"	"San Francisco Chinese"	124	"rs1572018"	"CC"	0.09986
+"PO000009J"	"San Francisco Chinese"	124	"rs1572018"	"CT"	0.4323
+"PO000009J"	"San Francisco Chinese"	124	"rs1572018"	"TT"	0.4679
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs1572018"	"CC"	0.3931
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs1572018"	"CT"	0.4677
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs1572018"	"TT"	0.1391
+"PO000014F"	"Surui, Rondonia"	100	"rs1572018"	"CC"	0.9761
+"PO000014F"	"Surui, Rondonia"	100	"rs1572018"	"CT"	0.02371
+"PO000014F"	"Surui, Rondonia"	100	"rs1572018"	"TT"	0.000144
+"PO000009J"	"Taiwanese Han"	100	"rs1572018"	"CC"	0.1018
+"PO000009J"	"Taiwanese Han"	100	"rs1572018"	"CT"	0.4345
+"PO000009J"	"Taiwanese Han"	100	"rs1572018"	"TT"	0.4638
+"PO000027J"	"Ticuna, Related"	134	"rs1572018"	"CC"	0.7797
+"PO000027J"	"Ticuna, Related"	134	"rs1572018"	"CT"	0.2066
+"PO000027J"	"Ticuna, Related"	134	"rs1572018"	"TT"	0.01369
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs1572018"	"CC"	0.7396
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs1572018"	"CT"	0.2408
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs1572018"	"TT"	0.0196
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs1572018"	"CC"	0.6856
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs1572018"	"CT"	0.2848
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs1572018"	"TT"	0.02958
+"PO000011C"	"Yakut"	102	"rs1572018"	"CC"	0.1274
+"PO000011C"	"Yakut"	102	"rs1572018"	"CT"	0.4591
+"PO000011C"	"Yakut"	102	"rs1572018"	"TT"	0.4134
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs1572018"	"CC"	0.3158
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs1572018"	"CT"	0.4923
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs1572018"	"TT"	0.1918
+"PO000036J"	"Yoruba"	156	"rs1572018"	"CC"	0.000169
+"PO000036J"	"Yoruba"	156	"rs1572018"	"CT"	0.02566
+"PO000036J"	"Yoruba"	156	"rs1572018"	"TT"	0.9742
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs1572018"	"CC"	0.000196
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs1572018"	"CT"	0.02761
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs1572018"	"TT"	0.9722
+"PO000017I"	"Adygei"	108	"rs16891982"	"CC"	0.03349
+"PO000017I"	"Adygei"	108	"rs16891982"	"CG"	0.299
+"PO000017I"	"Adygei"	108	"rs16891982"	"GG"	0.6675
+"PO000098R"	"African American"	182	"rs16891982"	"CC"	0.7073
+"PO000098R"	"African American"	182	"rs16891982"	"CG"	0.2674
+"PO000098R"	"African American"	182	"rs16891982"	"GG"	0.02528
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs16891982"	"CC"	0.6194
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs16891982"	"CG"	0.2951
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs16891982"	"GG"	0.03516
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs16891982"	"CC"	0.8299
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs16891982"	"CG"	0.1622
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs16891982"	"GG"	0.007921
+"PO000002C"	"Ami, males"	80	"rs16891982"	"CC"	1
+"PO000002C"	"Ami, males"	80	"rs16891982"	"CG"	0.02439
+"PO000002C"	"Ami, males"	80	"rs16891982"	"GG"	0.0001487
+"PO000033G"	"Arizona Pima"	104	"rs16891982"	"CC"	1
+"PO000033G"	"Arizona Pima"	104	"rs16891982"	"CG"	0.01887
+"PO000033G"	"Arizona Pima"	104	"rs16891982"	"GG"	0.000089
+"PO000038L"	"Ashkenazi Jews"	166	"rs16891982"	"CC"	0.01392
+"PO000038L"	"Ashkenazi Jews"	166	"rs16891982"	"CG"	0.2082
+"PO000038L"	"Ashkenazi Jews"	166	"rs16891982"	"GG"	0.7779
+"PO000021D"	"Atayal"	84	"rs16891982"	"CC"	1
+"PO000021D"	"Atayal"	84	"rs16891982"	"CG"	0.02326
+"PO000021D"	"Atayal"	84	"rs16891982"	"GG"	0.0001352
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs16891982"	"CC"	0.9197
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs16891982"	"CG"	0.07864
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs16891982"	"GG"	0.001681
+"PO000005F"	"Biaka Pygmies"	140	"rs16891982"	"CC"	1
+"PO000005F"	"Biaka Pygmies"	140	"rs16891982"	"CG"	0.01408
+"PO000005F"	"Biaka Pygmies"	140	"rs16891982"	"GG"	0.00004959
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs16891982"	"CC"	0.0001352
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs16891982"	"CG"	0.02274
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs16891982"	"GG"	0.9565
+"PO000022E"	"Cambodian Americans"	52	"rs16891982"	"CC"	1
+"PO000022E"	"Cambodian Americans"	52	"rs16891982"	"CG"	0.03704
+"PO000022E"	"Cambodian Americans"	52	"rs16891982"	"GG"	0.0003429
+"PO000324J"	"Chagga"	90	"rs16891982"	"CC"	1
+"PO000324J"	"Chagga"	90	"rs16891982"	"CG"	0.02174
+"PO000324J"	"Chagga"	90	"rs16891982"	"GG"	0.0001181
+"PO000023F"	"Cheyenne, Southern"	112	"rs16891982"	"CC"	0.9471
+"PO000023F"	"Cheyenne, Southern"	112	"rs16891982"	"CG"	0.05216
+"PO000023F"	"Cheyenne, Southern"	112	"rs16891982"	"GG"	0.0007182
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs16891982"	"CC"	1
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs16891982"	"CG"	0.01064
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs16891982"	"GG"	0.00002829
+"PO000327M"	"Chuvash"	84	"rs16891982"	"CC"	0.02132
+"PO000327M"	"Chuvash"	84	"rs16891982"	"CG"	0.2494
+"PO000327M"	"Chuvash"	84	"rs16891982"	"GG"	0.7293
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs16891982"	"CC"	0.1111
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs16891982"	"CG"	0.4253
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs16891982"	"GG"	0.407
+"PO000007H"	"Danes"	102	"rs16891982"	"CC"	0.000961
+"PO000007H"	"Danes"	102	"rs16891982"	"CG"	0.06008
+"PO000007H"	"Danes"	102	"rs16891982"	"GG"	0.939
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs16891982"	"CC"	1
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs16891982"	"CG"	0.01
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs16891982"	"GG"	0.000025
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs16891982"	"CC"	0.9722
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs16891982"	"CG"	0.02761
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs16891982"	"GG"	0.000196
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs16891982"	"CC"	0.0016
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs16891982"	"CG"	0.0768
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs16891982"	"GG"	0.9216
+"PO000018J"	"Finns"	72	"rs16891982"	"CC"	0.005776
+"PO000018J"	"Finns"	72	"rs16891982"	"CG"	0.1404
+"PO000018J"	"Finns"	72	"rs16891982"	"GG"	0.8538
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs16891982"	"CC"	0.992
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs16891982"	"CG"	0.007968
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs16891982"	"GG"	0.000016
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs16891982"	"CC"	0.8336
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs16891982"	"CG"	0.1589
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs16891982"	"GG"	0.007569
+"PO000003D"	"Hakka, males"	86	"rs16891982"	"CC"	1
+"PO000003D"	"Hakka, males"	86	"rs16891982"	"CG"	0.02273
+"PO000003D"	"Hakka, males"	86	"rs16891982"	"GG"	0.0001291
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs16891982"	"CC"	0.99
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs16891982"	"CG"	0.00995
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs16891982"	"GG"	0.000025
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs16891982"	"CC"	0.9702
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs16891982"	"CG"	0.02955
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs16891982"	"GG"	0.000225
+"PO000097Q"	"Hausa"	78	"rs16891982"	"CC"	1
+"PO000097Q"	"Hausa"	78	"rs16891982"	"CG"	0.025
+"PO000097Q"	"Hausa"	78	"rs16891982"	"GG"	0.0001563
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs16891982"	"CC"	0.005102
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs16891982"	"CG"	0.1327
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs16891982"	"GG"	0.8622
+"PO000096P"	"Ibo"	96	"rs16891982"	"CC"	1
+"PO000096P"	"Ibo"	96	"rs16891982"	"CG"	0.02041
+"PO000096P"	"Ibo"	96	"rs16891982"	"GG"	0.0001041
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs16891982"	"CC"	0.9044
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs16891982"	"CG"	0.0932
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs16891982"	"GG"	0.002401
+"PO000057M"	"Irish"	232	"rs16891982"	"CC"	0.000169
+"PO000057M"	"Irish"	232	"rs16891982"	"CG"	0.02566
+"PO000057M"	"Irish"	232	"rs16891982"	"GG"	0.9742
+"PO000010B"	"Japanese"	112	"rs16891982"	"CC"	1
+"PO000010B"	"Japanese"	112	"rs16891982"	"CG"	0.01754
+"PO000010B"	"Japanese"	112	"rs16891982"	"GG"	0.00007695
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs16891982"	"CC"	1
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs16891982"	"CG"	0.01124
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs16891982"	"GG"	0.00003156
+"PO000028K"	"Karitiana"	114	"rs16891982"	"CC"	1
+"PO000028K"	"Karitiana"	114	"rs16891982"	"CG"	0.01724
+"PO000028K"	"Karitiana"	114	"rs16891982"	"GG"	0.00007432
+"PO000325K"	"Khanty"	100	"rs16891982"	"CC"	0.09986
+"PO000325K"	"Khanty"	100	"rs16891982"	"CG"	0.4323
+"PO000325K"	"Khanty"	100	"rs16891982"	"GG"	0.4679
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs16891982"	"CC"	0.9801
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs16891982"	"CG"	0.0198
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs16891982"	"GG"	0.0001
+"PO000326L"	"Komi-Zyrian"	94	"rs16891982"	"CC"	0.01769
+"PO000326L"	"Komi-Zyrian"	94	"rs16891982"	"CG"	0.2306
+"PO000326L"	"Komi-Zyrian"	94	"rs16891982"	"GG"	0.7517
+"PO000030D"	"Korean"	132	"rs16891982"	"CC"	0.9821
+"PO000030D"	"Korean"	132	"rs16891982"	"CG"	0.01784
+"PO000030D"	"Korean"	132	"rs16891982"	"GG"	0.000081
+"PO000671O"	"Lao Long"	238	"rs16891982"	"CC"	1
+"PO000671O"	"Lao Long"	238	"rs16891982"	"CG"	0.008333
+"PO000671O"	"Lao Long"	238	"rs16891982"	"GG"	0.00001736
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs16891982"	"CC"	0.99
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs16891982"	"CG"	0.00995
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs16891982"	"GG"	0.000025
+"PO000456P"	"Masai"	44	"rs16891982"	"CC"	1
+"PO000456P"	"Masai"	44	"rs16891982"	"CG"	0.04348
+"PO000456P"	"Masai"	44	"rs16891982"	"GG"	0.0004726
+"PO000013E"	"Maya, Yucatec"	106	"rs16891982"	"CC"	0.8028
+"PO000013E"	"Maya, Yucatec"	106	"rs16891982"	"CG"	0.1864
+"PO000013E"	"Maya, Yucatec"	106	"rs16891982"	"GG"	0.01082
+"PO000006G"	"Mbuti Pygmies"	78	"rs16891982"	"CC"	1
+"PO000006G"	"Mbuti Pygmies"	78	"rs16891982"	"CG"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs16891982"	"GG"	0.0001563
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs16891982"	"CC"	0.9761
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs16891982"	"CG"	0.02371
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs16891982"	"GG"	0.000144
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs16891982"	"CC"	0.3434
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs16891982"	"CG"	0.4795
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs16891982"	"GG"	0.1674
+"PO000063J"	"Micronesia, unrelated"	78	"rs16891982"	"CC"	0.8817
+"PO000063J"	"Micronesia, unrelated"	78	"rs16891982"	"CG"	0.1146
+"PO000063J"	"Micronesia, unrelated"	78	"rs16891982"	"GG"	0.003721
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs16891982"	"CC"	0.002809
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs16891982"	"CG"	0.1004
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs16891982"	"GG"	0.8968
+"PO000012D"	"Nasioi speakers"	48	"rs16891982"	"CC"	1
+"PO000012D"	"Nasioi speakers"	48	"rs16891982"	"CG"	0.04
+"PO000012D"	"Nasioi speakers"	48	"rs16891982"	"GG"	0.0004
+"PO000069P"	"Peruvian Quechuan"	46	"rs16891982"	"CC"	0.9526
+"PO000069P"	"Peruvian Quechuan"	46	"rs16891982"	"CG"	0.04685
+"PO000069P"	"Peruvian Quechuan"	46	"rs16891982"	"GG"	0.000576
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs16891982"	"CC"	0.7073
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs16891982"	"CG"	0.2674
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs16891982"	"GG"	0.02528
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs16891982"	"CC"	0.16
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs16891982"	"CG"	0.4696
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs16891982"	"GG"	0.3446
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs16891982"	"CC"	0.8892
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs16891982"	"CG"	0.1075
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs16891982"	"GG"	0.003249
+"PO000019K"	"Russians"	96	"rs16891982"	"CC"	0.002916
+"PO000019K"	"Russians"	96	"rs16891982"	"CG"	0.1022
+"PO000019K"	"Russians"	96	"rs16891982"	"GG"	0.8949
+"PO000019K"	"Russians, Archangel'sk"	68	"rs16891982"	"CC"	0.002209
+"PO000019K"	"Russians, Archangel'sk"	68	"rs16891982"	"CG"	0.08958
+"PO000019K"	"Russians, Archangel'sk"	68	"rs16891982"	"GG"	0.9082
+"PO000095O"	"Samaritans"	82	"rs16891982"	"CC"	0.354
+"PO000095O"	"Samaritans"	82	"rs16891982"	"CG"	0.482
+"PO000095O"	"Samaritans"	82	"rs16891982"	"GG"	0.164
+"PO000009J"	"San Francisco Chinese"	124	"rs16891982"	"CC"	0.9643
+"PO000009J"	"San Francisco Chinese"	124	"rs16891982"	"CG"	0.03535
+"PO000009J"	"San Francisco Chinese"	124	"rs16891982"	"GG"	0.000324
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs16891982"	"CC"	0.8855
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs16891982"	"CG"	0.111
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs16891982"	"GG"	0.003481
+"PO000014F"	"Surui, Rondonia"	100	"rs16891982"	"CC"	0.9526
+"PO000014F"	"Surui, Rondonia"	100	"rs16891982"	"CG"	0.04685
+"PO000014F"	"Surui, Rondonia"	100	"rs16891982"	"GG"	0.000576
+"PO000009J"	"Taiwanese Han"	100	"rs16891982"	"CC"	1
+"PO000009J"	"Taiwanese Han"	100	"rs16891982"	"CG"	0.01961
+"PO000009J"	"Taiwanese Han"	100	"rs16891982"	"GG"	0.00009612
+"PO000027J"	"Ticuna, Related"	134	"rs16891982"	"CC"	0.893
+"PO000027J"	"Ticuna, Related"	134	"rs16891982"	"CG"	0.104
+"PO000027J"	"Ticuna, Related"	134	"rs16891982"	"GG"	0.003025
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs16891982"	"CC"	0.001276
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs16891982"	"CG"	0.06907
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs16891982"	"GG"	0.9351
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs16891982"	"CC"	0.0004
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs16891982"	"CG"	0.0392
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs16891982"	"GG"	0.9604
+"PO000011C"	"Yakut"	102	"rs16891982"	"CC"	0.7056
+"PO000011C"	"Yakut"	102	"rs16891982"	"CG"	0.2688
+"PO000011C"	"Yakut"	102	"rs16891982"	"GG"	0.0256
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs16891982"	"CC"	0.5535
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs16891982"	"CG"	0.3809
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs16891982"	"GG"	0.06554
+"PO000036J"	"Yoruba"	156	"rs16891982"	"CC"	1
+"PO000036J"	"Yoruba"	156	"rs16891982"	"CG"	0.01266
+"PO000036J"	"Yoruba"	156	"rs16891982"	"GG"	0.00004006
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs16891982"	"CC"	0.9887
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs16891982"	"CG"	0.0113
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs16891982"	"GG"	0.00003228
+"PO000017I"	"Adygei"	108	"rs174570"	"CC"	0.7992
+"PO000017I"	"Adygei"	108	"rs174570"	"CT"	0.1895
+"PO000017I"	"Adygei"	108	"rs174570"	"TT"	0.01124
+"PO000098R"	"African American"	182	"rs174570"	"CC"	0.8892
+"PO000098R"	"African American"	182	"rs174570"	"CT"	0.1075
+"PO000098R"	"African American"	182	"rs174570"	"TT"	0.003249
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs174570"	"CC"	0.8892
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs174570"	"CT"	0.1075
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs174570"	"TT"	0.003249
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs174570"	"CC"	0.99
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs174570"	"CT"	0.00995
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs174570"	"TT"	0.000025
+"PO000002C"	"Ami, males"	80	"rs174570"	"CC"	0.001444
+"PO000002C"	"Ami, males"	80	"rs174570"	"CT"	0.07311
+"PO000002C"	"Ami, males"	80	"rs174570"	"TT"	0.9254
+"PO000033G"	"Arizona Pima"	104	"rs174570"	"CC"	0.000104
+"PO000033G"	"Arizona Pima"	104	"rs174570"	"CT"	0.02019
+"PO000033G"	"Arizona Pima"	104	"rs174570"	"TT"	0.9797
+"PO000038L"	"Ashkenazi Jews"	166	"rs174570"	"CC"	0.7885
+"PO000038L"	"Ashkenazi Jews"	166	"rs174570"	"CT"	0.1989
+"PO000038L"	"Ashkenazi Jews"	166	"rs174570"	"TT"	0.01254
+"PO000021D"	"Atayal"	84	"rs174570"	"CC"	0.0001352
+"PO000021D"	"Atayal"	84	"rs174570"	"CT"	0.02326
+"PO000021D"	"Atayal"	84	"rs174570"	"TT"	1
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs174570"	"CC"	0.7709
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs174570"	"CT"	0.2142
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs174570"	"TT"	0.01488
+"PO000005F"	"Biaka Pygmies"	140	"rs174570"	"CC"	1
+"PO000005F"	"Biaka Pygmies"	140	"rs174570"	"CT"	0.01408
+"PO000005F"	"Biaka Pygmies"	140	"rs174570"	"TT"	0.00004959
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs174570"	"CC"	0.661
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs174570"	"CT"	0.3041
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs174570"	"TT"	0.03497
+"PO000022E"	"Cambodian Americans"	52	"rs174570"	"CC"	0.149
+"PO000022E"	"Cambodian Americans"	52	"rs174570"	"CT"	0.474
+"PO000022E"	"Cambodian Americans"	52	"rs174570"	"TT"	0.377
+"PO000324J"	"Chagga"	90	"rs174570"	"CC"	1
+"PO000324J"	"Chagga"	90	"rs174570"	"CT"	0.02174
+"PO000324J"	"Chagga"	90	"rs174570"	"TT"	0.0001181
+"PO000023F"	"Cheyenne, Southern"	112	"rs174570"	"CC"	0.001325
+"PO000023F"	"Cheyenne, Southern"	112	"rs174570"	"CT"	0.07015
+"PO000023F"	"Cheyenne, Southern"	112	"rs174570"	"TT"	0.9285
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs174570"	"CC"	0.05336
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs174570"	"CT"	0.3553
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs174570"	"TT"	0.5914
+"PO000327M"	"Chuvash"	84	"rs174570"	"CC"	0.5806
+"PO000327M"	"Chuvash"	84	"rs174570"	"CT"	0.3627
+"PO000327M"	"Chuvash"	84	"rs174570"	"TT"	0.05664
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs174570"	"CC"	0.4356
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs174570"	"CT"	0.4488
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs174570"	"TT"	0.1156
+"PO000007H"	"Danes"	102	"rs174570"	"CC"	0.6241
+"PO000007H"	"Danes"	102	"rs174570"	"CT"	0.3318
+"PO000007H"	"Danes"	102	"rs174570"	"TT"	0.0441
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs174570"	"CC"	1
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs174570"	"CT"	0.01
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs174570"	"TT"	0.000025
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs174570"	"CC"	1
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs174570"	"CT"	0.0303
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs174570"	"TT"	0.0002296
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs174570"	"CC"	0.558
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs174570"	"CT"	0.378
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs174570"	"TT"	0.06401
+"PO000018J"	"Finns"	72	"rs174570"	"CC"	0.6856
+"PO000018J"	"Finns"	72	"rs174570"	"CT"	0.2848
+"PO000018J"	"Finns"	72	"rs174570"	"TT"	0.02958
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs174570"	"CC"	0.992
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs174570"	"CT"	0.007968
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs174570"	"TT"	0.000016
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs174570"	"CC"	0.9624
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs174570"	"CT"	0.03728
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs174570"	"TT"	0.000361
+"PO000003D"	"Hakka, males"	86	"rs174570"	"CC"	0.1918
+"PO000003D"	"Hakka, males"	86	"rs174570"	"CT"	0.4923
+"PO000003D"	"Hakka, males"	86	"rs174570"	"TT"	0.3158
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs174570"	"CC"	0.1798
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs174570"	"CT"	0.4884
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs174570"	"TT"	0.3318
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs174570"	"CC"	0.4173
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs174570"	"CT"	0.4574
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs174570"	"TT"	0.1253
+"PO000097Q"	"Hausa"	78	"rs174570"	"CC"	1
+"PO000097Q"	"Hausa"	78	"rs174570"	"CT"	0.025
+"PO000097Q"	"Hausa"	78	"rs174570"	"TT"	0.0001563
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs174570"	"CC"	0.7797
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs174570"	"CT"	0.2066
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs174570"	"TT"	0.01369
+"PO000096P"	"Ibo"	96	"rs174570"	"CC"	1
+"PO000096P"	"Ibo"	96	"rs174570"	"CT"	0.02041
+"PO000096P"	"Ibo"	96	"rs174570"	"TT"	0.0001041
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs174570"	"CC"	0.9139
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs174570"	"CT"	0.08413
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs174570"	"TT"	0.001936
+"PO000057M"	"Irish"	232	"rs174570"	"CC"	0.7939
+"PO000057M"	"Irish"	232	"rs174570"	"CT"	0.1942
+"PO000057M"	"Irish"	232	"rs174570"	"TT"	0.01188
+"PO000010B"	"Japanese"	112	"rs174570"	"CC"	0.377
+"PO000010B"	"Japanese"	112	"rs174570"	"CT"	0.474
+"PO000010B"	"Japanese"	112	"rs174570"	"TT"	0.149
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs174570"	"CC"	0.4462
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs174570"	"CT"	0.4436
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs174570"	"TT"	0.1102
+"PO000028K"	"Karitiana"	114	"rs174570"	"CC"	0.00007432
+"PO000028K"	"Karitiana"	114	"rs174570"	"CT"	0.01724
+"PO000028K"	"Karitiana"	114	"rs174570"	"TT"	1
+"PO000325K"	"Khanty"	100	"rs174570"	"CC"	0.03133
+"PO000325K"	"Khanty"	100	"rs174570"	"CT"	0.2913
+"PO000325K"	"Khanty"	100	"rs174570"	"TT"	0.6773
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs174570"	"CC"	0.04928
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs174570"	"CT"	0.3454
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs174570"	"TT"	0.6053
+"PO000326L"	"Komi-Zyrian"	94	"rs174570"	"CC"	0.3469
+"PO000326L"	"Komi-Zyrian"	94	"rs174570"	"CT"	0.4842
+"PO000326L"	"Komi-Zyrian"	94	"rs174570"	"TT"	0.1689
+"PO000030D"	"Korean"	132	"rs174570"	"CC"	0.5417
+"PO000030D"	"Korean"	132	"rs174570"	"CT"	0.3886
+"PO000030D"	"Korean"	132	"rs174570"	"TT"	0.0697
+"PO000671O"	"Lao Long"	238	"rs174570"	"CC"	0.07023
+"PO000671O"	"Lao Long"	238	"rs174570"	"CT"	0.3896
+"PO000671O"	"Lao Long"	238	"rs174570"	"TT"	0.5402
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs174570"	"CC"	0.99
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs174570"	"CT"	0.00995
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs174570"	"TT"	0.000025
+"PO000456P"	"Masai"	44	"rs174570"	"CC"	1
+"PO000456P"	"Masai"	44	"rs174570"	"CT"	0.04348
+"PO000456P"	"Masai"	44	"rs174570"	"TT"	0.0004726
+"PO000013E"	"Maya, Yucatec"	106	"rs174570"	"CC"	0.0144
+"PO000013E"	"Maya, Yucatec"	106	"rs174570"	"CT"	0.2112
+"PO000013E"	"Maya, Yucatec"	106	"rs174570"	"TT"	0.7744
+"PO000006G"	"Mbuti Pygmies"	78	"rs174570"	"CC"	1
+"PO000006G"	"Mbuti Pygmies"	78	"rs174570"	"CT"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs174570"	"TT"	0.0001563
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs174570"	"CC"	1
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs174570"	"CT"	0.01163
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs174570"	"TT"	0.0000338
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs174570"	"CC"	0.1648
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs174570"	"CT"	0.4823
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs174570"	"TT"	0.3528
+"PO000063J"	"Micronesia, unrelated"	78	"rs174570"	"CC"	0.05153
+"PO000063J"	"Micronesia, unrelated"	78	"rs174570"	"CT"	0.3509
+"PO000063J"	"Micronesia, unrelated"	78	"rs174570"	"TT"	0.5975
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs174570"	"CC"	0.8154
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs174570"	"CT"	0.1752
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs174570"	"TT"	0.009409
+"PO000012D"	"Nasioi speakers"	48	"rs174570"	"CC"	0.0818
+"PO000012D"	"Nasioi speakers"	48	"rs174570"	"CT"	0.4084
+"PO000012D"	"Nasioi speakers"	48	"rs174570"	"TT"	0.5098
+"PO000069P"	"Peruvian Quechuan"	46	"rs174570"	"CC"	0.000576
+"PO000069P"	"Peruvian Quechuan"	46	"rs174570"	"CT"	0.04685
+"PO000069P"	"Peruvian Quechuan"	46	"rs174570"	"TT"	0.9526
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs174570"	"CC"	0.05018
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs174570"	"CT"	0.3476
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs174570"	"TT"	0.6022
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs174570"	"CC"	0.4665
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs174570"	"CT"	0.433
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs174570"	"TT"	0.1005
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs174570"	"CC"	0.8118
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs174570"	"CT"	0.1784
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs174570"	"TT"	0.009801
+"PO000019K"	"Russians"	96	"rs174570"	"CC"	0.596
+"PO000019K"	"Russians"	96	"rs174570"	"CT"	0.352
+"PO000019K"	"Russians"	96	"rs174570"	"TT"	0.05198
+"PO000019K"	"Russians, Archangel'sk"	68	"rs174570"	"CC"	0.517
+"PO000019K"	"Russians, Archangel'sk"	68	"rs174570"	"CT"	0.4041
+"PO000019K"	"Russians, Archangel'sk"	68	"rs174570"	"TT"	0.07896
+"PO000095O"	"Samaritans"	82	"rs174570"	"CC"	0.8968
+"PO000095O"	"Samaritans"	82	"rs174570"	"CT"	0.1004
+"PO000095O"	"Samaritans"	82	"rs174570"	"TT"	0.002809
+"PO000009J"	"San Francisco Chinese"	124	"rs174570"	"CC"	0.2788
+"PO000009J"	"San Francisco Chinese"	124	"rs174570"	"CT"	0.4984
+"PO000009J"	"San Francisco Chinese"	124	"rs174570"	"TT"	0.2228
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs174570"	"CC"	0.8226
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs174570"	"CT"	0.1687
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs174570"	"TT"	0.008649
+"PO000014F"	"Surui, Rondonia"	100	"rs174570"	"CC"	0.00009612
+"PO000014F"	"Surui, Rondonia"	100	"rs174570"	"CT"	0.01961
+"PO000014F"	"Surui, Rondonia"	100	"rs174570"	"TT"	1
+"PO000009J"	"Taiwanese Han"	100	"rs174570"	"CC"	0.1632
+"PO000009J"	"Taiwanese Han"	100	"rs174570"	"CT"	0.4816
+"PO000009J"	"Taiwanese Han"	100	"rs174570"	"TT"	0.3552
+"PO000027J"	"Ticuna, Related"	134	"rs174570"	"CC"	0.003136
+"PO000027J"	"Ticuna, Related"	134	"rs174570"	"CT"	0.1057
+"PO000027J"	"Ticuna, Related"	134	"rs174570"	"TT"	0.8911
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs174570"	"CC"	0.8226
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs174570"	"CT"	0.1687
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs174570"	"TT"	0.008649
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs174570"	"CC"	0.7022
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs174570"	"CT"	0.2715
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs174570"	"TT"	0.02624
+"PO000011C"	"Yakut"	102	"rs174570"	"CC"	0.06812
+"PO000011C"	"Yakut"	102	"rs174570"	"CT"	0.3858
+"PO000011C"	"Yakut"	102	"rs174570"	"TT"	0.5461
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs174570"	"CC"	0.9025
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs174570"	"CT"	0.095
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs174570"	"TT"	0.0025
+"PO000036J"	"Yoruba"	156	"rs174570"	"CC"	1
+"PO000036J"	"Yoruba"	156	"rs174570"	"CT"	0.01266
+"PO000036J"	"Yoruba"	156	"rs174570"	"TT"	0.00004006
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs174570"	"CC"	0.9821
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs174570"	"CT"	0.01784
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs174570"	"TT"	0.000081
+"PO000017I"	"Adygei"	108	"rs1876482"	"AA"	0.003249
+"PO000017I"	"Adygei"	108	"rs1876482"	"AG"	0.1075
+"PO000017I"	"Adygei"	108	"rs1876482"	"GA"	0.1075
+"PO000017I"	"Adygei"	108	"rs1876482"	"GG"	0.8892
+"PO000098R"	"African American"	182	"rs1876482"	"AA"	0.000529
+"PO000098R"	"African American"	182	"rs1876482"	"AG"	0.04494
+"PO000098R"	"African American"	182	"rs1876482"	"GA"	0.04494
+"PO000098R"	"African American"	182	"rs1876482"	"GG"	0.9545
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs1876482"	"AA"	0.00006504
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs1876482"	"AG"	0.01613
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs1876482"	"GA"	0.01613
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs1876482"	"GG"	1
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs1876482"	"AA"	0.0001
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs1876482"	"GA"	0.0198
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs1876482"	"GG"	0.9801
+"PO000002C"	"Ami, males"	80	"rs1876482"	"AA"	0.801
+"PO000002C"	"Ami, males"	80	"rs1876482"	"AG"	0.188
+"PO000002C"	"Ami, males"	80	"rs1876482"	"GA"	0.188
+"PO000002C"	"Ami, males"	80	"rs1876482"	"GG"	0.01102
+"PO000033G"	"Arizona Pima"	104	"rs1876482"	"AA"	0.08649
+"PO000033G"	"Arizona Pima"	104	"rs1876482"	"AG"	0.4152
+"PO000033G"	"Arizona Pima"	104	"rs1876482"	"GA"	0.4152
+"PO000033G"	"Arizona Pima"	104	"rs1876482"	"GG"	0.4983
+"PO000038L"	"Ashkenazi Jews"	166	"rs1876482"	"AA"	0.001681
+"PO000038L"	"Ashkenazi Jews"	166	"rs1876482"	"AG"	0.07864
+"PO000038L"	"Ashkenazi Jews"	166	"rs1876482"	"GA"	0.07864
+"PO000038L"	"Ashkenazi Jews"	166	"rs1876482"	"GG"	0.9197
+"PO000021D"	"Atayal"	84	"rs1876482"	"AA"	0.8317
+"PO000021D"	"Atayal"	84	"rs1876482"	"AG"	0.1605
+"PO000021D"	"Atayal"	84	"rs1876482"	"GA"	0.1605
+"PO000021D"	"Atayal"	84	"rs1876482"	"GG"	0.007744
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs1876482"	"AA"	0.05429
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs1876482"	"AG"	0.3574
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs1876482"	"GA"	0.3574
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs1876482"	"GG"	0.5883
+"PO000005F"	"Biaka Pygmies"	140	"rs1876482"	"AA"	0.00004959
+"PO000005F"	"Biaka Pygmies"	140	"rs1876482"	"AG"	0.01408
+"PO000005F"	"Biaka Pygmies"	140	"rs1876482"	"GA"	0.01408
+"PO000005F"	"Biaka Pygmies"	140	"rs1876482"	"GG"	1
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs1876482"	"AA"	0.0036
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs1876482"	"AG"	0.1128
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs1876482"	"GA"	0.1128
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs1876482"	"GG"	0.8836
+"PO000022E"	"Cambodian Americans"	52	"rs1876482"	"AA"	0.497
+"PO000022E"	"Cambodian Americans"	52	"rs1876482"	"AG"	0.4159
+"PO000022E"	"Cambodian Americans"	52	"rs1876482"	"GA"	0.4159
+"PO000022E"	"Cambodian Americans"	52	"rs1876482"	"GG"	0.08702
+"PO000324J"	"Chagga"	90	"rs1876482"	"AA"	0.0001181
+"PO000324J"	"Chagga"	90	"rs1876482"	"AG"	0.02174
+"PO000324J"	"Chagga"	90	"rs1876482"	"GA"	0.02174
+"PO000324J"	"Chagga"	90	"rs1876482"	"GG"	1
+"PO000023F"	"Cheyenne, Southern"	112	"rs1876482"	"AA"	0.3686
+"PO000023F"	"Cheyenne, Southern"	112	"rs1876482"	"AG"	0.4771
+"PO000023F"	"Cheyenne, Southern"	112	"rs1876482"	"GA"	0.4771
+"PO000023F"	"Cheyenne, Southern"	112	"rs1876482"	"GG"	0.1544
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs1876482"	"AA"	0.6241
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs1876482"	"AG"	0.3318
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs1876482"	"GA"	0.3318
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs1876482"	"GG"	0.0441
+"PO000327M"	"Chuvash"	84	"rs1876482"	"AA"	0.04285
+"PO000327M"	"Chuvash"	84	"rs1876482"	"AG"	0.3283
+"PO000327M"	"Chuvash"	84	"rs1876482"	"GA"	0.3283
+"PO000327M"	"Chuvash"	84	"rs1876482"	"GG"	0.6288
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs1876482"	"AA"	0.02723
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs1876482"	"GA"	0.2756
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs1876482"	"GG"	0.6972
+"PO000007H"	"Danes"	102	"rs1876482"	"AA"	0.0036
+"PO000007H"	"Danes"	102	"rs1876482"	"AG"	0.1128
+"PO000007H"	"Danes"	102	"rs1876482"	"GA"	0.1128
+"PO000007H"	"Danes"	102	"rs1876482"	"GG"	0.8836
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs1876482"	"AA"	0.000025
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs1876482"	"AG"	0.01
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs1876482"	"GA"	0.01
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs1876482"	"GG"	1
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs1876482"	"AA"	0.000784
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs1876482"	"AG"	0.05443
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs1876482"	"GA"	0.05443
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs1876482"	"GG"	0.9448
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs1876482"	"AA"	0.02132
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs1876482"	"AG"	0.2494
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs1876482"	"GA"	0.2494
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs1876482"	"GG"	0.7293
+"PO000018J"	"Finns"	72	"rs1876482"	"AA"	0.005776
+"PO000018J"	"Finns"	72	"rs1876482"	"AG"	0.1404
+"PO000018J"	"Finns"	72	"rs1876482"	"GA"	0.1404
+"PO000018J"	"Finns"	72	"rs1876482"	"GG"	0.8538
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs1876482"	"AA"	0.00001924
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs1876482"	"AG"	0.008772
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs1876482"	"GA"	0.008772
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs1876482"	"GG"	1
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs1876482"	"AA"	0.0396
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs1876482"	"AG"	0.3188
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs1876482"	"GA"	0.3188
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs1876482"	"GG"	0.6416
+"PO000003D"	"Hakka, males"	86	"rs1876482"	"AA"	0.6115
+"PO000003D"	"Hakka, males"	86	"rs1876482"	"AG"	0.341
+"PO000003D"	"Hakka, males"	86	"rs1876482"	"GA"	0.341
+"PO000003D"	"Hakka, males"	86	"rs1876482"	"GG"	0.04752
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs1876482"	"AA"	0.61
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs1876482"	"AG"	0.3421
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs1876482"	"GA"	0.3421
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs1876482"	"GG"	0.04796
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs1876482"	"AA"	0.5227
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs1876482"	"AG"	0.4005
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs1876482"	"GA"	0.4005
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs1876482"	"GG"	0.07673
+"PO000097Q"	"Hausa"	78	"rs1876482"	"AA"	0.0001563
+"PO000097Q"	"Hausa"	78	"rs1876482"	"AG"	0.025
+"PO000097Q"	"Hausa"	78	"rs1876482"	"GA"	0.025
+"PO000097Q"	"Hausa"	78	"rs1876482"	"GG"	1
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs1876482"	"AA"	0.007921
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs1876482"	"AG"	0.1622
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs1876482"	"GA"	0.1622
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs1876482"	"GG"	0.8299
+"PO000096P"	"Ibo"	96	"rs1876482"	"AA"	0.0001041
+"PO000096P"	"Ibo"	96	"rs1876482"	"AG"	0.02041
+"PO000096P"	"Ibo"	96	"rs1876482"	"GA"	0.02041
+"PO000096P"	"Ibo"	96	"rs1876482"	"GG"	1
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs1876482"	"AA"	0.05063
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs1876482"	"AG"	0.3488
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs1876482"	"GA"	0.3488
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs1876482"	"GG"	0.6006
+"PO000057M"	"Irish"	232	"rs1876482"	"AA"	0.0081
+"PO000057M"	"Irish"	232	"rs1876482"	"AG"	0.1638
+"PO000057M"	"Irish"	232	"rs1876482"	"GA"	0.1638
+"PO000057M"	"Irish"	232	"rs1876482"	"GG"	0.8281
+"PO000010B"	"Japanese"	112	"rs1876482"	"AA"	0.6823
+"PO000010B"	"Japanese"	112	"rs1876482"	"AG"	0.2874
+"PO000010B"	"Japanese"	112	"rs1876482"	"GA"	0.2874
+"PO000010B"	"Japanese"	112	"rs1876482"	"GG"	0.03028
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs1876482"	"AA"	0.6368
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs1876482"	"AG"	0.3224
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs1876482"	"GA"	0.3224
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs1876482"	"GG"	0.0408
+"PO000028K"	"Karitiana"	114	"rs1876482"	"AA"	0.3532
+"PO000028K"	"Karitiana"	114	"rs1876482"	"AG"	0.4822
+"PO000028K"	"Karitiana"	114	"rs1876482"	"GA"	0.4822
+"PO000028K"	"Karitiana"	114	"rs1876482"	"GG"	0.1646
+"PO000325K"	"Khanty"	100	"rs1876482"	"AA"	0.1739
+"PO000325K"	"Khanty"	100	"rs1876482"	"AG"	0.4862
+"PO000325K"	"Khanty"	100	"rs1876482"	"GA"	0.4862
+"PO000325K"	"Khanty"	100	"rs1876482"	"GG"	0.3399
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs1876482"	"AA"	0.6131
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs1876482"	"AG"	0.3398
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs1876482"	"GA"	0.3398
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs1876482"	"GG"	0.04709
+"PO000326L"	"Komi-Zyrian"	94	"rs1876482"	"AA"	0.01988
+"PO000326L"	"Komi-Zyrian"	94	"rs1876482"	"AG"	0.2422
+"PO000326L"	"Komi-Zyrian"	94	"rs1876482"	"GA"	0.2422
+"PO000326L"	"Komi-Zyrian"	94	"rs1876482"	"GG"	0.7379
+"PO000030D"	"Korean"	132	"rs1876482"	"AA"	0.555
+"PO000030D"	"Korean"	132	"rs1876482"	"AG"	0.38
+"PO000030D"	"Korean"	132	"rs1876482"	"GA"	0.38
+"PO000030D"	"Korean"	132	"rs1876482"	"GG"	0.06503
+"PO000671O"	"Lao Long"	238	"rs1876482"	"AA"	0.4343
+"PO000671O"	"Lao Long"	238	"rs1876482"	"AG"	0.4494
+"PO000671O"	"Lao Long"	238	"rs1876482"	"GA"	0.4494
+"PO000671O"	"Lao Long"	238	"rs1876482"	"GG"	0.1163
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs1876482"	"AA"	0.000025
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs1876482"	"AG"	0.00995
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs1876482"	"GA"	0.00995
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs1876482"	"GG"	0.99
+"PO000456P"	"Masai"	44	"rs1876482"	"AA"	0.0004726
+"PO000456P"	"Masai"	44	"rs1876482"	"AG"	0.04348
+"PO000456P"	"Masai"	44	"rs1876482"	"GA"	0.04348
+"PO000456P"	"Masai"	44	"rs1876482"	"GG"	1
+"PO000013E"	"Maya, Yucatec"	106	"rs1876482"	"AA"	0.1632
+"PO000013E"	"Maya, Yucatec"	106	"rs1876482"	"AG"	0.4816
+"PO000013E"	"Maya, Yucatec"	106	"rs1876482"	"GA"	0.4816
+"PO000013E"	"Maya, Yucatec"	106	"rs1876482"	"GG"	0.3552
+"PO000006G"	"Mbuti Pygmies"	78	"rs1876482"	"AA"	0.0001563
+"PO000006G"	"Mbuti Pygmies"	78	"rs1876482"	"AG"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs1876482"	"GA"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs1876482"	"GG"	1
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs1876482"	"AA"	0.0000338
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs1876482"	"AG"	0.01163
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs1876482"	"GA"	0.01163
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs1876482"	"GG"	1
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs1876482"	"AA"	0.04121
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs1876482"	"GA"	0.3236
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs1876482"	"GG"	0.6352
+"PO000063J"	"Micronesia, unrelated"	78	"rs1876482"	"AA"	0.5883
+"PO000063J"	"Micronesia, unrelated"	78	"rs1876482"	"AG"	0.3574
+"PO000063J"	"Micronesia, unrelated"	78	"rs1876482"	"GA"	0.3574
+"PO000063J"	"Micronesia, unrelated"	78	"rs1876482"	"GG"	0.05429
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs1876482"	"AA"	0.002601
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs1876482"	"AG"	0.0968
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs1876482"	"GA"	0.0968
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs1876482"	"GG"	0.9006
+"PO000012D"	"Nasioi speakers"	48	"rs1876482"	"AA"	0.6691
+"PO000012D"	"Nasioi speakers"	48	"rs1876482"	"AG"	0.2978
+"PO000012D"	"Nasioi speakers"	48	"rs1876482"	"GA"	0.2978
+"PO000012D"	"Nasioi speakers"	48	"rs1876482"	"GG"	0.03312
+"PO000069P"	"Peruvian Quechuan"	46	"rs1876482"	"AA"	0.184
+"PO000069P"	"Peruvian Quechuan"	46	"rs1876482"	"AG"	0.4899
+"PO000069P"	"Peruvian Quechuan"	46	"rs1876482"	"GA"	0.4899
+"PO000069P"	"Peruvian Quechuan"	46	"rs1876482"	"GG"	0.326
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs1876482"	"AA"	0.2052
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs1876482"	"AG"	0.4956
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs1876482"	"GA"	0.4956
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs1876482"	"GG"	0.2992
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs1876482"	"AA"	0.01563
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs1876482"	"GA"	0.2188
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs1876482"	"GG"	0.7656
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs1876482"	"AA"	0.05476
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs1876482"	"AG"	0.3585
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs1876482"	"GA"	0.3585
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs1876482"	"GG"	0.5868
+"PO000019K"	"Russians"	96	"rs1876482"	"AA"	0.0231
+"PO000019K"	"Russians"	96	"rs1876482"	"AG"	0.2578
+"PO000019K"	"Russians"	96	"rs1876482"	"GA"	0.2578
+"PO000019K"	"Russians"	96	"rs1876482"	"GG"	0.7191
+"PO000019K"	"Russians, Archangel'sk"	68	"rs1876482"	"AA"	0.02434
+"PO000019K"	"Russians, Archangel'sk"	68	"rs1876482"	"AG"	0.2633
+"PO000019K"	"Russians, Archangel'sk"	68	"rs1876482"	"GA"	0.2633
+"PO000019K"	"Russians, Archangel'sk"	68	"rs1876482"	"GG"	0.7123
+"PO000095O"	"Samaritans"	82	"rs1876482"	"AA"	0.01392
+"PO000095O"	"Samaritans"	82	"rs1876482"	"AG"	0.2082
+"PO000095O"	"Samaritans"	82	"rs1876482"	"GA"	0.2082
+"PO000095O"	"Samaritans"	82	"rs1876482"	"GG"	0.7779
+"PO000009J"	"San Francisco Chinese"	124	"rs1876482"	"AA"	0.5625
+"PO000009J"	"San Francisco Chinese"	124	"rs1876482"	"AG"	0.375
+"PO000009J"	"San Francisco Chinese"	124	"rs1876482"	"GA"	0.375
+"PO000009J"	"San Francisco Chinese"	124	"rs1876482"	"GG"	0.0625
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs1876482"	"AA"	0.05522
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs1876482"	"AG"	0.3596
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs1876482"	"GA"	0.3596
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs1876482"	"GG"	0.5852
+"PO000014F"	"Surui, Rondonia"	100	"rs1876482"	"AA"	0.5098
+"PO000014F"	"Surui, Rondonia"	100	"rs1876482"	"AG"	0.4084
+"PO000014F"	"Surui, Rondonia"	100	"rs1876482"	"GA"	0.4084
+"PO000014F"	"Surui, Rondonia"	100	"rs1876482"	"GG"	0.0818
+"PO000009J"	"Taiwanese Han"	100	"rs1876482"	"AA"	0.3295
+"PO000009J"	"Taiwanese Han"	100	"rs1876482"	"AG"	0.489
+"PO000009J"	"Taiwanese Han"	100	"rs1876482"	"GA"	0.489
+"PO000009J"	"Taiwanese Han"	100	"rs1876482"	"GG"	0.1815
+"PO000027J"	"Ticuna, Related"	134	"rs1876482"	"AA"	0.7259
+"PO000027J"	"Ticuna, Related"	134	"rs1876482"	"AG"	0.2522
+"PO000027J"	"Ticuna, Related"	134	"rs1876482"	"GA"	0.2522
+"PO000027J"	"Ticuna, Related"	134	"rs1876482"	"GG"	0.0219
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs1876482"	"AA"	0.005625
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs1876482"	"AG"	0.1388
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs1876482"	"GA"	0.1388
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs1876482"	"GG"	0.8556
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs1876482"	"AA"	0.000225
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs1876482"	"AG"	0.02955
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs1876482"	"GA"	0.02955
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs1876482"	"GG"	0.9702
+"PO000011C"	"Yakut"	102	"rs1876482"	"AA"	0.5041
+"PO000011C"	"Yakut"	102	"rs1876482"	"AG"	0.4118
+"PO000011C"	"Yakut"	102	"rs1876482"	"GA"	0.4118
+"PO000011C"	"Yakut"	102	"rs1876482"	"GG"	0.0841
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs1876482"	"AA"	0.00004565
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs1876482"	"AG"	0.01351
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs1876482"	"GA"	0.01351
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs1876482"	"GG"	1
+"PO000036J"	"Yoruba"	156	"rs1876482"	"AA"	0.00004006
+"PO000036J"	"Yoruba"	156	"rs1876482"	"AG"	0.01266
+"PO000036J"	"Yoruba"	156	"rs1876482"	"GA"	0.01266
+"PO000036J"	"Yoruba"	156	"rs1876482"	"GG"	1
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs1876482"	"AA"	0.00002104
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs1876482"	"AG"	0.009174
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs1876482"	"GA"	0.009174
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs1876482"	"GG"	1
+"PO000017I"	"Adygei"	108	"rs2814778"	"CC"	0.00008264
+"PO000017I"	"Adygei"	108	"rs2814778"	"CT"	0.01818
+"PO000017I"	"Adygei"	108	"rs2814778"	"TC"	0.01818
+"PO000017I"	"Adygei"	108	"rs2814778"	"TT"	1
+"PO000098R"	"African American"	182	"rs2814778"	"CC"	0.679
+"PO000098R"	"African American"	182	"rs2814778"	"CT"	0.29
+"PO000098R"	"African American"	182	"rs2814778"	"TC"	0.29
+"PO000098R"	"African American"	182	"rs2814778"	"TT"	0.03098
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs2814778"	"CC"	0.6064
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs2814778"	"CT"	0.3227
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs2814778"	"TC"	0.3193
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs2814778"	"TT"	0.04202
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs2814778"	"CC"	0.7832
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs2814778"	"TC"	0.2036
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs2814778"	"TT"	0.01323
+"PO000002C"	"Ami, males"	80	"rs2814778"	"CC"	0.0001487
+"PO000002C"	"Ami, males"	80	"rs2814778"	"CT"	0.02439
+"PO000002C"	"Ami, males"	80	"rs2814778"	"TC"	0.02439
+"PO000002C"	"Ami, males"	80	"rs2814778"	"TT"	1
+"PO000033G"	"Arizona Pima"	104	"rs2814778"	"CC"	0.000089
+"PO000033G"	"Arizona Pima"	104	"rs2814778"	"CT"	0.01887
+"PO000033G"	"Arizona Pima"	104	"rs2814778"	"TC"	0.01887
+"PO000033G"	"Arizona Pima"	104	"rs2814778"	"TT"	1
+"PO000038L"	"Ashkenazi Jews"	166	"rs2814778"	"CC"	0.000324
+"PO000038L"	"Ashkenazi Jews"	166	"rs2814778"	"CT"	0.03535
+"PO000038L"	"Ashkenazi Jews"	166	"rs2814778"	"TC"	0.03535
+"PO000038L"	"Ashkenazi Jews"	166	"rs2814778"	"TT"	0.9643
+"PO000021D"	"Atayal"	84	"rs2814778"	"CC"	0.0001352
+"PO000021D"	"Atayal"	84	"rs2814778"	"CT"	0.02326
+"PO000021D"	"Atayal"	84	"rs2814778"	"TC"	0.02326
+"PO000021D"	"Atayal"	84	"rs2814778"	"TT"	1
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs2814778"	"CC"	0.00003303
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs2814778"	"CT"	0.01149
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs2814778"	"TC"	0.01149
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs2814778"	"TT"	1
+"PO000005F"	"Biaka Pygmies"	140	"rs2814778"	"CC"	0.986
+"PO000005F"	"Biaka Pygmies"	140	"rs2814778"	"CT"	0.0139
+"PO000005F"	"Biaka Pygmies"	140	"rs2814778"	"TC"	0.0139
+"PO000005F"	"Biaka Pygmies"	140	"rs2814778"	"TT"	0.000049
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs2814778"	"CC"	0.00002954
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs2814778"	"CT"	0.01087
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs2814778"	"TC"	0.01087
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs2814778"	"TT"	1
+"PO000022E"	"Cambodian Americans"	52	"rs2814778"	"CC"	0.0003429
+"PO000022E"	"Cambodian Americans"	52	"rs2814778"	"CT"	0.03704
+"PO000022E"	"Cambodian Americans"	52	"rs2814778"	"TC"	0.03704
+"PO000022E"	"Cambodian Americans"	52	"rs2814778"	"TT"	1
+"PO000324J"	"Chagga"	90	"rs2814778"	"CC"	0.9781
+"PO000324J"	"Chagga"	90	"rs2814778"	"CT"	0.02176
+"PO000324J"	"Chagga"	90	"rs2814778"	"TC"	0.02176
+"PO000324J"	"Chagga"	90	"rs2814778"	"TT"	0.000121
+"PO000023F"	"Cheyenne, Southern"	112	"rs2814778"	"CC"	0.00007695
+"PO000023F"	"Cheyenne, Southern"	112	"rs2814778"	"CT"	0.01754
+"PO000023F"	"Cheyenne, Southern"	112	"rs2814778"	"TC"	0.01754
+"PO000023F"	"Cheyenne, Southern"	112	"rs2814778"	"TT"	1
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs2814778"	"CC"	0.00002829
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs2814778"	"CT"	0.01064
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs2814778"	"TC"	0.01064
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs2814778"	"TT"	1
+"PO000327M"	"Chuvash"	84	"rs2814778"	"CC"	0.0001352
+"PO000327M"	"Chuvash"	84	"rs2814778"	"CT"	0.02326
+"PO000327M"	"Chuvash"	84	"rs2814778"	"TC"	0.02326
+"PO000327M"	"Chuvash"	84	"rs2814778"	"TT"	1
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs2814778"	"CC"	0.005476
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs2814778"	"TC"	0.137
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs2814778"	"TT"	0.8575
+"PO000007H"	"Danes"	102	"rs2814778"	"CC"	0.00009246
+"PO000007H"	"Danes"	102	"rs2814778"	"CT"	0.01923
+"PO000007H"	"Danes"	102	"rs2814778"	"TC"	0.01923
+"PO000007H"	"Danes"	102	"rs2814778"	"TT"	1
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs2814778"	"CC"	1
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs2814778"	"CT"	0.01
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs2814778"	"TC"	0.01
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs2814778"	"TT"	0.000025
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs2814778"	"CC"	0.6068
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs2814778"	"CT"	0.3443
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs2814778"	"TC"	0.3443
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs2814778"	"TT"	0.04884
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs2814778"	"CC"	0.000025
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs2814778"	"CT"	0.01
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs2814778"	"TC"	0.01
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs2814778"	"TT"	1
+"PO000018J"	"Finns"	72	"rs2814778"	"CC"	0.0001826
+"PO000018J"	"Finns"	72	"rs2814778"	"CT"	0.02703
+"PO000018J"	"Finns"	72	"rs2814778"	"TC"	0.02703
+"PO000018J"	"Finns"	72	"rs2814778"	"TT"	1
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs2814778"	"CC"	1
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs2814778"	"CT"	0.008772
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs2814778"	"TC"	0.008772
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs2814778"	"TT"	0.00001924
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs2814778"	"CC"	0.00002311
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs2814778"	"CT"	0.009615
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs2814778"	"TC"	0.009615
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs2814778"	"TT"	1
+"PO000003D"	"Hakka, males"	86	"rs2814778"	"CC"	0.0001291
+"PO000003D"	"Hakka, males"	86	"rs2814778"	"CT"	0.02273
+"PO000003D"	"Hakka, males"	86	"rs2814778"	"TC"	0.02273
+"PO000003D"	"Hakka, males"	86	"rs2814778"	"TT"	1
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs2814778"	"CC"	0.00002225
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs2814778"	"CT"	0.009434
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs2814778"	"TC"	0.009434
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs2814778"	"TT"	1
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs2814778"	"CC"	0.00002311
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs2814778"	"CT"	0.009615
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs2814778"	"TC"	0.009615
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs2814778"	"TT"	1
+"PO000097Q"	"Hausa"	78	"rs2814778"	"CC"	1
+"PO000097Q"	"Hausa"	78	"rs2814778"	"CT"	0.025
+"PO000097Q"	"Hausa"	78	"rs2814778"	"TC"	0.025
+"PO000097Q"	"Hausa"	78	"rs2814778"	"TT"	0.0001563
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs2814778"	"CC"	0.000361
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs2814778"	"CT"	0.009083
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs2814778"	"TC"	0.03728
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs2814778"	"TT"	0.9624
+"PO000096P"	"Ibo"	96	"rs2814778"	"CC"	1
+"PO000096P"	"Ibo"	96	"rs2814778"	"CT"	0.02041
+"PO000096P"	"Ibo"	96	"rs2814778"	"TC"	0.02041
+"PO000096P"	"Ibo"	96	"rs2814778"	"TT"	0.0001041
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs2814778"	"CC"	0.00002356
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs2814778"	"CT"	0.009709
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs2814778"	"TC"	0.009709
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs2814778"	"TT"	1
+"PO000057M"	"Irish"	232	"rs2814778"	"CC"	0.000169
+"PO000057M"	"Irish"	232	"rs2814778"	"CT"	0.02566
+"PO000057M"	"Irish"	232	"rs2814778"	"TC"	0.02566
+"PO000057M"	"Irish"	232	"rs2814778"	"TT"	0.9742
+"PO000010B"	"Japanese"	112	"rs2814778"	"CC"	0.00007695
+"PO000010B"	"Japanese"	112	"rs2814778"	"CT"	0.01754
+"PO000010B"	"Japanese"	112	"rs2814778"	"TC"	0.01754
+"PO000010B"	"Japanese"	112	"rs2814778"	"TT"	1
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs2814778"	"CC"	0.00002268
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs2814778"	"CT"	0.009524
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs2814778"	"TC"	0.009524
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs2814778"	"TT"	1
+"PO000028K"	"Karitiana"	114	"rs2814778"	"CC"	0.0003312
+"PO000028K"	"Karitiana"	114	"rs2814778"	"CT"	0.03574
+"PO000028K"	"Karitiana"	114	"rs2814778"	"TC"	0.03574
+"PO000028K"	"Karitiana"	114	"rs2814778"	"TT"	0.9639
+"PO000325K"	"Khanty"	100	"rs2814778"	"CC"	0.00009612
+"PO000325K"	"Khanty"	100	"rs2814778"	"CT"	0.01961
+"PO000325K"	"Khanty"	100	"rs2814778"	"TC"	0.01961
+"PO000325K"	"Khanty"	100	"rs2814778"	"TT"	1
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs2814778"	"CC"	0.00002403
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs2814778"	"CT"	0.009804
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs2814778"	"TC"	0.009804
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs2814778"	"TT"	1
+"PO000326L"	"Komi-Zyrian"	94	"rs2814778"	"CC"	0.0001085
+"PO000326L"	"Komi-Zyrian"	94	"rs2814778"	"CT"	0.02083
+"PO000326L"	"Komi-Zyrian"	94	"rs2814778"	"TC"	0.02083
+"PO000326L"	"Komi-Zyrian"	94	"rs2814778"	"TT"	1
+"PO000030D"	"Korean"	132	"rs2814778"	"CC"	0.00005569
+"PO000030D"	"Korean"	132	"rs2814778"	"CT"	0.01493
+"PO000030D"	"Korean"	132	"rs2814778"	"TC"	0.01493
+"PO000030D"	"Korean"	132	"rs2814778"	"TT"	1
+"PO000671O"	"Lao Long"	238	"rs2814778"	"CC"	0.000081
+"PO000671O"	"Lao Long"	238	"rs2814778"	"CT"	0.01784
+"PO000671O"	"Lao Long"	238	"rs2814778"	"TC"	0.01784
+"PO000671O"	"Lao Long"	238	"rs2814778"	"TT"	0.9821
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs2814778"	"CC"	1
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs2814778"	"CT"	0.01031
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs2814778"	"TC"	0.01
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs2814778"	"TT"	0.000025
+"PO000456P"	"Masai"	44	"rs2814778"	"CC"	0.9487
+"PO000456P"	"Masai"	44	"rs2814778"	"CT"	0.05065
+"PO000456P"	"Masai"	44	"rs2814778"	"TC"	0.05065
+"PO000456P"	"Masai"	44	"rs2814778"	"TT"	0.000676
+"PO000013E"	"Maya, Yucatec"	106	"rs2814778"	"CC"	0.000441
+"PO000013E"	"Maya, Yucatec"	106	"rs2814778"	"CT"	0.04112
+"PO000013E"	"Maya, Yucatec"	106	"rs2814778"	"TC"	0.04112
+"PO000013E"	"Maya, Yucatec"	106	"rs2814778"	"TT"	0.9584
+"PO000006G"	"Mbuti Pygmies"	78	"rs2814778"	"CC"	0.9467
+"PO000006G"	"Mbuti Pygmies"	78	"rs2814778"	"CT"	0.05254
+"PO000006G"	"Mbuti Pygmies"	78	"rs2814778"	"TC"	0.05254
+"PO000006G"	"Mbuti Pygmies"	78	"rs2814778"	"TT"	0.000729
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs2814778"	"CC"	1
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs2814778"	"CT"	0.01163
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs2814778"	"TC"	0.01163
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs2814778"	"TT"	0.0000338
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs2814778"	"CC"	0.000961
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs2814778"	"TC"	0.06008
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs2814778"	"TT"	0.939
+"PO000063J"	"Micronesia, unrelated"	78	"rs2814778"	"CC"	0.0001563
+"PO000063J"	"Micronesia, unrelated"	78	"rs2814778"	"CT"	0.025
+"PO000063J"	"Micronesia, unrelated"	78	"rs2814778"	"TC"	0.025
+"PO000063J"	"Micronesia, unrelated"	78	"rs2814778"	"TT"	1
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs2814778"	"CC"	0.000036
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs2814778"	"CT"	0.01193
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs2814778"	"TC"	0.01193
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs2814778"	"TT"	0.988
+"PO000012D"	"Nasioi speakers"	48	"rs2814778"	"CC"	0.0004
+"PO000012D"	"Nasioi speakers"	48	"rs2814778"	"CT"	0.04
+"PO000012D"	"Nasioi speakers"	48	"rs2814778"	"TC"	0.04
+"PO000012D"	"Nasioi speakers"	48	"rs2814778"	"TT"	1
+"PO000069P"	"Peruvian Quechuan"	46	"rs2814778"	"CC"	0.000434
+"PO000069P"	"Peruvian Quechuan"	46	"rs2814778"	"CT"	0.04348
+"PO000069P"	"Peruvian Quechuan"	46	"rs2814778"	"TC"	0.04167
+"PO000069P"	"Peruvian Quechuan"	46	"rs2814778"	"TT"	1
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs2814778"	"CC"	0.001681
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs2814778"	"CT"	0.07864
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs2814778"	"TC"	0.07864
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs2814778"	"TT"	0.9197
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs2814778"	"CC"	0.01932
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs2814778"	"TC"	0.2394
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs2814778"	"TT"	0.7413
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs2814778"	"CC"	0.00002657
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs2814778"	"CT"	0.01031
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs2814778"	"TC"	0.01031
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs2814778"	"TT"	1
+"PO000019K"	"Russians"	96	"rs2814778"	"CC"	0.0001041
+"PO000019K"	"Russians"	96	"rs2814778"	"CT"	0.02041
+"PO000019K"	"Russians"	96	"rs2814778"	"TC"	0.02041
+"PO000019K"	"Russians"	96	"rs2814778"	"TT"	1
+"PO000019K"	"Russians, Archangel'sk"	68	"rs2814778"	"CC"	0.0002041
+"PO000019K"	"Russians, Archangel'sk"	68	"rs2814778"	"CT"	0.02857
+"PO000019K"	"Russians, Archangel'sk"	68	"rs2814778"	"TC"	0.02857
+"PO000019K"	"Russians, Archangel'sk"	68	"rs2814778"	"TT"	1
+"PO000095O"	"Samaritans"	82	"rs2814778"	"CC"	0.0001417
+"PO000095O"	"Samaritans"	82	"rs2814778"	"CT"	0.02381
+"PO000095O"	"Samaritans"	82	"rs2814778"	"TC"	0.02381
+"PO000095O"	"Samaritans"	82	"rs2814778"	"TT"	1
+"PO000009J"	"San Francisco Chinese"	124	"rs2814778"	"CC"	0.00006299
+"PO000009J"	"San Francisco Chinese"	124	"rs2814778"	"CT"	0.01587
+"PO000009J"	"San Francisco Chinese"	124	"rs2814778"	"TC"	0.01587
+"PO000009J"	"San Francisco Chinese"	124	"rs2814778"	"TT"	1
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs2814778"	"CC"	0.00002356
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs2814778"	"CT"	0.009709
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs2814778"	"TC"	0.009709
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs2814778"	"TT"	1
+"PO000014F"	"Surui, Rondonia"	100	"rs2814778"	"CC"	0.00009612
+"PO000014F"	"Surui, Rondonia"	100	"rs2814778"	"CT"	0.01961
+"PO000014F"	"Surui, Rondonia"	100	"rs2814778"	"TC"	0.01961
+"PO000014F"	"Surui, Rondonia"	100	"rs2814778"	"TT"	1
+"PO000009J"	"Taiwanese Han"	100	"rs2814778"	"CC"	0.00009612
+"PO000009J"	"Taiwanese Han"	100	"rs2814778"	"CT"	0.01961
+"PO000009J"	"Taiwanese Han"	100	"rs2814778"	"TC"	0.01961
+"PO000009J"	"Taiwanese Han"	100	"rs2814778"	"TT"	1
+"PO000027J"	"Ticuna, Related"	134	"rs2814778"	"CC"	0.00005407
+"PO000027J"	"Ticuna, Related"	134	"rs2814778"	"CT"	0.01471
+"PO000027J"	"Ticuna, Related"	134	"rs2814778"	"TC"	0.01471
+"PO000027J"	"Ticuna, Related"	134	"rs2814778"	"TT"	1
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs2814778"	"CC"	0.000081
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs2814778"	"CT"	0.0179
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs2814778"	"TC"	0.0179
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs2814778"	"TT"	0.9892
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs2814778"	"CC"	0.000025
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs2814778"	"CT"	0.01
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs2814778"	"TC"	0.01
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs2814778"	"TT"	1
+"PO000011C"	"Yakut"	102	"rs2814778"	"CC"	0.00009246
+"PO000011C"	"Yakut"	102	"rs2814778"	"CT"	0.01923
+"PO000011C"	"Yakut"	102	"rs2814778"	"TC"	0.01923
+"PO000011C"	"Yakut"	102	"rs2814778"	"TT"	1
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs2814778"	"CC"	0.2621
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs2814778"	"CT"	0.4997
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs2814778"	"TC"	0.4997
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs2814778"	"TT"	0.2381
+"PO000036J"	"Yoruba"	156	"rs2814778"	"CC"	1
+"PO000036J"	"Yoruba"	156	"rs2814778"	"CT"	0.01266
+"PO000036J"	"Yoruba"	156	"rs2814778"	"TC"	0.01266
+"PO000036J"	"Yoruba"	156	"rs2814778"	"TT"	0.00004006
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs2814778"	"CC"	0.99
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs2814778"	"CT"	0.01274
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs2814778"	"TC"	0.00995
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs2814778"	"TT"	0.000025
+"PO000017I"	"Adygei"	108	"rs310644"	"CC"	0.002209
+"PO000017I"	"Adygei"	108	"rs310644"	"CT"	0.08958
+"PO000017I"	"Adygei"	108	"rs310644"	"TT"	0.9082
+"PO000098R"	"African American"	182	"rs310644"	"CC"	0.6642
+"PO000098R"	"African American"	182	"rs310644"	"CT"	0.3016
+"PO000098R"	"African American"	182	"rs310644"	"TT"	0.03423
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs310644"	"CC"	0.4624
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs310644"	"CT"	0.4352
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs310644"	"TT"	0.1024
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs310644"	"CC"	0.7482
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs310644"	"CT"	0.2336
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs310644"	"TT"	0.01823
+"PO000002C"	"Ami, males"	80	"rs310644"	"CC"	0.000676
+"PO000002C"	"Ami, males"	80	"rs310644"	"CT"	0.05065
+"PO000002C"	"Ami, males"	80	"rs310644"	"TT"	0.9487
+"PO000033G"	"Arizona Pima"	104	"rs310644"	"AA"	0.9421
+"PO000033G"	"Arizona Pima"	104	"rs310644"	"AG"	0.05707
+"PO000033G"	"Arizona Pima"	104	"rs310644"	"CC"	0.0008644
+"PO000033G"	"Arizona Pima"	104	"rs310644"	"CT"	0.05707
+"PO000033G"	"Arizona Pima"	104	"rs310644"	"GG"	0.0008644
+"PO000033G"	"Arizona Pima"	104	"rs310644"	"TT"	0.9421
+"PO000038L"	"Ashkenazi Jews"	166	"rs310644"	"CC"	0.004624
+"PO000038L"	"Ashkenazi Jews"	166	"rs310644"	"CT"	0.1268
+"PO000038L"	"Ashkenazi Jews"	166	"rs310644"	"TT"	0.8686
+"PO000021D"	"Atayal"	84	"rs310644"	"CC"	0.0001352
+"PO000021D"	"Atayal"	84	"rs310644"	"CT"	0.02326
+"PO000021D"	"Atayal"	84	"rs310644"	"TT"	1
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs310644"	"CC"	0.1429
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs310644"	"CT"	0.4702
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs310644"	"TT"	0.3869
+"PO000005F"	"Biaka Pygmies"	140	"rs310644"	"CC"	0.9702
+"PO000005F"	"Biaka Pygmies"	140	"rs310644"	"CT"	0.02955
+"PO000005F"	"Biaka Pygmies"	140	"rs310644"	"TT"	0.000225
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs310644"	"CC"	0.008649
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs310644"	"CT"	0.1687
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs310644"	"TT"	0.8226
+"PO000022E"	"Cambodian Americans"	52	"rs310644"	"CC"	0.0169
+"PO000022E"	"Cambodian Americans"	52	"rs310644"	"CT"	0.2262
+"PO000022E"	"Cambodian Americans"	52	"rs310644"	"TT"	0.7569
+"PO000324J"	"Chagga"	90	"rs310644"	"CC"	0.8874
+"PO000324J"	"Chagga"	90	"rs310644"	"CT"	0.1093
+"PO000324J"	"Chagga"	90	"rs310644"	"TT"	0.003364
+"PO000023F"	"Cheyenne, Southern"	112	"rs310644"	"AA"	0.9471
+"PO000023F"	"Cheyenne, Southern"	112	"rs310644"	"AG"	0.05216
+"PO000023F"	"Cheyenne, Southern"	112	"rs310644"	"CC"	0.0007182
+"PO000023F"	"Cheyenne, Southern"	112	"rs310644"	"CT"	0.05216
+"PO000023F"	"Cheyenne, Southern"	112	"rs310644"	"GG"	0.0007182
+"PO000023F"	"Cheyenne, Southern"	112	"rs310644"	"TT"	0.9471
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs310644"	"CC"	0.001024
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs310644"	"CT"	0.06195
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs310644"	"TT"	0.937
+"PO000327M"	"Chuvash"	84	"rs310644"	"CC"	0.0001352
+"PO000327M"	"Chuvash"	84	"rs310644"	"CT"	0.02326
+"PO000327M"	"Chuvash"	84	"rs310644"	"TT"	1
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs310644"	"CC"	0.01488
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs310644"	"CT"	0.2142
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs310644"	"TT"	0.7709
+"PO000007H"	"Danes"	102	"rs310644"	"CC"	0.0049
+"PO000007H"	"Danes"	102	"rs310644"	"CT"	0.1302
+"PO000007H"	"Danes"	102	"rs310644"	"TT"	0.8649
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs310644"	"CC"	0.8724
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs310644"	"CT"	0.1233
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs310644"	"TT"	0.004356
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs310644"	"CC"	0.4858
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs310644"	"CT"	0.4224
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs310644"	"TT"	0.09181
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs310644"	"CC"	0.0016
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs310644"	"CT"	0.0768
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs310644"	"TT"	0.9216
+"PO000018J"	"Finns"	72	"rs310644"	"CC"	0.000225
+"PO000018J"	"Finns"	72	"rs310644"	"CT"	0.02955
+"PO000018J"	"Finns"	72	"rs310644"	"TT"	0.9702
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs310644"	"CC"	0.8317
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs310644"	"CT"	0.1605
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs310644"	"TT"	0.007744
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs310644"	"CC"	0.2034
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs310644"	"CT"	0.4952
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs310644"	"TT"	0.3014
+"PO000003D"	"Hakka, males"	86	"rs310644"	"CC"	0.000676
+"PO000003D"	"Hakka, males"	86	"rs310644"	"CT"	0.05065
+"PO000003D"	"Hakka, males"	86	"rs310644"	"TT"	0.9487
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs310644"	"CC"	0.002704
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs310644"	"CT"	0.09859
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs310644"	"TT"	0.8987
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs310644"	"CC"	0.001156
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs310644"	"CT"	0.06569
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs310644"	"TT"	0.9332
+"PO000097Q"	"Hausa"	78	"rs310644"	"CC"	0.6939
+"PO000097Q"	"Hausa"	78	"rs310644"	"CT"	0.2782
+"PO000097Q"	"Hausa"	78	"rs310644"	"TT"	0.02789
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs310644"	"CC"	0.003721
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs310644"	"CT"	0.1146
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs310644"	"TT"	0.8817
+"PO000096P"	"Ibo"	96	"rs310644"	"CC"	0.9781
+"PO000096P"	"Ibo"	96	"rs310644"	"CT"	0.02176
+"PO000096P"	"Ibo"	96	"rs310644"	"TT"	0.000121
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs310644"	"CC"	0.1498
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs310644"	"CT"	0.4745
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs310644"	"TT"	0.3758
+"PO000057M"	"Irish"	232	"rs310644"	"CC"	0.0025
+"PO000057M"	"Irish"	232	"rs310644"	"CT"	0.095
+"PO000057M"	"Irish"	232	"rs310644"	"TT"	0.9025
+"PO000010B"	"Japanese"	112	"rs310644"	"CC"	0.000121
+"PO000010B"	"Japanese"	112	"rs310644"	"CT"	0.02176
+"PO000010B"	"Japanese"	112	"rs310644"	"TT"	0.9781
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs310644"	"CC"	0.000196
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs310644"	"CT"	0.02761
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs310644"	"TT"	0.9722
+"PO000028K"	"Karitiana"	114	"rs310644"	"CC"	0.02164
+"PO000028K"	"Karitiana"	114	"rs310644"	"CT"	0.2509
+"PO000028K"	"Karitiana"	114	"rs310644"	"TT"	0.7274
+"PO000325K"	"Khanty"	100	"rs310644"	"CC"	0.000961
+"PO000325K"	"Khanty"	100	"rs310644"	"CT"	0.06008
+"PO000325K"	"Khanty"	100	"rs310644"	"TT"	0.939
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs310644"	"CC"	0.002025
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs310644"	"CT"	0.08595
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs310644"	"TT"	0.912
+"PO000326L"	"Komi-Zyrian"	94	"rs310644"	"CC"	0.0001085
+"PO000326L"	"Komi-Zyrian"	94	"rs310644"	"CT"	0.02083
+"PO000326L"	"Komi-Zyrian"	94	"rs310644"	"TT"	1
+"PO000030D"	"Korean"	132	"rs310644"	"CC"	0.003249
+"PO000030D"	"Korean"	132	"rs310644"	"CT"	0.1075
+"PO000030D"	"Korean"	132	"rs310644"	"TT"	0.8892
+"PO000671O"	"Lao Long"	238	"rs310644"	"CC"	0.01232
+"PO000671O"	"Lao Long"	238	"rs310644"	"CT"	0.1974
+"PO000671O"	"Lao Long"	238	"rs310644"	"TT"	0.7903
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs310644"	"CC"	0.9006
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs310644"	"CT"	0.0968
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs310644"	"TT"	0.002601
+"PO000456P"	"Masai"	44	"rs310644"	"CC"	0.6225
+"PO000456P"	"Masai"	44	"rs310644"	"CT"	0.333
+"PO000456P"	"Masai"	44	"rs310644"	"TT"	0.04452
+"PO000013E"	"Maya, Yucatec"	106	"rs310644"	"CC"	0.005329
+"PO000013E"	"Maya, Yucatec"	106	"rs310644"	"CT"	0.1353
+"PO000013E"	"Maya, Yucatec"	106	"rs310644"	"TT"	0.8593
+"PO000006G"	"Mbuti Pygmies"	78	"rs310644"	"CC"	0.9722
+"PO000006G"	"Mbuti Pygmies"	78	"rs310644"	"CT"	0.02761
+"PO000006G"	"Mbuti Pygmies"	78	"rs310644"	"TT"	0.000196
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs310644"	"CC"	0.9197
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs310644"	"CT"	0.07864
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs310644"	"TT"	0.001681
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs310644"	"CC"	0.0049
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs310644"	"CT"	0.1302
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs310644"	"TT"	0.8649
+"PO000063J"	"Micronesia, unrelated"	78	"rs310644"	"CC"	0.05856
+"PO000063J"	"Micronesia, unrelated"	78	"rs310644"	"CT"	0.3669
+"PO000063J"	"Micronesia, unrelated"	78	"rs310644"	"TT"	0.5746
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs310644"	"CC"	0.000784
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs310644"	"CT"	0.05443
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs310644"	"TT"	0.9448
+"PO000012D"	"Nasioi speakers"	48	"rs310644"	"CC"	0.632
+"PO000012D"	"Nasioi speakers"	48	"rs310644"	"CT"	0.326
+"PO000012D"	"Nasioi speakers"	48	"rs310644"	"TT"	0.04202
+"PO000069P"	"Peruvian Quechuan"	46	"rs310644"	"CC"	0.002304
+"PO000069P"	"Peruvian Quechuan"	46	"rs310644"	"CT"	0.09139
+"PO000069P"	"Peruvian Quechuan"	46	"rs310644"	"TT"	0.9063
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs310644"	"CC"	0.01124
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs310644"	"CT"	0.1895
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs310644"	"TT"	0.7992
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs310644"	"CC"	0.03168
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs310644"	"CT"	0.2926
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs310644"	"TT"	0.6757
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs310644"	"CC"	0.1332
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs310644"	"CT"	0.4636
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs310644"	"TT"	0.4032
+"PO000019K"	"Russians"	96	"rs310644"	"CC"	0.002916
+"PO000019K"	"Russians"	96	"rs310644"	"CT"	0.1022
+"PO000019K"	"Russians"	96	"rs310644"	"TT"	0.8949
+"PO000019K"	"Russians, Archangel'sk"	68	"rs310644"	"CC"	0.002209
+"PO000019K"	"Russians, Archangel'sk"	68	"rs310644"	"CT"	0.08958
+"PO000019K"	"Russians, Archangel'sk"	68	"rs310644"	"TT"	0.9082
+"PO000095O"	"Samaritans"	82	"rs310644"	"CC"	0.0001417
+"PO000095O"	"Samaritans"	82	"rs310644"	"CT"	0.02381
+"PO000095O"	"Samaritans"	82	"rs310644"	"TT"	1
+"PO000009J"	"San Francisco Chinese"	124	"rs310644"	"CC"	0.006241
+"PO000009J"	"San Francisco Chinese"	124	"rs310644"	"CT"	0.1455
+"PO000009J"	"San Francisco Chinese"	124	"rs310644"	"TT"	0.8482
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs310644"	"CC"	0.1989
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs310644"	"CT"	0.4942
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs310644"	"TT"	0.3069
+"PO000014F"	"Surui, Rondonia"	100	"rs310644"	"CC"	0.000576
+"PO000014F"	"Surui, Rondonia"	100	"rs310644"	"CT"	0.04685
+"PO000014F"	"Surui, Rondonia"	100	"rs310644"	"TT"	0.9526
+"PO000009J"	"Taiwanese Han"	100	"rs310644"	"CC"	0.000961
+"PO000009J"	"Taiwanese Han"	100	"rs310644"	"CT"	0.06008
+"PO000009J"	"Taiwanese Han"	100	"rs310644"	"TT"	0.939
+"PO000027J"	"Ticuna, Related"	134	"rs310644"	"CC"	0.006084
+"PO000027J"	"Ticuna, Related"	134	"rs310644"	"CT"	0.1438
+"PO000027J"	"Ticuna, Related"	134	"rs310644"	"TT"	0.8501
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs310644"	"CC"	0.002601
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs310644"	"CT"	0.0968
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs310644"	"TT"	0.9006
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs310644"	"CC"	0.01346
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs310644"	"CT"	0.2051
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs310644"	"TT"	0.7815
+"PO000011C"	"Yakut"	102	"rs310644"	"CC"	0.0004
+"PO000011C"	"Yakut"	102	"rs310644"	"CT"	0.0392
+"PO000011C"	"Yakut"	102	"rs310644"	"TT"	0.9604
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs310644"	"CC"	0.04494
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs310644"	"CT"	0.3341
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs310644"	"TT"	0.6209
+"PO000036J"	"Yoruba"	156	"rs310644"	"CC"	0.8798
+"PO000036J"	"Yoruba"	156	"rs310644"	"CT"	0.1163
+"PO000036J"	"Yoruba"	156	"rs310644"	"TT"	0.003844
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs310644"	"CC"	0.9178
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs310644"	"CT"	0.08047
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs310644"	"TT"	0.001764
+"PO000017I"	"Adygei"	108	"rs3737576"	"CC"	0.003249
+"PO000017I"	"Adygei"	108	"rs3737576"	"CT"	0.1075
+"PO000017I"	"Adygei"	108	"rs3737576"	"TC"	0.1075
+"PO000017I"	"Adygei"	108	"rs3737576"	"TT"	0.8892
+"PO000098R"	"African American"	182	"rs3737576"	"CC"	0.000784
+"PO000098R"	"African American"	182	"rs3737576"	"CT"	0.05443
+"PO000098R"	"African American"	182	"rs3737576"	"TC"	0.05443
+"PO000098R"	"African American"	182	"rs3737576"	"TT"	0.9448
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs3737576"	"CC"	0.001089
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs3737576"	"CT"	0.06382
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs3737576"	"TC"	0.06382
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs3737576"	"TT"	0.9351
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs3737576"	"CC"	0.000676
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs3737576"	"TC"	0.05065
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs3737576"	"TT"	0.9487
+"PO000002C"	"Ami, males"	80	"rs3737576"	"CC"	0.0001487
+"PO000002C"	"Ami, males"	80	"rs3737576"	"CT"	0.02439
+"PO000002C"	"Ami, males"	80	"rs3737576"	"TC"	0.02439
+"PO000002C"	"Ami, males"	80	"rs3737576"	"TT"	1
+"PO000033G"	"Arizona Pima"	104	"rs3737576"	"CC"	0.5848
+"PO000033G"	"Arizona Pima"	104	"rs3737576"	"CT"	0.3599
+"PO000033G"	"Arizona Pima"	104	"rs3737576"	"TC"	0.3599
+"PO000033G"	"Arizona Pima"	104	"rs3737576"	"TT"	0.05537
+"PO000038L"	"Ashkenazi Jews"	166	"rs3737576"	"CC"	0.001444
+"PO000038L"	"Ashkenazi Jews"	166	"rs3737576"	"CT"	0.07311
+"PO000038L"	"Ashkenazi Jews"	166	"rs3737576"	"TC"	0.07311
+"PO000038L"	"Ashkenazi Jews"	166	"rs3737576"	"TT"	0.9254
+"PO000021D"	"Atayal"	84	"rs3737576"	"CC"	0.0001352
+"PO000021D"	"Atayal"	84	"rs3737576"	"CT"	0.02326
+"PO000021D"	"Atayal"	84	"rs3737576"	"TC"	0.02326
+"PO000021D"	"Atayal"	84	"rs3737576"	"TT"	1
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs3737576"	"CC"	0.004096
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs3737576"	"CT"	0.1198
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs3737576"	"TC"	0.1198
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs3737576"	"TT"	0.8761
+"PO000005F"	"Biaka Pygmies"	140	"rs3737576"	"CC"	0.000196
+"PO000005F"	"Biaka Pygmies"	140	"rs3737576"	"CT"	0.02761
+"PO000005F"	"Biaka Pygmies"	140	"rs3737576"	"TC"	0.02761
+"PO000005F"	"Biaka Pygmies"	140	"rs3737576"	"TT"	0.9722
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs3737576"	"CC"	0.0036
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs3737576"	"CT"	0.1128
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs3737576"	"TC"	0.1128
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs3737576"	"TT"	0.8836
+"PO000022E"	"Cambodian Americans"	52	"rs3737576"	"CC"	0.001849
+"PO000022E"	"Cambodian Americans"	52	"rs3737576"	"CT"	0.0823
+"PO000022E"	"Cambodian Americans"	52	"rs3737576"	"TC"	0.0823
+"PO000022E"	"Cambodian Americans"	52	"rs3737576"	"TT"	0.9158
+"PO000324J"	"Chagga"	90	"rs3737576"	"CC"	0.0001181
+"PO000324J"	"Chagga"	90	"rs3737576"	"CT"	0.02174
+"PO000324J"	"Chagga"	90	"rs3737576"	"TC"	0.02174
+"PO000324J"	"Chagga"	90	"rs3737576"	"TT"	1
+"PO000023F"	"Cheyenne, Southern"	112	"rs3737576"	"CC"	0.3686
+"PO000023F"	"Cheyenne, Southern"	112	"rs3737576"	"CT"	0.4771
+"PO000023F"	"Cheyenne, Southern"	112	"rs3737576"	"TC"	0.4771
+"PO000023F"	"Cheyenne, Southern"	112	"rs3737576"	"TT"	0.1544
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs3737576"	"CC"	0.000729
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs3737576"	"CT"	0.05254
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs3737576"	"TC"	0.05254
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs3737576"	"TT"	0.9467
+"PO000327M"	"Chuvash"	84	"rs3737576"	"CC"	0.003721
+"PO000327M"	"Chuvash"	84	"rs3737576"	"CT"	0.1146
+"PO000327M"	"Chuvash"	84	"rs3737576"	"TC"	0.1146
+"PO000327M"	"Chuvash"	84	"rs3737576"	"TT"	0.8817
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs3737576"	"CC"	0.04537
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs3737576"	"TC"	0.3353
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs3737576"	"TT"	0.6194
+"PO000007H"	"Danes"	102	"rs3737576"	"CC"	0.0016
+"PO000007H"	"Danes"	102	"rs3737576"	"CT"	0.0768
+"PO000007H"	"Danes"	102	"rs3737576"	"TC"	0.0768
+"PO000007H"	"Danes"	102	"rs3737576"	"TT"	0.9216
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs3737576"	"CC"	0.000625
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs3737576"	"CT"	0.04875
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs3737576"	"TC"	0.04875
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs3737576"	"TT"	0.9506
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs3737576"	"CC"	0.0002296
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs3737576"	"CT"	0.0303
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs3737576"	"TC"	0.0303
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs3737576"	"TT"	1
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs3737576"	"CC"	0.0102
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs3737576"	"CT"	0.1816
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs3737576"	"TC"	0.1816
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs3737576"	"TT"	0.8082
+"PO000018J"	"Finns"	72	"rs3737576"	"CC"	0.04494
+"PO000018J"	"Finns"	72	"rs3737576"	"CT"	0.3341
+"PO000018J"	"Finns"	72	"rs3737576"	"TC"	0.3341
+"PO000018J"	"Finns"	72	"rs3737576"	"TT"	0.6209
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs3737576"	"CC"	0.000081
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs3737576"	"CT"	0.01784
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs3737576"	"TC"	0.01784
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs3737576"	"TT"	0.9821
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs3737576"	"CC"	0.001936
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs3737576"	"CT"	0.08413
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs3737576"	"TC"	0.08413
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs3737576"	"TT"	0.9139
+"PO000003D"	"Hakka, males"	86	"rs3737576"	"CC"	0.007744
+"PO000003D"	"Hakka, males"	86	"rs3737576"	"CT"	0.1605
+"PO000003D"	"Hakka, males"	86	"rs3737576"	"TC"	0.1605
+"PO000003D"	"Hakka, males"	86	"rs3737576"	"TT"	0.8317
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs3737576"	"CC"	0.005041
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs3737576"	"CT"	0.1319
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs3737576"	"TC"	0.1319
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs3737576"	"TT"	0.863
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs3737576"	"CC"	0.01254
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs3737576"	"CT"	0.1989
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs3737576"	"TC"	0.1989
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs3737576"	"TT"	0.7885
+"PO000097Q"	"Hausa"	78	"rs3737576"	"CC"	0.0001563
+"PO000097Q"	"Hausa"	78	"rs3737576"	"CT"	0.025
+"PO000097Q"	"Hausa"	78	"rs3737576"	"TC"	0.025
+"PO000097Q"	"Hausa"	78	"rs3737576"	"TT"	1
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs3737576"	"CC"	0.000784
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs3737576"	"CT"	0.05443
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs3737576"	"TC"	0.05443
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs3737576"	"TT"	0.9448
+"PO000096P"	"Ibo"	96	"rs3737576"	"CC"	0.001024
+"PO000096P"	"Ibo"	96	"rs3737576"	"CT"	0.06195
+"PO000096P"	"Ibo"	96	"rs3737576"	"TC"	0.06195
+"PO000096P"	"Ibo"	96	"rs3737576"	"TT"	0.937
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs3737576"	"CC"	0.000841
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs3737576"	"CT"	0.05632
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs3737576"	"TC"	0.05632
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs3737576"	"TT"	0.9428
+"PO000057M"	"Irish"	232	"rs3737576"	"CC"	0.002401
+"PO000057M"	"Irish"	232	"rs3737576"	"CT"	0.0932
+"PO000057M"	"Irish"	232	"rs3737576"	"TC"	0.0932
+"PO000057M"	"Irish"	232	"rs3737576"	"TT"	0.9044
+"PO000010B"	"Japanese"	112	"rs3737576"	"CC"	0.007225
+"PO000010B"	"Japanese"	112	"rs3737576"	"CT"	0.1556
+"PO000010B"	"Japanese"	112	"rs3737576"	"TC"	0.1556
+"PO000010B"	"Japanese"	112	"rs3737576"	"TT"	0.8372
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs3737576"	"CC"	0.01563
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs3737576"	"CT"	0.2188
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs3737576"	"TC"	0.2188
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs3737576"	"TT"	0.7656
+"PO000028K"	"Karitiana"	114	"rs3737576"	"CC"	0.9274
+"PO000028K"	"Karitiana"	114	"rs3737576"	"CT"	0.07126
+"PO000028K"	"Karitiana"	114	"rs3737576"	"TC"	0.07126
+"PO000028K"	"Karitiana"	114	"rs3737576"	"TT"	0.001369
+"PO000325K"	"Khanty"	100	"rs3737576"	"CC"	0.08762
+"PO000325K"	"Khanty"	100	"rs3737576"	"CT"	0.4168
+"PO000325K"	"Khanty"	100	"rs3737576"	"TC"	0.4168
+"PO000325K"	"Khanty"	100	"rs3737576"	"TT"	0.4956
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs3737576"	"CC"	0.003721
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs3737576"	"CT"	0.1146
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs3737576"	"TC"	0.1146
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs3737576"	"TT"	0.8817
+"PO000326L"	"Komi-Zyrian"	94	"rs3737576"	"CC"	0.05712
+"PO000326L"	"Komi-Zyrian"	94	"rs3737576"	"CT"	0.3638
+"PO000326L"	"Komi-Zyrian"	94	"rs3737576"	"TC"	0.3638
+"PO000326L"	"Komi-Zyrian"	94	"rs3737576"	"TT"	0.5791
+"PO000030D"	"Korean"	132	"rs3737576"	"CC"	0.004356
+"PO000030D"	"Korean"	132	"rs3737576"	"CT"	0.1233
+"PO000030D"	"Korean"	132	"rs3737576"	"TC"	0.1233
+"PO000030D"	"Korean"	132	"rs3737576"	"TT"	0.8724
+"PO000671O"	"Lao Long"	238	"rs3737576"	"CC"	0.003136
+"PO000671O"	"Lao Long"	238	"rs3737576"	"CT"	0.1057
+"PO000671O"	"Lao Long"	238	"rs3737576"	"TC"	0.1057
+"PO000671O"	"Lao Long"	238	"rs3737576"	"TT"	0.8911
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs3737576"	"CC"	0.0001
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs3737576"	"CT"	0.0198
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs3737576"	"TC"	0.0198
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs3737576"	"TT"	0.9801
+"PO000456P"	"Masai"	44	"rs3737576"	"CC"	0.0004726
+"PO000456P"	"Masai"	44	"rs3737576"	"CT"	0.04348
+"PO000456P"	"Masai"	44	"rs3737576"	"TC"	0.04348
+"PO000456P"	"Masai"	44	"rs3737576"	"TT"	1
+"PO000013E"	"Maya, Yucatec"	106	"rs3737576"	"CC"	0.25
+"PO000013E"	"Maya, Yucatec"	106	"rs3737576"	"CT"	0.5
+"PO000013E"	"Maya, Yucatec"	106	"rs3737576"	"TC"	0.5
+"PO000013E"	"Maya, Yucatec"	106	"rs3737576"	"TT"	0.25
+"PO000006G"	"Mbuti Pygmies"	78	"rs3737576"	"CC"	0.0001563
+"PO000006G"	"Mbuti Pygmies"	78	"rs3737576"	"CT"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs3737576"	"TC"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs3737576"	"TT"	1
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs3737576"	"CC"	0.000036
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs3737576"	"CT"	0.01193
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs3737576"	"TC"	0.01193
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs3737576"	"TT"	0.988
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs3737576"	"CC"	0.1347
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs3737576"	"TC"	0.4646
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs3737576"	"TT"	0.4007
+"PO000063J"	"Micronesia, unrelated"	78	"rs3737576"	"CC"	0.0001563
+"PO000063J"	"Micronesia, unrelated"	78	"rs3737576"	"CT"	0.025
+"PO000063J"	"Micronesia, unrelated"	78	"rs3737576"	"TC"	0.025
+"PO000063J"	"Micronesia, unrelated"	78	"rs3737576"	"TT"	1
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs3737576"	"CC"	0.003969
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs3737576"	"CT"	0.1181
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs3737576"	"TC"	0.1181
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs3737576"	"TT"	0.878
+"PO000012D"	"Nasioi speakers"	48	"rs3737576"	"CC"	0.0004
+"PO000012D"	"Nasioi speakers"	48	"rs3737576"	"CT"	0.04
+"PO000012D"	"Nasioi speakers"	48	"rs3737576"	"TC"	0.04
+"PO000012D"	"Nasioi speakers"	48	"rs3737576"	"TT"	1
+"PO000069P"	"Peruvian Quechuan"	46	"rs3737576"	"CC"	0.7188
+"PO000069P"	"Peruvian Quechuan"	46	"rs3737576"	"CT"	0.172
+"PO000069P"	"Peruvian Quechuan"	46	"rs3737576"	"TC"	0.2581
+"PO000069P"	"Peruvian Quechuan"	46	"rs3737576"	"TT"	0.02316
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs3737576"	"CC"	0.4816
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs3737576"	"CT"	0.4247
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs3737576"	"TC"	0.4247
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs3737576"	"TT"	0.09364
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs3737576"	"CC"	0.0102
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs3737576"	"TC"	0.1816
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs3737576"	"TT"	0.8082
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs3737576"	"CC"	0.002209
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs3737576"	"CT"	0.08958
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs3737576"	"TC"	0.08958
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs3737576"	"TT"	0.9082
+"PO000019K"	"Russians"	96	"rs3737576"	"CC"	0.0144
+"PO000019K"	"Russians"	96	"rs3737576"	"CT"	0.2112
+"PO000019K"	"Russians"	96	"rs3737576"	"TC"	0.2112
+"PO000019K"	"Russians"	96	"rs3737576"	"TT"	0.7744
+"PO000019K"	"Russians, Archangel'sk"	68	"rs3737576"	"CC"	0.01563
+"PO000019K"	"Russians, Archangel'sk"	68	"rs3737576"	"CT"	0.2188
+"PO000019K"	"Russians, Archangel'sk"	68	"rs3737576"	"TC"	0.2188
+"PO000019K"	"Russians, Archangel'sk"	68	"rs3737576"	"TT"	0.7656
+"PO000095O"	"Samaritans"	82	"rs3737576"	"CC"	0.004356
+"PO000095O"	"Samaritans"	82	"rs3737576"	"CT"	0.1233
+"PO000095O"	"Samaritans"	82	"rs3737576"	"TC"	0.1233
+"PO000095O"	"Samaritans"	82	"rs3737576"	"TT"	0.8724
+"PO000009J"	"San Francisco Chinese"	124	"rs3737576"	"CC"	0.0222
+"PO000009J"	"San Francisco Chinese"	124	"rs3737576"	"CT"	0.2536
+"PO000009J"	"San Francisco Chinese"	124	"rs3737576"	"TC"	0.2536
+"PO000009J"	"San Francisco Chinese"	124	"rs3737576"	"TT"	0.7242
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs3737576"	"CC"	0.0004
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs3737576"	"CT"	0.0392
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs3737576"	"TC"	0.0392
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs3737576"	"TT"	0.9604
+"PO000014F"	"Surui, Rondonia"	100	"rs3737576"	"CC"	0.7344
+"PO000014F"	"Surui, Rondonia"	100	"rs3737576"	"CT"	0.2451
+"PO000014F"	"Surui, Rondonia"	100	"rs3737576"	"TC"	0.2451
+"PO000014F"	"Surui, Rondonia"	100	"rs3737576"	"TT"	0.02045
+"PO000009J"	"Taiwanese Han"	100	"rs3737576"	"CC"	0.001681
+"PO000009J"	"Taiwanese Han"	100	"rs3737576"	"CT"	0.07864
+"PO000009J"	"Taiwanese Han"	100	"rs3737576"	"TC"	0.07864
+"PO000009J"	"Taiwanese Han"	100	"rs3737576"	"TT"	0.9197
+"PO000027J"	"Ticuna, Related"	134	"rs3737576"	"CC"	0.2663
+"PO000027J"	"Ticuna, Related"	134	"rs3737576"	"CT"	0.4995
+"PO000027J"	"Ticuna, Related"	134	"rs3737576"	"TC"	0.4995
+"PO000027J"	"Ticuna, Related"	134	"rs3737576"	"TT"	0.2343
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs3737576"	"CC"	0.001089
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs3737576"	"CT"	0.06382
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs3737576"	"TC"	0.06382
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs3737576"	"TT"	0.9351
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs3737576"	"CC"	0.002025
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs3737576"	"CT"	0.08595
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs3737576"	"TC"	0.08595
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs3737576"	"TT"	0.912
+"PO000011C"	"Yakut"	102	"rs3737576"	"CC"	0.0196
+"PO000011C"	"Yakut"	102	"rs3737576"	"CT"	0.2408
+"PO000011C"	"Yakut"	102	"rs3737576"	"TC"	0.2408
+"PO000011C"	"Yakut"	102	"rs3737576"	"TT"	0.7396
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs3737576"	"CC"	0.000144
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs3737576"	"CT"	0.02371
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs3737576"	"TC"	0.02371
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs3737576"	"TT"	0.9761
+"PO000036J"	"Yoruba"	156	"rs3737576"	"CC"	0.00004006
+"PO000036J"	"Yoruba"	156	"rs3737576"	"CT"	0.01266
+"PO000036J"	"Yoruba"	156	"rs3737576"	"TC"	0.01266
+"PO000036J"	"Yoruba"	156	"rs3737576"	"TT"	1
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs3737576"	"CC"	0.000196
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs3737576"	"CT"	0.02761
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs3737576"	"TC"	0.02761
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs3737576"	"TT"	0.9722
+"PO000017I"	"Adygei"	108	"rs3827760"	"AA"	0.9821
+"PO000017I"	"Adygei"	108	"rs3827760"	"AG"	0.01784
+"PO000017I"	"Adygei"	108	"rs3827760"	"GA"	0.01784
+"PO000017I"	"Adygei"	108	"rs3827760"	"GG"	0.000081
+"PO000098R"	"African American"	182	"rs3827760"	"AA"	0.9216
+"PO000098R"	"African American"	182	"rs3827760"	"AG"	0.0768
+"PO000098R"	"African American"	182	"rs3827760"	"GA"	0.0768
+"PO000098R"	"African American"	182	"rs3827760"	"GG"	0.0016
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs3827760"	"AA"	0.9514
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs3827760"	"AG"	0.04797
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs3827760"	"GA"	0.04797
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs3827760"	"GG"	0.0006047
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs3827760"	"AA"	1
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs3827760"	"GA"	0.01031
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs3827760"	"GG"	0.00002657
+"PO000002C"	"Ami, males"	80	"rs3827760"	"AA"	0.0081
+"PO000002C"	"Ami, males"	80	"rs3827760"	"AG"	0.1638
+"PO000002C"	"Ami, males"	80	"rs3827760"	"GA"	0.1638
+"PO000002C"	"Ami, males"	80	"rs3827760"	"GG"	0.8281
+"PO000033G"	"Arizona Pima"	104	"rs3827760"	"AA"	0.00009604
+"PO000033G"	"Arizona Pima"	104	"rs3827760"	"AG"	0.01941
+"PO000033G"	"Arizona Pima"	104	"rs3827760"	"GA"	0.01941
+"PO000033G"	"Arizona Pima"	104	"rs3827760"	"GG"	0.9805
+"PO000038L"	"Ashkenazi Jews"	166	"rs3827760"	"AA"	0.9663
+"PO000038L"	"Ashkenazi Jews"	166	"rs3827760"	"AG"	0.03342
+"PO000038L"	"Ashkenazi Jews"	166	"rs3827760"	"GA"	0.03342
+"PO000038L"	"Ashkenazi Jews"	166	"rs3827760"	"GG"	0.000289
+"PO000021D"	"Atayal"	84	"rs3827760"	"AA"	0.000144
+"PO000021D"	"Atayal"	84	"rs3827760"	"AG"	0.02371
+"PO000021D"	"Atayal"	84	"rs3827760"	"GA"	0.02371
+"PO000021D"	"Atayal"	84	"rs3827760"	"GG"	0.9761
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs3827760"	"AA"	0.8987
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs3827760"	"AG"	0.09859
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs3827760"	"GA"	0.09859
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs3827760"	"GG"	0.002704
+"PO000005F"	"Biaka Pygmies"	140	"rs3827760"	"AA"	1
+"PO000005F"	"Biaka Pygmies"	140	"rs3827760"	"AG"	0.01408
+"PO000005F"	"Biaka Pygmies"	140	"rs3827760"	"GA"	0.01408
+"PO000005F"	"Biaka Pygmies"	140	"rs3827760"	"GG"	0.00004959
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs3827760"	"AA"	1
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs3827760"	"AG"	0.01087
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs3827760"	"GA"	0.01087
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs3827760"	"GG"	0.00002954
+"PO000022E"	"Cambodian Americans"	52	"rs3827760"	"AA"	0.1529
+"PO000022E"	"Cambodian Americans"	52	"rs3827760"	"AG"	0.4762
+"PO000022E"	"Cambodian Americans"	52	"rs3827760"	"GA"	0.4762
+"PO000022E"	"Cambodian Americans"	52	"rs3827760"	"GG"	0.3709
+"PO000324J"	"Chagga"	90	"rs3827760"	"AA"	1
+"PO000324J"	"Chagga"	90	"rs3827760"	"AG"	0.02174
+"PO000324J"	"Chagga"	90	"rs3827760"	"GA"	0.02174
+"PO000324J"	"Chagga"	90	"rs3827760"	"GG"	0.0001181
+"PO000023F"	"Cheyenne, Southern"	112	"rs3827760"	"AA"	0.001989
+"PO000023F"	"Cheyenne, Southern"	112	"rs3827760"	"AG"	0.08522
+"PO000023F"	"Cheyenne, Southern"	112	"rs3827760"	"GA"	0.08522
+"PO000023F"	"Cheyenne, Southern"	112	"rs3827760"	"GG"	0.9128
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs3827760"	"AA"	0.0104
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs3827760"	"AG"	0.1832
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs3827760"	"GA"	0.1832
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs3827760"	"GG"	0.8064
+"PO000327M"	"Chuvash"	84	"rs3827760"	"AA"	0.7709
+"PO000327M"	"Chuvash"	84	"rs3827760"	"AG"	0.2142
+"PO000327M"	"Chuvash"	84	"rs3827760"	"GA"	0.2142
+"PO000327M"	"Chuvash"	84	"rs3827760"	"GG"	0.01488
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs3827760"	"AA"	0.5378
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs3827760"	"GA"	0.3505
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs3827760"	"GG"	0.05712
+"PO000007H"	"Danes"	102	"rs3827760"	"AA"	1
+"PO000007H"	"Danes"	102	"rs3827760"	"AG"	0.01923
+"PO000007H"	"Danes"	102	"rs3827760"	"GA"	0.01923
+"PO000007H"	"Danes"	102	"rs3827760"	"GG"	0.00009246
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs3827760"	"AA"	1
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs3827760"	"AG"	0.01
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs3827760"	"GA"	0.01
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs3827760"	"GG"	0.000025
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs3827760"	"AA"	1
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs3827760"	"AG"	0.0303
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs3827760"	"GA"	0.0303
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs3827760"	"GG"	0.0002296
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs3827760"	"AA"	0.8852
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs3827760"	"AG"	0.1054
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs3827760"	"GA"	0.1113
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs3827760"	"GG"	0.003498
+"PO000018J"	"Finns"	72	"rs3827760"	"AA"	0.9409
+"PO000018J"	"Finns"	72	"rs3827760"	"AG"	0.0582
+"PO000018J"	"Finns"	72	"rs3827760"	"GA"	0.0582
+"PO000018J"	"Finns"	72	"rs3827760"	"GG"	0.0009
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs3827760"	"AA"	1
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs3827760"	"AG"	0.008772
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs3827760"	"GA"	0.008772
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs3827760"	"GG"	0.00001924
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs3827760"	"AA"	0.9702
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs3827760"	"AG"	0.02955
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs3827760"	"GA"	0.02955
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs3827760"	"GG"	0.000225
+"PO000003D"	"Hakka, males"	86	"rs3827760"	"AA"	0.007744
+"PO000003D"	"Hakka, males"	86	"rs3827760"	"AG"	0.1605
+"PO000003D"	"Hakka, males"	86	"rs3827760"	"GA"	0.1605
+"PO000003D"	"Hakka, males"	86	"rs3827760"	"GG"	0.8317
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs3827760"	"AA"	0.009025
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs3827760"	"AG"	0.2082
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs3827760"	"GA"	0.172
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs3827760"	"GG"	0.819
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs3827760"	"AA"	0.002657
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs3827760"	"AG"	0.09778
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs3827760"	"GA"	0.09778
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs3827760"	"GG"	0.8996
+"PO000097Q"	"Hausa"	78	"rs3827760"	"AA"	1
+"PO000097Q"	"Hausa"	78	"rs3827760"	"AG"	0.025
+"PO000097Q"	"Hausa"	78	"rs3827760"	"GA"	0.025
+"PO000097Q"	"Hausa"	78	"rs3827760"	"GG"	0.0001563
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs3827760"	"AA"	1
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs3827760"	"AG"	0.009259
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs3827760"	"GA"	0.009259
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs3827760"	"GG"	0.00002143
+"PO000096P"	"Ibo"	96	"rs3827760"	"AA"	1
+"PO000096P"	"Ibo"	96	"rs3827760"	"AG"	0.02041
+"PO000096P"	"Ibo"	96	"rs3827760"	"GA"	0.02041
+"PO000096P"	"Ibo"	96	"rs3827760"	"GG"	0.0001041
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs3827760"	"AA"	1
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs3827760"	"AG"	0.009709
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs3827760"	"GA"	0.009709
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs3827760"	"GG"	0.00002356
+"PO000057M"	"Irish"	232	"rs3827760"	"AA"	1
+"PO000057M"	"Irish"	232	"rs3827760"	"AG"	0.008547
+"PO000057M"	"Irish"	232	"rs3827760"	"GA"	0.008547
+"PO000057M"	"Irish"	232	"rs3827760"	"GG"	0.00001826
+"PO000010B"	"Japanese"	112	"rs3827760"	"AA"	0.03648
+"PO000010B"	"Japanese"	112	"rs3827760"	"AG"	0.309
+"PO000010B"	"Japanese"	112	"rs3827760"	"GA"	0.309
+"PO000010B"	"Japanese"	112	"rs3827760"	"GG"	0.6545
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs3827760"	"AA"	0.03881
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs3827760"	"AG"	0.3091
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs3827760"	"GA"	0.3164
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs3827760"	"GG"	0.6448
+"PO000028K"	"Karitiana"	114	"rs3827760"	"AA"	0.00008281
+"PO000028K"	"Karitiana"	114	"rs3827760"	"AG"	0.01803
+"PO000028K"	"Karitiana"	114	"rs3827760"	"GA"	0.01803
+"PO000028K"	"Karitiana"	114	"rs3827760"	"GG"	0.9819
+"PO000325K"	"Khanty"	100	"rs3827760"	"AA"	0.25
+"PO000325K"	"Khanty"	100	"rs3827760"	"AG"	0.5
+"PO000325K"	"Khanty"	100	"rs3827760"	"GA"	0.5
+"PO000325K"	"Khanty"	100	"rs3827760"	"GG"	0.25
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs3827760"	"AA"	0.03133
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs3827760"	"AG"	0.2913
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs3827760"	"GA"	0.2913
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs3827760"	"GG"	0.6773
+"PO000326L"	"Komi-Zyrian"	94	"rs3827760"	"AA"	1
+"PO000326L"	"Komi-Zyrian"	94	"rs3827760"	"AG"	0.02083
+"PO000326L"	"Komi-Zyrian"	94	"rs3827760"	"GA"	0.02083
+"PO000326L"	"Komi-Zyrian"	94	"rs3827760"	"GG"	0.0001085
+"PO000030D"	"Korean"	132	"rs3827760"	"AA"	0.01277
+"PO000030D"	"Korean"	132	"rs3827760"	"AG"	0.2005
+"PO000030D"	"Korean"	132	"rs3827760"	"GA"	0.2005
+"PO000030D"	"Korean"	132	"rs3827760"	"GG"	0.7868
+"PO000671O"	"Lao Long"	238	"rs3827760"	"AA"	0.06452
+"PO000671O"	"Lao Long"	238	"rs3827760"	"AG"	0.379
+"PO000671O"	"Lao Long"	238	"rs3827760"	"GA"	0.379
+"PO000671O"	"Lao Long"	238	"rs3827760"	"GG"	0.5565
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs3827760"	"AA"	1
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs3827760"	"AG"	0.01
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs3827760"	"GA"	0.01
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs3827760"	"GG"	0.000025
+"PO000456P"	"Masai"	44	"rs3827760"	"AA"	1
+"PO000456P"	"Masai"	44	"rs3827760"	"AG"	0.04348
+"PO000456P"	"Masai"	44	"rs3827760"	"GA"	0.04348
+"PO000456P"	"Masai"	44	"rs3827760"	"GG"	0.0004726
+"PO000013E"	"Maya, Yucatec"	106	"rs3827760"	"AA"	0.02045
+"PO000013E"	"Maya, Yucatec"	106	"rs3827760"	"AG"	0.2451
+"PO000013E"	"Maya, Yucatec"	106	"rs3827760"	"GA"	0.2451
+"PO000013E"	"Maya, Yucatec"	106	"rs3827760"	"GG"	0.7344
+"PO000006G"	"Mbuti Pygmies"	78	"rs3827760"	"AA"	1
+"PO000006G"	"Mbuti Pygmies"	78	"rs3827760"	"AG"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs3827760"	"GA"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs3827760"	"GG"	0.0001563
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs3827760"	"AA"	1
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs3827760"	"AG"	0.01163
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs3827760"	"GA"	0.01163
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs3827760"	"GG"	0.0000338
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs3827760"	"AA"	0.2732
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs3827760"	"GA"	0.506
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs3827760"	"GG"	0.2343
+"PO000063J"	"Micronesia, unrelated"	78	"rs3827760"	"AA"	0.25
+"PO000063J"	"Micronesia, unrelated"	78	"rs3827760"	"AG"	0.5
+"PO000063J"	"Micronesia, unrelated"	78	"rs3827760"	"GA"	0.5
+"PO000063J"	"Micronesia, unrelated"	78	"rs3827760"	"GG"	0.25
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs3827760"	"AA"	0.9781
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs3827760"	"AG"	0.02176
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs3827760"	"GA"	0.02176
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs3827760"	"GG"	0.000121
+"PO000012D"	"Nasioi speakers"	48	"rs3827760"	"AA"	0.7465
+"PO000012D"	"Nasioi speakers"	48	"rs3827760"	"AG"	0.235
+"PO000012D"	"Nasioi speakers"	48	"rs3827760"	"GA"	0.235
+"PO000012D"	"Nasioi speakers"	48	"rs3827760"	"GG"	0.0185
+"PO000069P"	"Peruvian Quechuan"	46	"rs3827760"	"AA"	0.009025
+"PO000069P"	"Peruvian Quechuan"	46	"rs3827760"	"AG"	0.172
+"PO000069P"	"Peruvian Quechuan"	46	"rs3827760"	"GA"	0.172
+"PO000069P"	"Peruvian Quechuan"	46	"rs3827760"	"GG"	0.819
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs3827760"	"AA"	0.05808
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs3827760"	"AG"	0.3658
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs3827760"	"GA"	0.3658
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs3827760"	"GG"	0.5761
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs3827760"	"AA"	0.6255
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs3827760"	"GA"	0.2737
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs3827760"	"GG"	0.02993
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs3827760"	"AA"	1
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs3827760"	"AG"	0.01031
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs3827760"	"GA"	0.01031
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs3827760"	"GG"	0.00002657
+"PO000019K"	"Russians"	96	"rs3827760"	"AA"	0.9565
+"PO000019K"	"Russians"	96	"rs3827760"	"AG"	0.04303
+"PO000019K"	"Russians"	96	"rs3827760"	"GA"	0.04303
+"PO000019K"	"Russians"	96	"rs3827760"	"GG"	0.000484
+"PO000019K"	"Russians, Archangel'sk"	68	"rs3827760"	"AA"	0.939
+"PO000019K"	"Russians, Archangel'sk"	68	"rs3827760"	"AG"	0.06008
+"PO000019K"	"Russians, Archangel'sk"	68	"rs3827760"	"GA"	0.06008
+"PO000019K"	"Russians, Archangel'sk"	68	"rs3827760"	"GG"	0.000961
+"PO000095O"	"Samaritans"	82	"rs3827760"	"AA"	1
+"PO000095O"	"Samaritans"	82	"rs3827760"	"AG"	0.02381
+"PO000095O"	"Samaritans"	82	"rs3827760"	"GA"	0.02381
+"PO000095O"	"Samaritans"	82	"rs3827760"	"GG"	0.0001417
+"PO000009J"	"San Francisco Chinese"	124	"rs3827760"	"AA"	0.006241
+"PO000009J"	"San Francisco Chinese"	124	"rs3827760"	"AG"	0.1455
+"PO000009J"	"San Francisco Chinese"	124	"rs3827760"	"GA"	0.1455
+"PO000009J"	"San Francisco Chinese"	124	"rs3827760"	"GG"	0.8482
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs3827760"	"AA"	0.99
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs3827760"	"AG"	0.00995
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs3827760"	"GA"	0.00995
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs3827760"	"GG"	0.000025
+"PO000014F"	"Surui, Rondonia"	100	"rs3827760"	"AA"	0.0458
+"PO000014F"	"Surui, Rondonia"	100	"rs3827760"	"AG"	0.3364
+"PO000014F"	"Surui, Rondonia"	100	"rs3827760"	"GA"	0.3364
+"PO000014F"	"Surui, Rondonia"	100	"rs3827760"	"GG"	0.6178
+"PO000009J"	"Taiwanese Han"	100	"rs3827760"	"AA"	0.005329
+"PO000009J"	"Taiwanese Han"	100	"rs3827760"	"AG"	0.1353
+"PO000009J"	"Taiwanese Han"	100	"rs3827760"	"GA"	0.1353
+"PO000009J"	"Taiwanese Han"	100	"rs3827760"	"GG"	0.8593
+"PO000027J"	"Ticuna, Related"	134	"rs3827760"	"AA"	0.003025
+"PO000027J"	"Ticuna, Related"	134	"rs3827760"	"AG"	0.104
+"PO000027J"	"Ticuna, Related"	134	"rs3827760"	"GA"	0.104
+"PO000027J"	"Ticuna, Related"	134	"rs3827760"	"GG"	0.893
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs3827760"	"AA"	1
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs3827760"	"AG"	0.009259
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs3827760"	"GA"	0.009259
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs3827760"	"GG"	0.00002143
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs3827760"	"AA"	1
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs3827760"	"AG"	0.01
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs3827760"	"GA"	0.01
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs3827760"	"GG"	0.000025
+"PO000011C"	"Yakut"	102	"rs3827760"	"AA"	0.0225
+"PO000011C"	"Yakut"	102	"rs3827760"	"AG"	0.255
+"PO000011C"	"Yakut"	102	"rs3827760"	"GA"	0.255
+"PO000011C"	"Yakut"	102	"rs3827760"	"GG"	0.7225
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs3827760"	"AA"	1
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs3827760"	"AG"	0.01351
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs3827760"	"GA"	0.01351
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs3827760"	"GG"	0.00004565
+"PO000036J"	"Yoruba"	156	"rs3827760"	"AA"	0.9742
+"PO000036J"	"Yoruba"	156	"rs3827760"	"AG"	0.02566
+"PO000036J"	"Yoruba"	156	"rs3827760"	"GA"	0.02566
+"PO000036J"	"Yoruba"	156	"rs3827760"	"GG"	0.000169
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs3827760"	"AA"	1
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs3827760"	"AG"	0.009174
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs3827760"	"GA"	0.009174
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs3827760"	"GG"	0.00002104
+"PO000017I"	"Adygei"	108	"rs735480"	"CC"	0.007225
+"PO000017I"	"Adygei"	108	"rs735480"	"CT"	0.1556
+"PO000017I"	"Adygei"	108	"rs735480"	"TT"	0.8372
+"PO000098R"	"African American"	182	"rs735480"	"CC"	0.6512
+"PO000098R"	"African American"	182	"rs735480"	"CT"	0.3115
+"PO000098R"	"African American"	182	"rs735480"	"TT"	0.03725
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs735480"	"CC"	0.6577
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs735480"	"CT"	0.3066
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs735480"	"TT"	0.03572
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs735480"	"CC"	0.7656
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs735480"	"CT"	0.2188
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs735480"	"TT"	0.01563
+"PO000002C"	"Ami, males"	80	"rs735480"	"CC"	0.2016
+"PO000002C"	"Ami, males"	80	"rs735480"	"CT"	0.4948
+"PO000002C"	"Ami, males"	80	"rs735480"	"TT"	0.3036
+"PO000033G"	"Arizona Pima"	104	"rs735480"	"CC"	0.7786
+"PO000033G"	"Arizona Pima"	104	"rs735480"	"CT"	0.2075
+"PO000033G"	"Arizona Pima"	104	"rs735480"	"TT"	0.01383
+"PO000038L"	"Ashkenazi Jews"	166	"rs735480"	"CC"	0.006241
+"PO000038L"	"Ashkenazi Jews"	166	"rs735480"	"CT"	0.1455
+"PO000038L"	"Ashkenazi Jews"	166	"rs735480"	"TT"	0.8482
+"PO000021D"	"Atayal"	84	"rs735480"	"CC"	0.1142
+"PO000021D"	"Atayal"	84	"rs735480"	"CT"	0.4475
+"PO000021D"	"Atayal"	84	"rs735480"	"TT"	0.4382
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs735480"	"CC"	0.08468
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs735480"	"CT"	0.4126
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs735480"	"TT"	0.5027
+"PO000005F"	"Biaka Pygmies"	140	"rs735480"	"CC"	1
+"PO000005F"	"Biaka Pygmies"	140	"rs735480"	"CT"	0.01408
+"PO000005F"	"Biaka Pygmies"	140	"rs735480"	"TT"	0.00004959
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs735480"	"CC"	0.01742
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs735480"	"CT"	0.2292
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs735480"	"TT"	0.7534
+"PO000022E"	"Cambodian Americans"	52	"rs735480"	"CC"	0.1892
+"PO000022E"	"Cambodian Americans"	52	"rs735480"	"CT"	0.4915
+"PO000022E"	"Cambodian Americans"	52	"rs735480"	"TT"	0.3192
+"PO000324J"	"Chagga"	90	"rs735480"	"CC"	0.7656
+"PO000324J"	"Chagga"	90	"rs735480"	"CT"	0.2188
+"PO000324J"	"Chagga"	90	"rs735480"	"TT"	0.01563
+"PO000023F"	"Cheyenne, Southern"	112	"rs735480"	"CC"	0.6034
+"PO000023F"	"Cheyenne, Southern"	112	"rs735480"	"CT"	0.3468
+"PO000023F"	"Cheyenne, Southern"	112	"rs735480"	"TT"	0.04982
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs735480"	"CC"	0.1537
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs735480"	"CT"	0.4767
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs735480"	"TT"	0.3697
+"PO000327M"	"Chuvash"	84	"rs735480"	"CC"	0.01796
+"PO000327M"	"Chuvash"	84	"rs735480"	"CT"	0.2321
+"PO000327M"	"Chuvash"	84	"rs735480"	"TT"	0.75
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs735480"	"CC"	0.07344
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs735480"	"CT"	0.3951
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs735480"	"TT"	0.5314
+"PO000007H"	"Danes"	102	"rs735480"	"CC"	0.0144
+"PO000007H"	"Danes"	102	"rs735480"	"CT"	0.2112
+"PO000007H"	"Danes"	102	"rs735480"	"TT"	0.7744
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs735480"	"CC"	0.9506
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs735480"	"CT"	0.04875
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs735480"	"TT"	0.000625
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs735480"	"CC"	0.2938
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs735480"	"CT"	0.4965
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs735480"	"TT"	0.2098
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs735480"	"CC"	0.02624
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs735480"	"CT"	0.2715
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs735480"	"TT"	0.7022
+"PO000018J"	"Finns"	72	"rs735480"	"CC"	0.0185
+"PO000018J"	"Finns"	72	"rs735480"	"CT"	0.235
+"PO000018J"	"Finns"	72	"rs735480"	"TT"	0.7465
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs735480"	"CC"	0.9643
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs735480"	"CT"	0.03535
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs735480"	"TT"	0.000324
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs735480"	"CC"	0.0635
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs735480"	"CT"	0.377
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs735480"	"TT"	0.5595
+"PO000003D"	"Hakka, males"	86	"rs735480"	"CC"	0.1918
+"PO000003D"	"Hakka, males"	86	"rs735480"	"CT"	0.4923
+"PO000003D"	"Hakka, males"	86	"rs735480"	"TT"	0.3158
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs735480"	"CC"	0.2088
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs735480"	"CT"	0.4963
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs735480"	"TT"	0.2948
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs735480"	"CC"	0.1584
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs735480"	"CT"	0.4792
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs735480"	"TT"	0.3624
+"PO000097Q"	"Hausa"	78	"rs735480"	"CC"	0.9742
+"PO000097Q"	"Hausa"	78	"rs735480"	"CT"	0.02566
+"PO000097Q"	"Hausa"	78	"rs735480"	"TT"	0.000169
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs735480"	"CC"	0.008649
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs735480"	"CT"	0.1687
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs735480"	"TT"	0.8226
+"PO000096P"	"Ibo"	96	"rs735480"	"CC"	0.9584
+"PO000096P"	"Ibo"	96	"rs735480"	"CT"	0.04112
+"PO000096P"	"Ibo"	96	"rs735480"	"TT"	0.000441
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs735480"	"CC"	0.05522
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs735480"	"CT"	0.3596
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs735480"	"TT"	0.5852
+"PO000057M"	"Irish"	232	"rs735480"	"CC"	0.0222
+"PO000057M"	"Irish"	232	"rs735480"	"CT"	0.2536
+"PO000057M"	"Irish"	232	"rs735480"	"TT"	0.7242
+"PO000010B"	"Japanese"	112	"rs735480"	"CC"	0.1063
+"PO000010B"	"Japanese"	112	"rs735480"	"CT"	0.4394
+"PO000010B"	"Japanese"	112	"rs735480"	"TT"	0.4543
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs735480"	"CC"	0.1832
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs735480"	"CT"	0.4896
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs735480"	"TT"	0.3272
+"PO000028K"	"Karitiana"	114	"rs735480"	"CC"	0.1975
+"PO000028K"	"Karitiana"	114	"rs735480"	"CT"	0.4938
+"PO000028K"	"Karitiana"	114	"rs735480"	"TT"	0.3087
+"PO000325K"	"Khanty"	100	"rs735480"	"CC"	0.1568
+"PO000325K"	"Khanty"	100	"rs735480"	"CT"	0.4784
+"PO000325K"	"Khanty"	100	"rs735480"	"TT"	0.3648
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs735480"	"CC"	0.1513
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs735480"	"CT"	0.4754
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs735480"	"TT"	0.3733
+"PO000326L"	"Komi-Zyrian"	94	"rs735480"	"CC"	0.004225
+"PO000326L"	"Komi-Zyrian"	94	"rs735480"	"CT"	0.1216
+"PO000326L"	"Komi-Zyrian"	94	"rs735480"	"TT"	0.8742
+"PO000030D"	"Korean"	132	"rs735480"	"CC"	0.1722
+"PO000030D"	"Korean"	132	"rs735480"	"CT"	0.4855
+"PO000030D"	"Korean"	132	"rs735480"	"TT"	0.3422
+"PO000671O"	"Lao Long"	238	"rs735480"	"CC"	0.1576
+"PO000671O"	"Lao Long"	238	"rs735480"	"CT"	0.4788
+"PO000671O"	"Lao Long"	238	"rs735480"	"TT"	0.3636
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs735480"	"CC"	0.9216
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs735480"	"CT"	0.0768
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs735480"	"TT"	0.0016
+"PO000456P"	"Masai"	44	"rs735480"	"CC"	0.7534
+"PO000456P"	"Masai"	44	"rs735480"	"CT"	0.2292
+"PO000456P"	"Masai"	44	"rs735480"	"TT"	0.01742
+"PO000013E"	"Maya, Yucatec"	106	"rs735480"	"CC"	0.3036
+"PO000013E"	"Maya, Yucatec"	106	"rs735480"	"CT"	0.4948
+"PO000013E"	"Maya, Yucatec"	106	"rs735480"	"TT"	0.2016
+"PO000006G"	"Mbuti Pygmies"	78	"rs735480"	"CC"	1
+"PO000006G"	"Mbuti Pygmies"	78	"rs735480"	"CT"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs735480"	"TT"	0.0001563
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs735480"	"CC"	0.9643
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs735480"	"CT"	0.03535
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs735480"	"TT"	0.000324
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs735480"	"CC"	0.1714
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs735480"	"CT"	0.4852
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs735480"	"TT"	0.3434
+"PO000063J"	"Micronesia, unrelated"	78	"rs735480"	"CC"	0.1436
+"PO000063J"	"Micronesia, unrelated"	78	"rs735480"	"CT"	0.4707
+"PO000063J"	"Micronesia, unrelated"	78	"rs735480"	"TT"	0.3856
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs735480"	"CC"	0.009409
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs735480"	"CT"	0.1752
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs735480"	"TT"	0.8154
+"PO000012D"	"Nasioi speakers"	48	"rs735480"	"CC"	0.6691
+"PO000012D"	"Nasioi speakers"	48	"rs735480"	"CT"	0.2978
+"PO000012D"	"Nasioi speakers"	48	"rs735480"	"TT"	0.03312
+"PO000069P"	"Peruvian Quechuan"	46	"rs735480"	"CC"	0.6939
+"PO000069P"	"Peruvian Quechuan"	46	"rs735480"	"CT"	0.2782
+"PO000069P"	"Peruvian Quechuan"	46	"rs735480"	"TT"	0.02789
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs735480"	"CC"	0.3387
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs735480"	"CT"	0.4866
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs735480"	"TT"	0.1747
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs735480"	"CC"	0.0625
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs735480"	"CT"	0.375
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs735480"	"TT"	0.5625
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs735480"	"CC"	0.07896
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs735480"	"CT"	0.4041
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs735480"	"TT"	0.517
+"PO000019K"	"Russians"	96	"rs735480"	"CC"	0.02657
+"PO000019K"	"Russians"	96	"rs735480"	"CT"	0.2729
+"PO000019K"	"Russians"	96	"rs735480"	"TT"	0.7006
+"PO000019K"	"Russians, Archangel'sk"	68	"rs735480"	"CC"	0.01988
+"PO000019K"	"Russians, Archangel'sk"	68	"rs735480"	"CT"	0.2422
+"PO000019K"	"Russians, Archangel'sk"	68	"rs735480"	"TT"	0.7379
+"PO000095O"	"Samaritans"	82	"rs735480"	"CC"	0.02496
+"PO000095O"	"Samaritans"	82	"rs735480"	"CT"	0.2661
+"PO000095O"	"Samaritans"	82	"rs735480"	"TT"	0.709
+"PO000009J"	"San Francisco Chinese"	124	"rs735480"	"CC"	0.1927
+"PO000009J"	"San Francisco Chinese"	124	"rs735480"	"CT"	0.4926
+"PO000009J"	"San Francisco Chinese"	124	"rs735480"	"TT"	0.3147
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs735480"	"CC"	0.009604
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs735480"	"CT"	0.1768
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs735480"	"TT"	0.8136
+"PO000014F"	"Surui, Rondonia"	100	"rs735480"	"CC"	0.2153
+"PO000014F"	"Surui, Rondonia"	100	"rs735480"	"CT"	0.4974
+"PO000014F"	"Surui, Rondonia"	100	"rs735480"	"TT"	0.2873
+"PO000009J"	"Taiwanese Han"	100	"rs735480"	"CC"	0.08762
+"PO000009J"	"Taiwanese Han"	100	"rs735480"	"CT"	0.4168
+"PO000009J"	"Taiwanese Han"	100	"rs735480"	"TT"	0.4956
+"PO000027J"	"Ticuna, Related"	134	"rs735480"	"CC"	0.1781
+"PO000027J"	"Ticuna, Related"	134	"rs735480"	"CT"	0.4878
+"PO000027J"	"Ticuna, Related"	134	"rs735480"	"TT"	0.3341
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs735480"	"CC"	0.005625
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs735480"	"CT"	0.1388
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs735480"	"TT"	0.8556
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs735480"	"CC"	0.006561
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs735480"	"CT"	0.1489
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs735480"	"TT"	0.8446
+"PO000011C"	"Yakut"	102	"rs735480"	"CC"	0.1521
+"PO000011C"	"Yakut"	102	"rs735480"	"CT"	0.4758
+"PO000011C"	"Yakut"	102	"rs735480"	"TT"	0.3721
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs735480"	"CC"	0.000625
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs735480"	"CT"	0.04875
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs735480"	"TT"	0.9506
+"PO000036J"	"Yoruba"	156	"rs735480"	"CC"	0.986
+"PO000036J"	"Yoruba"	156	"rs735480"	"CT"	0.0139
+"PO000036J"	"Yoruba"	156	"rs735480"	"TT"	0.000049
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs735480"	"CC"	0.99
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs735480"	"CT"	0.00995
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs735480"	"TT"	0.000025
+"PO000017I"	"Adygei"	108	"rs9522149"	"CC"	0.2694
+"PO000017I"	"Adygei"	108	"rs9522149"	"CT"	0.4993
+"PO000017I"	"Adygei"	108	"rs9522149"	"TT"	0.2314
+"PO000098R"	"African American"	182	"rs9522149"	"CC"	0.02528
+"PO000098R"	"African American"	182	"rs9522149"	"CT"	0.2674
+"PO000098R"	"African American"	182	"rs9522149"	"TT"	0.7073
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs9522149"	"CC"	0.02789
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs9522149"	"CT"	0.2783
+"PO000098R"	"African Ancestry in SW USA (ASW)"	122	"rs9522149"	"TT"	0.6944
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs9522149"	"CC"	0.01188
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs9522149"	"CT"	0.1942
+"PO000336M"	"African Caribbean in Barbados (ACB)"	192	"rs9522149"	"TT"	0.7939
+"PO000002C"	"Ami, males"	80	"rs9522149"	"CC"	0.0001487
+"PO000002C"	"Ami, males"	80	"rs9522149"	"CT"	0.02439
+"PO000002C"	"Ami, males"	80	"rs9522149"	"TT"	1
+"PO000033G"	"Arizona Pima"	104	"rs9522149"	"CC"	0.000089
+"PO000033G"	"Arizona Pima"	104	"rs9522149"	"CT"	0.01887
+"PO000033G"	"Arizona Pima"	104	"rs9522149"	"TT"	1
+"PO000038L"	"Ashkenazi Jews"	166	"rs9522149"	"CC"	0.4886
+"PO000038L"	"Ashkenazi Jews"	166	"rs9522149"	"CT"	0.4208
+"PO000038L"	"Ashkenazi Jews"	166	"rs9522149"	"TT"	0.0906
+"PO000021D"	"Atayal"	84	"rs9522149"	"CC"	0.0001352
+"PO000021D"	"Atayal"	84	"rs9522149"	"CT"	0.02326
+"PO000021D"	"Atayal"	84	"rs9522149"	"TT"	1
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs9522149"	"CC"	0.05429
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs9522149"	"CT"	0.3574
+"PO000839U"	"Bengali in Bangladesh (BEB)"	172	"rs9522149"	"TT"	0.5883
+"PO000005F"	"Biaka Pygmies"	140	"rs9522149"	"CC"	0.00004959
+"PO000005F"	"Biaka Pygmies"	140	"rs9522149"	"CT"	0.01408
+"PO000005F"	"Biaka Pygmies"	140	"rs9522149"	"TT"	1
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs9522149"	"CC"	0.6257
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs9522149"	"CT"	0.3306
+"PO000412H"	"British from England and Scotland (GBR)"	182	"rs9522149"	"TT"	0.04368
+"PO000022E"	"Cambodian Americans"	52	"rs9522149"	"CC"	0.001849
+"PO000022E"	"Cambodian Americans"	52	"rs9522149"	"CT"	0.0823
+"PO000022E"	"Cambodian Americans"	52	"rs9522149"	"TT"	0.9158
+"PO000324J"	"Chagga"	90	"rs9522149"	"CC"	0.01145
+"PO000324J"	"Chagga"	90	"rs9522149"	"CT"	0.1911
+"PO000324J"	"Chagga"	90	"rs9522149"	"TT"	0.7974
+"PO000023F"	"Cheyenne, Southern"	112	"rs9522149"	"CC"	0.001989
+"PO000023F"	"Cheyenne, Southern"	112	"rs9522149"	"CT"	0.08522
+"PO000023F"	"Cheyenne, Southern"	112	"rs9522149"	"TT"	0.9128
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs9522149"	"CC"	0.000484
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs9522149"	"CT"	0.04303
+"PO000464O"	"Chinese Dai in Xishuangbanna,China (CDX)"	186	"rs9522149"	"TT"	0.9565
+"PO000327M"	"Chuvash"	84	"rs9522149"	"CC"	0.3158
+"PO000327M"	"Chuvash"	84	"rs9522149"	"CT"	0.4923
+"PO000327M"	"Chuvash"	84	"rs9522149"	"TT"	0.1918
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs9522149"	"CC"	0.3238
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs9522149"	"CT"	0.4905
+"PO000503I"	"Colombian in Medellín, Colombia (CLM)"	188	"rs9522149"	"TT"	0.1858
+"PO000007H"	"Danes"	102	"rs9522149"	"CC"	0.5776
+"PO000007H"	"Danes"	102	"rs9522149"	"CT"	0.3648
+"PO000007H"	"Danes"	102	"rs9522149"	"TT"	0.0576
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs9522149"	"CC"	0.000025
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs9522149"	"CT"	0.01
+"PO000892T"	"Esan in Nigera (ESN)"	198	"rs9522149"	"TT"	1
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs9522149"	"CC"	0.1892
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs9522149"	"CT"	0.4915
+"PO000015G"	"Ethiopian Jews, Unrelated"	64	"rs9522149"	"TT"	0.3192
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs9522149"	"CC"	0.5822
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs9522149"	"CT"	0.1484
+"PO000018J"	"Finnish in Finland (FIN)"	198	"rs9522149"	"TT"	0.009452
+"PO000018J"	"Finns"	72	"rs9522149"	"CC"	0.4449
+"PO000018J"	"Finns"	72	"rs9522149"	"CT"	0.4442
+"PO000018J"	"Finns"	72	"rs9522149"	"TT"	0.1109
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs9522149"	"CC"	0.001225
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs9522149"	"CT"	0.06755
+"PO000284O"	"Gambian in Western Division , Mandinka (GWD)"	226	"rs9522149"	"TT"	0.9312
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs9522149"	"CC"	0.06605
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs9522149"	"CT"	0.3819
+"PO000785U"	"Gujarati Indians in Houston, Texas, USA (GIH)"	206	"rs9522149"	"TT"	0.552
+"PO000003D"	"Hakka, males"	86	"rs9522149"	"CC"	0.0001291
+"PO000003D"	"Hakka, males"	86	"rs9522149"	"CT"	0.02273
+"PO000003D"	"Hakka, males"	86	"rs9522149"	"TT"	1
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs9522149"	"CC"	0.00002225
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs9522149"	"CT"	0.009434
+"PO000009J"	"Han Chinese South, China (CHS)"	210	"rs9522149"	"TT"	1
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs9522149"	"CC"	0.000049
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs9522149"	"CT"	0.0139
+"PO000009J"	"Han Chinese in Beijing, China (CHB)"	206	"rs9522149"	"TT"	0.9853
+"PO000097Q"	"Hausa"	78	"rs9522149"	"CC"	0.001521
+"PO000097Q"	"Hausa"	78	"rs9522149"	"CT"	0.07496
+"PO000097Q"	"Hausa"	78	"rs9522149"	"TT"	0.9235
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs9522149"	"CC"	0.4133
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs9522149"	"CT"	0.4592
+"PO000626O"	"Iberian Populations in Spain (IBS)"	214	"rs9522149"	"TT"	0.1276
+"PO000096P"	"Ibo"	96	"rs9522149"	"CC"	0.001024
+"PO000096P"	"Ibo"	96	"rs9522149"	"CT"	0.06195
+"PO000096P"	"Ibo"	96	"rs9522149"	"TT"	0.937
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs9522149"	"CC"	0.0231
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs9522149"	"CT"	0.2578
+"PO000891S"	"Indian Telugu in the UK (ITU) "	204	"rs9522149"	"TT"	0.7191
+"PO000057M"	"Irish"	232	"rs9522149"	"CC"	0.5329
+"PO000057M"	"Irish"	232	"rs9522149"	"CT"	0.3942
+"PO000057M"	"Irish"	232	"rs9522149"	"TT"	0.0729
+"PO000010B"	"Japanese"	112	"rs9522149"	"CC"	0.00007695
+"PO000010B"	"Japanese"	112	"rs9522149"	"CT"	0.01754
+"PO000010B"	"Japanese"	112	"rs9522149"	"TT"	1
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs9522149"	"CC"	0.00002268
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs9522149"	"CT"	0.009524
+"PO000010B"	"Japanese in Tokyo, Japan (JPT)"	208	"rs9522149"	"TT"	1
+"PO000028K"	"Karitiana"	114	"rs9522149"	"CC"	0.00007432
+"PO000028K"	"Karitiana"	114	"rs9522149"	"CT"	0.01724
+"PO000028K"	"Karitiana"	114	"rs9522149"	"TT"	1
+"PO000325K"	"Khanty"	100	"rs9522149"	"CC"	0.1069
+"PO000325K"	"Khanty"	100	"rs9522149"	"CT"	0.4401
+"PO000325K"	"Khanty"	100	"rs9522149"	"TT"	0.4529
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs9522149"	"CC"	0.001225
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs9522149"	"CT"	0.06755
+"PO000110C"	"Kinh in Ho Chi Minh City, Vietnam (KHV) "	202	"rs9522149"	"TT"	0.9312
+"PO000326L"	"Komi-Zyrian"	94	"rs9522149"	"CC"	0.4543
+"PO000326L"	"Komi-Zyrian"	94	"rs9522149"	"CT"	0.4394
+"PO000326L"	"Komi-Zyrian"	94	"rs9522149"	"TT"	0.1063
+"PO000030D"	"Korean"	132	"rs9522149"	"CC"	0.00005569
+"PO000030D"	"Korean"	132	"rs9522149"	"CT"	0.01493
+"PO000030D"	"Korean"	132	"rs9522149"	"TT"	1
+"PO000671O"	"Lao Long"	238	"rs9522149"	"CC"	0.002209
+"PO000671O"	"Lao Long"	238	"rs9522149"	"CT"	0.08958
+"PO000671O"	"Lao Long"	238	"rs9522149"	"TT"	0.9082
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs9522149"	"CC"	0.001369
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs9522149"	"CT"	0.07124
+"PO000867V"	"Luhya in Webuye, Kenya (LWK)"	198	"rs9522149"	"TT"	0.9268
+"PO000456P"	"Masai"	44	"rs9522149"	"CC"	0.01932
+"PO000456P"	"Masai"	44	"rs9522149"	"CT"	0.2394
+"PO000456P"	"Masai"	44	"rs9522149"	"TT"	0.7413
+"PO000013E"	"Maya, Yucatec"	106	"rs9522149"	"CC"	0.02045
+"PO000013E"	"Maya, Yucatec"	106	"rs9522149"	"CT"	0.2451
+"PO000013E"	"Maya, Yucatec"	106	"rs9522149"	"TT"	0.7344
+"PO000006G"	"Mbuti Pygmies"	78	"rs9522149"	"CC"	0.0001563
+"PO000006G"	"Mbuti Pygmies"	78	"rs9522149"	"CT"	0.025
+"PO000006G"	"Mbuti Pygmies"	78	"rs9522149"	"TT"	1
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs9522149"	"CC"	0.000841
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs9522149"	"CT"	0.05632
+"PO000640K"	"Mende in Sierra Leone (MSL)"	170	"rs9522149"	"TT"	0.9428
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs9522149"	"CC"	0.1289
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs9522149"	"CT"	0.4602
+"PO000504J"	"Mexican Ancestry in Los Angeles, CA (MXL)"	128	"rs9522149"	"TT"	0.4109
+"PO000063J"	"Micronesia, unrelated"	78	"rs9522149"	"CC"	0.000225
+"PO000063J"	"Micronesia, unrelated"	78	"rs9522149"	"CT"	0.02955
+"PO000063J"	"Micronesia, unrelated"	78	"rs9522149"	"TT"	0.9702
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs9522149"	"CC"	0.5084
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs9522149"	"CT"	0.4093
+"PO000020C"	"Mixed Europeans, Unrelated"	190	"rs9522149"	"TT"	0.08237
+"PO000012D"	"Nasioi speakers"	48	"rs9522149"	"CC"	0.0004
+"PO000012D"	"Nasioi speakers"	48	"rs9522149"	"CT"	0.04
+"PO000012D"	"Nasioi speakers"	48	"rs9522149"	"TT"	1
+"PO000069P"	"Peruvian Quechuan"	46	"rs9522149"	"CC"	0.02045
+"PO000069P"	"Peruvian Quechuan"	46	"rs9522149"	"CT"	0.2451
+"PO000069P"	"Peruvian Quechuan"	46	"rs9522149"	"TT"	0.7344
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs9522149"	"CC"	0.04244
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs9522149"	"CT"	0.3271
+"PO000680O"	"Peruvian in Lima, Peru (PEL)"	170	"rs9522149"	"TT"	0.6304
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs9522149"	"CC"	0.2798
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs9522149"	"CT"	0.4983
+"PO000638R"	"Puerto Rican in Puerto Rico (PUR)"	208	"rs9522149"	"TT"	0.2218
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs9522149"	"CC"	0.07896
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs9522149"	"CT"	0.4041
+"PO000675S"	"Punjabi in Lahore, Pakistan (PJL)"	192	"rs9522149"	"TT"	0.517
+"PO000019K"	"Russians"	96	"rs9522149"	"CC"	0.4597
+"PO000019K"	"Russians"	96	"rs9522149"	"CT"	0.4366
+"PO000019K"	"Russians"	96	"rs9522149"	"TT"	0.1037
+"PO000019K"	"Russians, Archangel'sk"	68	"rs9522149"	"CC"	0.3906
+"PO000019K"	"Russians, Archangel'sk"	68	"rs9522149"	"CT"	0.4688
+"PO000019K"	"Russians, Archangel'sk"	68	"rs9522149"	"TT"	0.1406
+"PO000095O"	"Samaritans"	82	"rs9522149"	"CC"	0.709
+"PO000095O"	"Samaritans"	82	"rs9522149"	"CT"	0.2661
+"PO000095O"	"Samaritans"	82	"rs9522149"	"TT"	0.02496
+"PO000009J"	"San Francisco Chinese"	124	"rs9522149"	"CC"	0.000324
+"PO000009J"	"San Francisco Chinese"	124	"rs9522149"	"CT"	0.03535
+"PO000009J"	"San Francisco Chinese"	124	"rs9522149"	"TT"	0.9643
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs9522149"	"CC"	0.02161
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs9522149"	"CT"	0.2508
+"PO000354M"	"Sri Lankan Tamil in the UK (STU)"	204	"rs9522149"	"TT"	0.7276
+"PO000014F"	"Surui, Rondonia"	100	"rs9522149"	"CC"	0.00009612
+"PO000014F"	"Surui, Rondonia"	100	"rs9522149"	"CT"	0.01961
+"PO000014F"	"Surui, Rondonia"	100	"rs9522149"	"TT"	1
+"PO000009J"	"Taiwanese Han"	100	"rs9522149"	"CC"	0.0004
+"PO000009J"	"Taiwanese Han"	100	"rs9522149"	"CT"	0.0392
+"PO000009J"	"Taiwanese Han"	100	"rs9522149"	"TT"	0.9604
+"PO000027J"	"Ticuna, Related"	134	"rs9522149"	"CC"	0.00005407
+"PO000027J"	"Ticuna, Related"	134	"rs9522149"	"CT"	0.01471
+"PO000027J"	"Ticuna, Related"	134	"rs9522149"	"TT"	1
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs9522149"	"CC"	0.6241
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs9522149"	"CT"	0.3318
+"PO000137L"	"Toscani in Italia (TSI)"	214	"rs9522149"	"TT"	0.0441
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs9522149"	"CC"	0.5822
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs9522149"	"CT"	0.3617
+"PO000329O"	"Utah residents with Northern and Western European ancestry (CEU) "	198	"rs9522149"	"TT"	0.05617
+"PO000011C"	"Yakut"	102	"rs9522149"	"CC"	0.0144
+"PO000011C"	"Yakut"	102	"rs9522149"	"CT"	0.2112
+"PO000011C"	"Yakut"	102	"rs9522149"	"TT"	0.7744
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs9522149"	"CC"	0.6006
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs9522149"	"CT"	0.3488
+"PO000085N"	"Yemenite Jews, Unrelated"	146	"rs9522149"	"TT"	0.05063
+"PO000036J"	"Yoruba"	156	"rs9522149"	"CC"	0.000049
+"PO000036J"	"Yoruba"	156	"rs9522149"	"CT"	0.0139
+"PO000036J"	"Yoruba"	156	"rs9522149"	"TT"	0.986
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs9522149"	"CC"	0.000361
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs9522149"	"CT"	0.03727
+"PO000036J"	"Yoruba in Ibadan, Nigeria (YRI)"	216	"rs9522149"	"TT"	0.9619
