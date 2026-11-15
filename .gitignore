@@ -21,8 +21,19 @@ venv.bak/
 data/raw/*.vcf.gz
 data/raw/*.vcf.gz.tbi
 data/raw/*.vcf
+data/raw/1000G_*
+data/processed/*_tier2/
+*.bed
+*.bim
+*.fam
+*.npz
+*.raw
+*.frq
+*.prune.*
+*.log
 *.zip
 *.tar.gz
+.~lock.*
 
 # IDE and OS files
 .vscode/

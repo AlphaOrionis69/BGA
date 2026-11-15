@@ -1,0 +1,383 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% ==============================================================================
+% 1. HỖ TRỢ ĐA TRÌNH BIÊN DỊCH (pdfLaTeX, XeLaTeX, LuaLaTeX trên Overleaf)
+% ==============================================================================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}        % Font encoding chuẩn cho tiếng Việt trên pdfLaTeX
+  \usepackage[utf8]{inputenc}     % Bộ mã UTF-8
+  \usepackage[vietnamese]{babel}  % Ngôn ngữ tiếng Việt
+  \usepackage{lmodern}           % Bộ font Vector có đầy đủ dấu tiếng Việt
+\else
+  \usepackage{fontspec}          % Dành cho XeLaTeX / LuaLaTeX
+  \usepackage[vietnamese]{babel}
+\fi
+
+% ==============================================================================
+% 2. GÓI TOÁN HỌC & BẢNG BIỂU CHUẨN
+% ==============================================================================
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% ==============================================================================
+% 3. CHỦ ĐỀ & PHỐI MÀU BEAMER (PROFESSIONAL THEME)
+% ==============================================================================
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usefonttheme{professionalfonts}
+
+% Định nghĩa màu sắc khoa học
+\definecolor{NavyBlue}{RGB}{20, 45, 95}
+\definecolor{DeepCyan}{RGB}{0, 120, 130}
+\definecolor{CrimsonRed}{RGB}{180, 30, 40}
+\definecolor{AmberYellow}{RGB}{210, 140, 20}
+\definecolor{SoftGray}{RGB}{245, 247, 250}
+\definecolor{DarkGreen}{RGB}{20, 120, 50}
+
+\setbeamercolor{palette primary}{bg=NavyBlue, fg=white}
+\setbeamercolor{palette secondary}{bg=DeepCyan, fg=white}
+\setbeamercolor{palette tertiary}{bg=NavyBlue!90, fg=white}
+\setbeamercolor{structure}{fg=NavyBlue}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{block title}{bg=NavyBlue, fg=white}
+\setbeamercolor{block body}{bg=SoftGray, fg=black}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% ==============================================================================
+% 4. THÔNG TIN TIÊU ĐỀ
+% ==============================================================================
+\title[\textbf{TỐI ƯU HÓA AISNP}]{\textbf{TỐI THIỂU HÓA TẬP MARKER AISNP PHÁP Y}}
+\subtitle{Chọn lọc đặc trưng và đánh giá đa thước đo trên panel Combined-170}
+\author{}
+\institute{}
+\date{}
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% SLIDE 1: TIÊU ĐỀ
+% ------------------------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 2: BỐI CẢNH & ĐẶT VẤN ĐỀ
+% ------------------------------------------------------------------------------
+\begin{frame}{1. Bối cảnh, hạn chế và thách thức khi tối thiểu hóa đặc trưng}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Hạn chế của panel Combined-170 (168 SNPs)}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Hiệu năng ban đầu:} Phân loại 5 đại lục rất tốt (\textbf{99.00\% Acc, 0.9875 MCC}).
+    \item \textbf{Chi phí cao:} 168 marker làm tăng đáng kể kinh phí hóa chất giải trình tự (PCR/NGS) cho mỗi ca giám định.
+    \item \textbf{Khó làm trên mẫu kém:} Mẫu hiện trường (xương mục, ADN suy thoái) rất khó khuếch đại thành công đồng thời cả 168 vị trí.
+    \item \textbf{Thông tin trùng lặp:} Nhiều SNP nằm gần nhau trên hệ gen mang thông tin giống nhau, gây dư thừa dữ liệu.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Mục tiêu và thách thức chính}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Mục tiêu tinh gọn:} Cắt giảm mạnh số lượng marker (từ 168 xuống còn \textbf{25--30 SNPs}) mà vẫn giữ độ chính xác cao ($\ge 98\%$).
+    \item \textbf{Thách thức nhóm hỗn huyết (AMR):} Khi giảm marker, các nhóm dân số pha trộn phức tạp (như người Châu Mỹ) rất dễ đoán sai; cần giữ vững độ nhạy AMR $\ge 90\%$.
+    \item \textbf{Phương pháp phù hợp:} Cần thuật toán tự loại bỏ marker trùng lặp và chọn ra các marker phối hợp bổ trợ nhau tốt nhất.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 3: THUẬT TOÁN 1 & 2: PHƯƠNG PHÁP LỌC THỐNG KÊ (In & mRMR)
+% ------------------------------------------------------------------------------
+\begin{frame}{2. Thuật toán lọc thống kê: Rosenberg's $I_n$ và mRMR}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{1. Rosenberg's $I_n$ (bộ lọc đơn biến)}
+\footnotesize
+\textbf{Công thức thông tin tương hỗ:}
+\vspace{-0.15cm}
+\begin{center}
+\resizebox{0.95\linewidth}{!}{$I_n = -\sum_{j=1}^M \bar{p}_j \ln \bar{p}_j + \frac{1}{K}\sum_{k=1}^K \sum_{j=1}^M p_{kj} \ln p_{kj}$}
+\end{center}
+\vspace{-0.2cm}
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Nguyên lý:} Đo mức độ phân hóa alen giữa các đại lục; alen càng phân bố lệch thì điểm số càng cao.
+    \item \textbf{Ưu điểm:} Tính toán tức thì, trực quan, là tiêu chuẩn truyền thống trong di truyền pháp y.
+    \item \textbf{Hạn chế:} Đánh giá độc lập từng locus, không phát hiện được sự trùng lặp thông tin giữa các marker.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{2. mRMR (bộ lọc lai cân bằng thông tin và tương quan)}
+\footnotesize
+\textbf{Công thức cân bằng thông tin \& tương quan:}
+\vspace{-0.15cm}
+\begin{center}
+\resizebox{0.95\linewidth}{!}{$\max_{x_j \notin S} \left[ I(x_j; Y) - \frac{1}{|S|}\sum_{s \in S} |Corr(x_j, x_s)| \right]$}
+\end{center}
+\vspace{-0.2cm}
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Nguyên lý:} Chọn marker có thông tin cao ($I$) đồng thời trừ điểm các marker tương quan mạnh với marker đã chọn ($|Corr|$).
+    \item \textbf{Ưu điểm:} Chủ động ngăn trùng lặp thông tin giữa các marker, tăng độ bao phủ đều trên toàn hệ gen.
+    \item \textbf{Hạn chế:} Lựa chọn tham lam từng bước, chưa gắn trực tiếp với mô hình phân loại.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 4: THUẬT TOÁN 3 & 4: HỌC MÁY ĐA BIẾN (Lasso L1 & RFE)
+% ------------------------------------------------------------------------------
+\begin{frame}{3. Thuật toán học máy đa biến: Lasso $L_1$ và RFE}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{3. Lasso $L_1$ regularization (phương pháp nhúng)}
+\footnotesize
+\textbf{Hàm mất mát phạt chuẩn $L_1$:}
+\vspace{-0.15cm}
+\begin{center}
+\resizebox{0.92\linewidth}{!}{$\min_{W} \left\{ \mathcal{L}_{\text{Cross-Entropy}}(W) + \lambda \sum_{c=1}^K \sum_{j=1}^M |w_{cj}| \right\}$}
+\end{center}
+\vspace{-0.2cm}
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Nguyên lý:} Hình học khối $L_1$ có các góc nhọn trên trục tọa độ, ép thẳng trọng số marker dư thừa về đúng bằng $0$.
+    \item \textbf{Ưu điểm:} Tự động loại bỏ marker trùng lặp, tìm ra tập marker độc lập đa chiều chỉ trong 1 lần huấn luyện.
+    \item \textbf{Hạn chế:} Cần kiểm chuẩn chéo để chọn tham số phạt $\lambda$ tối ưu.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{4. RFE -- Recursive feature elimination (phương pháp vỏ bọc)}
+\footnotesize
+\textbf{Tiêu chuẩn loại bỏ dựa trên trọng số ($w$):}
+\vspace{-0.15cm}
+\begin{center}
+\resizebox{0.95\linewidth}{!}{$S_j = \sum_{c=1}^K w_{cj}^2 \quad (w_{cj}\text{: trọng số của SNP } j \text{ cho lớp } c)$}
+\end{center}
+\vspace{-0.2cm}
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Ý nghĩa của $w$:} $w_{cj}$ đo mức đóng góp của SNP $j$ khi phân loại lớp dân số $c$; trọng số càng gần $0$ thì SNP càng ít giá trị.
+    \item \textbf{Quy trình đệ quy:} Huấn luyện $\to$ Tính điểm $S_j \to$ Loại SNP có $S_j$ thấp nhất $\to$ Lặp lại đến khi đạt số lượng $k$ mong muốn.
+    \item \textbf{Ưu điểm:} Trực tiếp tối ưu trên mô hình, giúp tìm ra tổ hợp các marker phối hợp bổ trợ nhau tốt nhất.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 5: THIẾT KẾ THỰC NGHIỆM & HỆ THỐNG THƯỚC ĐO
+% ------------------------------------------------------------------------------
+\begin{frame}{4. Thiết kế thực nghiệm và bản chất hệ thống thước đo}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Cơ sở dữ liệu thực nghiệm}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Quần thể:} 2.504 cá thể thuộc 1000 Genomes Project Phase 3 (AFR: 661, EAS: 504, EUR: 503, SAS: 489, AMR: 347).
+    \item \textbf{Không gian đặc trưng:} 168 SNPs sạch thuộc Combined-170 panel, mã hóa liều alen cộng gộp ($0, 1, 2$). Không có dữ liệu khuyết thiếu (0 missing).
+    \item \textbf{Phân chia thực nghiệm:} 80\% Train (2.003 mẫu) / 20\% Holdout Test độc lập (501 mẫu), phân tầng nghiêm ngặt (Stratified).
+    \item \textbf{Mô hình thẩm định:} Logistic Regression đa thức (chuẩn mực pháp y quốc tế).
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Ý nghĩa bản chất của 4 thước đo trọng yếu}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Test Acc (\%):} Hiệu năng tổng thể, nhưng dễ bị đánh lừa bởi nhóm đông (AFR chiếm 26.4\% dữ liệu).
+    \item \textbf{Test Macro-F1 (\%):} Trung bình F1 của 5 lớp; đánh giá bình đẳng (20\% mỗi lớp), phát hiện ngay nếu một nhóm bị đoán sai.
+    \item \textbf{Test MCC:} Thước đo tương quan Matthews toàn diện ma trận nhầm lẫn (-1 đến +1); tiêu chuẩn vàng khắt khe.
+    \item \textbf{AMR Recall (\%):} Độ nhạy trên nhóm hỗn huyết Châu Mỹ; là thước đo kiểm chứng quan trọng nhất khi cắt giảm marker.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: SO SÁNH BẢN CHẤT: VÌ SAO ĐA BIẾN TỐT & ĐƠN BIẾN KHÔNG TỐT?
+% ------------------------------------------------------------------------------
+\begin{frame}{5. Vì sao các thuật toán đa biến đạt hiệu năng vượt trội?}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Vì sao bộ lọc đơn biến ($I_n, F_{ST}$) kém hiệu quả?}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Tầm nhìn cục bộ (thiếu phối hợp):} Đánh giá từng marker riêng lẻ, không biết các marker khác đang nắm giữ thông tin gì.
+    \item \textbf{Gom các marker trùng lặp:} Các marker điểm cao nhất thường mang cùng một loại tín hiệu (chỉ phân biệt nhóm dễ nhất).
+    \item \textbf{Bỏ quên nhóm khó / hỗn huyết:} Khi cắt giảm marker ($k \le 15$), không còn chỗ cho các marker đặc thù của nhóm hỗn huyết $\rightarrow$ \textbf{AMR Recall rớt xuống 52\%}.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Vì sao thuật toán đa biến (Lasso, RFE) vượt trội?}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Tầm nhìn toàn cục (có phối hợp):} Đánh giá đồng thời toàn bộ các marker trong mối tương quan đa chiều với nhau.
+    \item \textbf{Tự động loại bỏ dư thừa:} Khi một nhóm dân số đã có marker tốt, thuật toán lập tức nhường chỗ cho marker của các nhóm khác.
+    \item \textbf{Phát huy sự bổ trợ lẫn nhau:} Kết hợp các marker bù trừ góc khuất cho nhau, giữ mô hình cân bằng trên cả 5 đại lục $\rightarrow$ \textbf{AMR Recall giữ vững $>91\%$ ngay từ $k=25$}.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.15cm}
+\begin{center}
+\footnotesize{\textbf{Tóm lại:} \textit{Bộ lọc đơn biến chỉ chọn các marker mạnh đơn lẻ nhưng bị trùng lặp; trong khi học máy đa biến chọn được một tập thể marker phối hợp ăn ý và toàn diện nhất.}}
+\end{center}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7: BẢNG KẾT QUẢ BENCHMARK ĐA THƯỚC ĐO
+% ------------------------------------------------------------------------------
+\begin{frame}{6. So sánh hiệu năng các thuật toán khi cắt giảm số lượng SNP}
+\vspace{-0.25cm}
+\begin{center}
+\resizebox{0.86\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Thuật toán (k SNPs)} & \textbf{Test Acc (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Micro-F1 (\%)} & \textbf{Test MCC} & \textbf{CV 5-Fold Acc} & \textbf{AMR Recall (\%)} \\
+\midrule
+\rowcolor{black!8} \textbf{Combined-170 (Baseline 168 SNPs)} & 99.00\% & 98.80\% & 99.00\% & 0.9875 & 98.80 $\pm$ 0.46\% & 92.75\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Mốc k = 20 SNPs (cắt giảm 88\% số lượng marker)}}} \\
+  -- Informativeness ($I_n$) & 95.81\% & 94.90\% & 95.81\% & 0.9472 & 94.25 $\pm$ 0.54\% & 81.16\% \\
+  -- Lasso $L_1$-Regularization & \textbf{97.41\%} & \textbf{96.87\%} & 97.41\% & \textbf{0.9673} & \textbf{96.96 $\pm$ 0.46\%} & \textbf{86.96\%} \\
+  -- RFE & 96.81\% & 96.29\% & 96.81\% & 0.9599 & 96.61 $\pm$ 0.33\% & \textbf{86.96\%} \\
+  -- mRMR & 96.01\% & 94.95\% & 96.01\% & 0.9500 & 94.53 $\pm$ 0.37\% & 76.81\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Mốc k = 25 SNPs (điểm gãy tinh gọn tối ưu -- tương đương Kidd-55)}}} \\
+  -- Informativeness ($I_n$) & 96.21\% & 95.32\% & 96.21\% & 0.9523 & 94.73 $\pm$ 0.73\% & 81.16\% \\
+\rowcolor{DarkGreen!10}   -- Lasso $L_1$-Regularization & \textcolor{DarkGreen}{\textbf{98.00\%}} & \textcolor{DarkGreen}{\textbf{97.71\%}} & 98.00\% & \textcolor{DarkGreen}{\textbf{0.9749}} & \textcolor{DarkGreen}{\textbf{97.72 $\pm$ 0.37\%}} & \textcolor{DarkGreen}{\textbf{91.30\%}} \\
+  -- RFE & 97.60\% & 97.26\% & 97.60\% & 0.9698 & 97.16 $\pm$ 0.66\% & \textbf{92.75\%} \\
+  -- mRMR & 97.01\% & 96.33\% & 97.01\% & 0.9623 & 96.09 $\pm$ 0.64\% & 85.51\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Mốc k = 30 SNPs (điểm cân bằng hoàn hảo -- đạt chuẩn pháp y khắt khe)}}} \\
+  -- Informativeness ($I_n$) & 96.41\% & 95.52\% & 96.41\% & 0.9548 & 95.37 $\pm$ 0.59\% & 81.16\% \\
+  -- Lasso $L_1$-Regularization & 98.00\% & 97.75\% & 98.00\% & 0.9749 & 98.04 $\pm$ 0.50\% & 91.30\% \\
+\rowcolor{DarkGreen!10}   -- RFE & \textcolor{DarkGreen}{\textbf{98.60\%}} & \textcolor{DarkGreen}{\textbf{98.40\%}} & 98.60\% & \textcolor{DarkGreen}{\textbf{0.9824}} & 97.60 $\pm$ 0.59\% & \textcolor{DarkGreen}{\textbf{95.65\%}} \\
+  -- mRMR & 97.21\% & 96.64\% & 97.21\% & 0.9647 & 96.49 $\pm$ 0.41\% & 89.86\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{\textit{Mốc k = 50 SNPs (thanh lọc nhiễu -- vượt trội panel gốc 168 SNPs)}}} \\
+  -- Informativeness ($I_n$) & 97.41\% & 96.82\% & 97.41\% & 0.9673 & 97.28 $\pm$ 0.59\% & 89.86\% \\
+\rowcolor{DarkGreen!10}   -- Lasso $L_1$-Regularization & \textcolor{DarkGreen}{\textbf{99.40\%}} & \textcolor{DarkGreen}{\textbf{99.40\%}} & 99.40\% & \textcolor{DarkGreen}{\textbf{0.9925}} & \textcolor{DarkGreen}{\textbf{98.80 $\pm$ 0.46\%}} & \textcolor{DarkGreen}{\textbf{98.55\%}} \\
+  -- RFE & 99.20\% & 99.04\% & 99.20\% & 0.9899 & 98.84 $\pm$ 0.56\% & 95.65\% \\
+  -- mRMR & 98.40\% & 98.20\% & 98.40\% & 0.9799 & 97.60 $\pm$ 0.56\% & 94.20\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+\vspace{0.08cm}
+\centering\footnotesize{\textbf{Điểm nhấn thực nghiệm:} \textbf{25 SNPs (Lasso)} đạt 98.00\% Acc, 91.30\% AMR; \textbf{30 SNPs (RFE)} đạt đỉnh 98.60\% Acc, 95.65\% AMR (vượt cả 168 SNPs).}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: BẢNG KHẢO SÁT ĐỘNG HỌC SUY GIẢM (11 MỐC TỪ 5 ĐẾN 168)
+% ------------------------------------------------------------------------------
+\begin{frame}{7. Sự thay đổi hiệu năng chi tiết theo số lượng SNP ($k = 5 \to 168$)}
+\vspace{-0.25cm}
+\begin{center}
+\resizebox{0.86\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{Chỉ số \& Thuật toán} & \textbf{$k=5$} & \textbf{$k=10$} & \textbf{$k=15$} & \textbf{$k=20$} & \textbf{$k=25$} & \textbf{$k=30$} & \textbf{$k=40$} & \textbf{$k=50$} & \textbf{$k=75$} & \textbf{$k=168$} \\
+\midrule
+\multicolumn{11}{l}{\textbf{\textit{1. Độ chính xác kiểm tra: Test accuracy (\%)}}} \\
+  -- Informativeness ($I_n$) & 89.82\% & 91.82\% & 93.61\% & 95.81\% & 96.21\% & 96.41\% & 97.21\% & 97.41\% & 98.00\% & 99.00\% \\
+  -- Lasso $L_1$-Regularization & \textbf{91.82\%} & \textbf{95.01\%} & 96.41\% & \textbf{97.41\%} & \textbf{98.00\%} & 98.00\% & 98.40\% & \textbf{99.40\%} & 99.00\% & 99.00\% \\
+  -- RFE & 90.42\% & 94.21\% & \textbf{96.61\%} & 96.81\% & 97.60\% & \textbf{98.60\%} & \textbf{99.20\%} & 99.20\% & \textbf{99.40\%} & 99.00\% \\
+  -- mRMR & 90.22\% & 93.81\% & 96.01\% & 96.01\% & 97.01\% & 97.21\% & 98.20\% & 98.40\% & 98.40\% & 99.00\% \\
+\midrule
+\multicolumn{11}{l}{\textbf{\textit{2. Đánh giá cân bằng đa lớp: Test Macro-F1 (\%)}}} \\
+  -- Informativeness ($I_n$) & 86.93\% & 89.47\% & 92.28\% & 94.90\% & 95.32\% & 95.52\% & 96.56\% & 96.82\% & 97.57\% & 98.80\% \\
+  -- Lasso $L_1$-Regularization & \textbf{89.77\%} & \textbf{94.03\%} & 95.82\% & \textbf{96.87\%} & \textbf{97.71\%} & 97.75\% & 98.19\% & \textbf{99.40\%} & 98.86\% & 98.80\% \\
+  -- RFE & 87.57\% & 93.17\% & \textbf{95.88\%} & 96.29\% & 97.26\% & \textbf{98.40\%} & \textbf{99.03\%} & 99.04\% & \textbf{99.28\%} & 98.80\% \\
+  -- mRMR & 87.47\% & 92.65\% & 94.99\% & 94.95\% & 96.33\% & 96.64\% & 97.91\% & 98.20\% & 98.09\% & 98.80\% \\
+\midrule
+\multicolumn{11}{l}{\textbf{\textit{3. Độ nhạy nhóm hỗn huyết: AMR recall (\%)}}} \\
+  -- Informativeness ($I_n$) & \textcolor{CrimsonRed}{\textbf{52.17\%}} & \textcolor{CrimsonRed}{\textbf{59.42\%}} & 73.91\% & 81.16\% & 81.16\% & 81.16\% & 86.96\% & 89.86\% & 91.30\% & 92.75\% \\
+  -- Lasso $L_1$-Regularization & \textbf{62.32\%} & \textbf{79.71\%} & \textbf{88.41\%} & \textbf{86.96\%} & \textbf{91.30\%} & 91.30\% & \textbf{94.20\%} & \textcolor{DarkGreen}{\textbf{98.55\%}} & 95.65\% & 92.75\% \\
+  -- RFE & 52.17\% & 76.81\% & 82.61\% & \textbf{86.96\%} & \textbf{92.75\%} & \textcolor{DarkGreen}{\textbf{95.65\%}} & \textbf{94.20\%} & 95.65\% & 95.65\% & 92.75\% \\
+  -- mRMR & 53.62\% & 73.91\% & 76.81\% & 76.81\% & 85.51\% & 89.86\% & 91.30\% & 94.20\% & 94.20\% & 92.75\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+\vspace{0.08cm}
+\centering\footnotesize{\textbf{Nhận xét then chốt:} Lasso phục hồi độ nhạy AMR $>91\%$ ngay từ $k=25$; RFE đạt đỉnh 95.65\% ở $k=30$; $I_n$ sụp đổ ở $k \le 15$ ($52\%$).}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9: ĐỀ XUẤT 2 PANEL TỐI ƯU TỪ BENCHMARK
+% ------------------------------------------------------------------------------
+\begin{frame}{8. Đề xuất các tập chỉ thị SNP tối ưu từ kết quả thực nghiệm}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{1. Panel 25 SNPs (Lasso $L_1$) -- Siêu tinh gọn}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Cắt giảm marker:} Giảm tới \textbf{85\% số lượng marker} so với Combined-170 (chỉ dùng đúng 25 SNPs).
+    \item \textbf{Độ chính xác tổng thể:} Test Acc \textbf{98.00\%}, Macro-F1 \textbf{97.71\%}, MCC \textbf{0.9749}.
+    \item \textbf{Độ nhạy nhóm Châu Mỹ:} AMR Recall đạt \textbf{91.30\%} (Vượt ngưỡng an toàn lâm sàng $>90\%$).
+    \item \textbf{Đánh giá:} Hiệu năng ngang ngửa panel pháp y Kidd-55 dù số lượng marker giảm hơn một nửa.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{2. Panel 30 SNPs (RFE) -- Cân bằng toàn diện nhất}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Cắt giảm marker:} Giảm tới \textbf{82\% số lượng marker} so với Combined-170 (dùng đúng 30 SNPs).
+    \item \textbf{Độ chính xác tổng thể:} Test Acc \textbf{98.60\%}, Macro-F1 \textbf{98.40\%}, MCC \textbf{0.9824}.
+    \item \textbf{Độ nhạy nhóm Châu Mỹ:} AMR Recall bứt phá đạt \textbf{95.65\%} (\textbf{Vượt cả panel gốc 168 SNPs}: 92.75\%).
+    \item \textbf{Đánh giá:} Tập marker tối ưu nhất lịch sử khảo sát, bảo toàn tỷ lệ nhận diện $>95\%$ cho tất cả 5 đại lục.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10: KẾT LUẬN & HƯỚNG PHÁT TRIỂN TIẾP THEO (XẾP CHỒNG DỌC - KHÔNG CHIA CỘT)
+% ------------------------------------------------------------------------------
+\begin{frame}{9. Kết luận và định hướng phát triển tiếp theo}
+\begin{block}{Kết luận chính của nghiên cứu}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Cắt giảm 82--85\% marker:} Chỉ cần \textbf{25--30 SNPs} (so với 168 SNPs ban đầu) vẫn duy trì độ chính xác $\ge 98\%$ trên cả 5 đại lục.
+    \item \textbf{Đa biến giải trừ thiên lệch:} Các thuật toán đa biến (Lasso, RFE) loại bỏ marker trùng lặp, bảo vệ vững chắc độ nhạy nhóm hỗn huyết ($>91\%$).
+    \item \textbf{Lọc sạch nhiễu:} Loại bỏ marker dư thừa ở mốc 50 SNPs giúp hiệu năng đạt \textbf{99.40\% Acc}, vượt cả panel gốc 168 SNPs ($99.00\%$).
+\end{itemize}
+\end{block}
+
+\vspace{0.15cm}
+
+\begin{block}{Hướng phát triển tiếp theo: Mô hình suy luận phân tầng (Hierarchical BGA)}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Kiến trúc 2 tầng:} Sử dụng bộ 25--30 SNPs tối ưu ở nghiên cứu này làm \textbf{Tầng 1} để phân loại nhanh 5 đại lục lớn.
+    \item \textbf{Thử nghiệm trước cho 1 đại lục:} Tập trung xây dựng tiếp \textbf{Tầng 2} cho một đại lục cụ thể trước tiên (ví dụ: \textbf{Đông Á - EAS}), chọn lọc các marker chuyên biệt để phân loại sâu các tiểu quần thể (như Việt Nam, Trung Quốc, Nhật Bản).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\end{document}

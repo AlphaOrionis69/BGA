@@ -1,0 +1,404 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% ==============================================================================
+% 1. HỖ TRỢ ĐA TRÌNH BIÊN DỊCH (pdfLaTeX, XeLaTeX, LuaLaTeX trên Overleaf)
+% ==============================================================================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}        % Font encoding chuẩn cho tiếng Việt trên pdfLaTeX
+  \usepackage[utf8]{inputenc}     % Bộ mã UTF-8
+  \usepackage[vietnamese]{babel}  % Ngôn ngữ tiếng Việt
+  \usepackage{lmodern}           % Bộ font Vector có đầy đủ dấu tiếng Việt
+\else
+  \usepackage{fontspec}          % Dành cho XeLaTeX / LuaLaTeX
+  \usepackage[vietnamese]{babel}
+\fi
+
+% ==============================================================================
+% 2. GÓI TOÁN HỌC & BẢNG BIỂU CHUẨN
+% ==============================================================================
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% ==============================================================================
+% 3. CHỦ ĐỀ & PHỐI MÀU BEAMER (PROFESSIONAL THEME)
+% ==============================================================================
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usefonttheme{professionalfonts}
+
+% Định nghĩa màu sắc khoa học
+\definecolor{NavyBlue}{RGB}{20, 45, 95}
+\definecolor{DeepCyan}{RGB}{0, 120, 130}
+\definecolor{CrimsonRed}{RGB}{180, 30, 40}
+\definecolor{AmberYellow}{RGB}{210, 140, 20}
+\definecolor{SoftGray}{RGB}{245, 247, 250}
+\definecolor{DarkGreen}{RGB}{20, 120, 50}
+
+\setbeamercolor{palette primary}{bg=NavyBlue, fg=white}
+\setbeamercolor{palette secondary}{bg=DeepCyan, fg=white}
+\setbeamercolor{palette tertiary}{bg=NavyBlue!90, fg=white}
+\setbeamercolor{structure}{fg=NavyBlue}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{block title}{bg=NavyBlue, fg=white}
+\setbeamercolor{block body}{bg=SoftGray, fg=black}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% ==============================================================================
+% 4. THÔNG TIN TIÊU ĐỀ
+% ==============================================================================
+\title[\textbf{AISNP Tầng 2 -- Đông Á}]{\textbf{Khai phá và đánh giá bộ chỉ thị AISNP Tầng 2 cho các tiểu quần thể Đông Á}}
+\subtitle{Quy trình sàng lọc toàn hệ gen và tối ưu hóa đặc trưng trên 5 tiểu quần thể Đông Á (1000 Genomes)}
+\author{}
+\institute{}
+\date{}
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% SLIDE 1: TIÊU ĐỀ
+% ------------------------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 2: THÁCH THỨC SINH HỌC & VÌ SAO MARKER LỤC ĐỊA THẤT BẠI
+% ------------------------------------------------------------------------------
+\begin{frame}{1. Thách thức di truyền của Tầng 2 và sự thất bại của marker lục địa}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Đặc điểm di truyền 5 tiểu quần thể Đông Á}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Tập mẫu nghiên cứu (504 cá thể):} Kinh Việt Nam (KHV: 99), Hán Nam (CHS: 105), Hán Bắc (CHB: 103), Nhật Bản (JPT: 104), Dai Trung Quốc (CDX: 93).
+    \item \textbf{Mức độ tương đồng rất cao:} Sai khác di truyền toàn hệ gen giữa các nhóm Đông Á rất nhỏ ($\bar{F}_{ST} \approx 0.007$, chỉ 7 phần nghìn), các nhóm chia sẻ chung phần lớn cấu trúc gen do lịch sử phân tách gần.
+    \item \textbf{Giao thoa dòng gen liên tục:} Dòng gen diễn ra liên tục theo chiều địa lý, đặc biệt giữa các nhóm tiếp giáp (Kinh $\leftrightarrow$ Dai, Hán Nam $\leftrightarrow$ Hán Bắc).
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Vì sao panel đại lục (Combined-170) thất bại?}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Mục tiêu ban đầu của marker lục địa:} Được thiết kế để nhận diện người Đông Á so với người Châu Phi hay Châu Âu. Do đó, các marker này phải chọn vị trí mà \textbf{toàn bộ người Đông Á đều mang cùng một alen giống nhau}.
+    \item \textbf{Hậu quả khi dùng cho nội bộ Đông Á:} Vì người Kinh, Hán, Nhật, Dai đều đã mang cùng một alen (hiện tượng cố định alen -- allele fixation), giữa họ \textbf{hoàn toàn không có chênh lệch tần số} để phân biệt lẫn nhau.
+    \item \textbf{Kết quả thực nghiệm:} Đưa 168 SNPs của Combined-170 vào phân loại 5 nhóm Đông Á chỉ đạt \textbf{42.46\% Acc} (MCC: \textbf{0.2814}); riêng nhóm Hán Nam chỉ đạt \textbf{24.76\%} (xấp xỉ mức đoán ngẫu nhiên $1/5$).
+    \item \textbf{Kết luận:} Marker lục địa không thể dùng để phân định tiểu quần thể; bắt buộc phải khai phá các locus có biến thiên nội bộ riêng cho Tầng 2.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 3: CƠ SỞ DỮ LIỆU & QUY CHUẨN SÀNG LỌC CHẤT LƯỢNG
+% ------------------------------------------------------------------------------
+\begin{frame}{2. Cơ sở dữ liệu và 3 tiêu chí sàng lọc sinh học khắt khe}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Cơ sở dữ liệu hệ gen 1000 Genomes (Phase 3)}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Nguồn gốc dữ liệu:} Dữ liệu giải trình tự toàn bộ hệ gen (Whole Genome Sequencing -- WGS) từ dự án 1000 Genomes Project (Phase 3), tọa độ chuẩn GRCh37/hg19.
+    \item \textbf{Mẫu Đông Á (EAS):} 504 cá thể thuộc 5 tiểu quần thể gồm Kinh Việt Nam (KHV: 99), Hán miền Nam (CHS: 105), Hán miền Bắc (CHB: 103), Nhật Bản (JPT: 104), Dai Trung Quốc (CDX: 93).
+    \item \textbf{Nguồn 1.8+ triệu biến dị:} Là toàn bộ các SNP phổ biến trên 22 nhiễm sắc thể thường (Autosomes Chr 1 -- Chr 22) ở quần thể Đông Á.
+    \item \textbf{Mục tiêu sàng lọc:} Loại bỏ nhiễu kỹ thuật và sự phụ thuộc thống kê, đưa về tập dữ liệu độc lập chất lượng cao.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Ba tiêu chuẩn sàng lọc sinh học và thống kê}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{1. Tần số alen phụ ($MAF \ge 0.05$):}
+      $MAF = \min(p, 1-p)$. Lọc bỏ 712,675 SNPs quá hiếm ($<5\%$) chỉ xuất hiện ở vài cá thể cá biệt, giúp tránh quá khớp (overfitting) và đảm bảo tính đại diện quần thể.
+    \item \textbf{2. Cân bằng Hardy-Weinberg ($p_{\text{HWE}} \ge 10^{-5}$):}
+      Kiểm định tỷ lệ kiểu gen ($AA, Aa, aa$) theo lý thuyết $p^2+2pq+q^2=1$. Lệch lạc cực đoan ($p < 10^{-5}$) phản ánh lỗi giải trình tự hoặc mất alen (allele dropout). (Loại 330 SNPs).
+    \item \textbf{3. Cắt tỉa liên kết gen ($r^2 < 0.1$):}
+      $r^2$ đo lường tương quan di truyền giữa 2 locus gần nhau. Lọc bỏ các SNP liên kết giúp giữ lại marker độc lập, không trùng lặp thông tin, tối ưu số giếng PCR. (Loại 1,062,652 SNPs).
+    \item \textbf{Kết quả:} Thu về \textbf{60,749 SNPs độc lập tuyệt đối}.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 4: CHIẾN LƯỢC CẶP ĐỐI ĐẦU & QUY TRÌNH GIẢM CHIỀU ĐẶC TRƯNG
+% ------------------------------------------------------------------------------
+\begin{frame}{3. Chiến lược cặp đối đầu (Pairwise $F_{ST}$) và quy trình giảm chiều 2 bước}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Vì sao cần chiến lược cặp đối đầu (Pairwise $F_{ST}$)?}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Hạn chế của $F_{ST}$ toàn cầu:} Khi tính trung bình chung cho cả 5 nhóm, các tín hiệu sai khác tinh vi giữa hai nhóm có quan hệ di truyền gần nhau sẽ bị san phẳng và bỏ sót.
+    \item \textbf{Khám phá "Marker chuyên biệt":} Phân tích độc lập trên toàn bộ $\binom{5}{2} = 10$ cặp trận đấu tay đôi giúp phát hiện các marker đặc thù bóc tách từng đường biên địa lý.
+    \item \textbf{Ý nghĩa phân loại:} Mỗi cặp đối đầu đại diện cho một siêu phẳng phân tách nhị phân cục bộ vững chắc.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Quy trình 2 bước giảm số lượng đặc trưng}
+\footnotesize
+\textbf{Công thức phân hóa cặp Weir-Cockerham $F_{ST}$:}
+\vspace{-0.15cm}
+\begin{center}
+\resizebox{0.92\linewidth}{!}{$F_{ST}^{(A, B)} = \frac{(p_A - p_B)^2}{4 \bar{p} (1 - \bar{p})} \quad (\text{với } \bar{p} = \frac{p_A + p_B}{2})$}
+\end{center}
+\vspace{-0.2cm}
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Bước 1 (Khai phá cặp $\to$ Bể ứng viên 260 SNPs):}
+      Tính $F_{ST}$ và $\delta = |p_A - p_B|$ cho 60,749 SNPs trên cả 10 cặp. Lấy Top 35 SNPs/cặp $\to$ Lấy hợp (Union) được \textbf{260 SNPs ứng viên} (giảm 99.6\% không gian ban đầu).
+    \item \textbf{Bước 2 (Tối ưu hóa đa biến $\to$ Panel 20--100 SNPs):}
+      Áp dụng các thuật toán chọn lọc đặc trưng (Informativeness, mRMR, Lasso $L_1$, RFE) để tìm tổ hợp bổ trợ tối ưu nhất.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 5: BẢNG TOÀN DIỆN 10 CẶP ĐỐI ĐẦU & CÁC CHỈ THỊ PHÂN HÓA TIÊU BIỂU
+% ------------------------------------------------------------------------------
+\begin{frame}{4. Bảng 10 cặp đối đầu và các chỉ thị phân hóa tiêu biểu}
+\vspace{-0.25cm}
+\begin{center}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Cặp đối đầu} & \textbf{Top SNP phát hiện} & \textbf{Vị trí NST} & \textbf{$F_{ST}$ cặp} & \textbf{Độ chênh $\delta$} & \textbf{Ý nghĩa sinh học / Quần thể phân biệt} \\
+\midrule
+\rowcolor{SoftGray} \textbf{1. CDX vs JPT} & `rs1611185` & Chr 6: 29,768,344 & \textbf{0.3050} & 0.5491 & Tách biệt người Dai khỏi người Nhật Bản (vùng HLA) \\
+\textbf{2. CDX vs CHB} & `rs595872` & Chr 19: 54,763,969 & \textbf{0.2324} & 0.4800 & Tách biệt người Dai khỏi người Hán miền Bắc \\
+\rowcolor{SoftGray} \textbf{3. JPT vs KHV} & `rs2261033` & Chr 6: 31,603,591 & \textbf{0.2285} & 0.4751 & Tách biệt người Nhật Bản khỏi người Kinh Việt Nam \\
+\textbf{4. CHS vs JPT} & `rs1611185` & Chr 6: 29,768,344 & \textbf{0.1473} & 0.3831 & Tách biệt người Hán miền Nam khỏi người Nhật Bản \\
+\rowcolor{SoftGray} \textbf{5. CHB vs KHV} & `rs595872` & Chr 19: 54,763,969 & \textbf{0.1373} & 0.3622 & Tách biệt người Hán miền Bắc khỏi người Kinh Việt Nam \\
+\textbf{6. CHS vs KHV} & `rs116783706` & Chr 3: 152,553,769 & \textbf{0.1333} & 0.2426 & Tách biệt người Hán miền Nam khỏi người Kinh Việt Nam \\
+\rowcolor{SoftGray} \textbf{7. CDX vs CHS} & `rs116783706` & Chr 3: 152,553,769 & \textbf{0.1328} & 0.2422 & Tách biệt người Dai khỏi người Hán miền Nam \\
+\textbf{8. CHB vs JPT} & `rs4939526` & Chr 11: 61,323,923 & \textbf{0.1167} & 0.2163 & Tách biệt người Hán miền Bắc khỏi người Nhật Bản \\
+\rowcolor{SoftGray} \textbf{9. CDX vs KHV} & `rs9261301` & Chr 6: 30,041,559 & \textbf{0.1013} & 0.3130 & Tách biệt người Dai khỏi người Kinh Việt Nam \\
+\textbf{10. CHB vs CHS} & `rs1060060` & Chr 1: 200,143,281 & \textbf{0.0810} & 0.2842 & Phản ánh ranh giới phân tầng Bắc -- Nam nội bộ người Hán \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+\vspace{0.05cm}
+\centering\footnotesize{\textbf{Nhận xét:} Chiến lược khai phá độc lập cả 10 cặp đối đầu đảm bảo mỗi cặp quần thể đều có các marker đại diện chuyên biệt, ví dụ locus \texttt{rs116783706} (NST 3) có độ chênh lệch tần số alen $\delta = 24.3\%$ giữa người Kinh và người Hán Nam.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: THỰC NGHIỆM KIỂM CHỨNG CỠ BỂ ỨNG VIÊN (M_pair ABLATION BENCHMARK)
+% ------------------------------------------------------------------------------
+\begin{frame}{5. Thực nghiệm kiểm chứng cỡ bể ứng viên ($M_{\text{pair}}$): Căn cứ lựa chọn $M_{\text{pair}} = 35$}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{block}{Thực nghiệm Ablation trên $M_{\text{pair}} \in [5, 75]$ (Panel $k=50$)}
+\footnotesize
+\vspace{-0.15cm}
+\begin{center}
+\resizebox{0.98\linewidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+\textbf{$M_{\text{pair}}$} & \textbf{Bể hợp} & \textbf{SVM Acc} & \textbf{SVM F1} & \textbf{LR Acc} & \textbf{Thời gian} \\
+\midrule
+\rowcolor{SoftGray} 5 & 37 & 70.8\% $\pm$ 3.9 & 70.4\% & 70.2\% & $<$ 0.1s \\
+10 & 78 & 76.8\% $\pm$ 2.8 & 76.5\% & 76.2\% & 0.1s \\
+\rowcolor{SoftGray} 15 & 114 & 81.1\% $\pm$ 5.1 & 81.1\% & 80.9\% & 0.3s \\
+20 & 148 & 85.7\% $\pm$ 2.8 & 85.5\% & 85.5\% & 0.4s \\
+\rowcolor{SoftGray} 25 & 183 & 84.3\% $\pm$ 2.3 & 84.1\% & 82.2\% & 0.6s \\
+30 & 222 & \textbf{86.7\% $\pm$ 2.5} & \textbf{86.7\%} & \textbf{87.1\%} & 0.6s \\
+\rowcolor{DeepCyan!15} \textbf{35} & \textbf{259} & \textbf{85.1\% $\pm$ 2.6} & \textbf{85.1\%} & \textbf{85.1\%} & \textbf{1.0s} \\
+40 & 300 & 87.1\% $\pm$ 2.1 & 87.0\% & 86.7\% & 0.9s \\
+\rowcolor{SoftGray} 50 & 375 & 84.3\% $\pm$ 1.9 & 84.1\% & 84.9\% & 1.5s \\
+75 & 571 & 83.3\% $\pm$ 1.9 & 82.8\% & 83.5\% & 2.0s \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+\vspace{-0.1cm}
+\scriptsize{\textit{Đánh giá qua 5-Fold Stratified CV trên 504 cá thể Đông Á, panel $k=50$ SNPs.}}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Cơ sở khoa học phân tầng theo 3 pha hiện tượng}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Pha 1: Nghẽn thông tin ($M_{\text{pair}} < 20$):} Bể quá nhỏ ($< 150$ SNPs), thiếu đa dạng di truyền để bóc tách các cặp gần huyết (KHV--CHS, CHS--CHB) $\to$ Acc dừng ở mức $70.8\% - 81.1\%$.
+    \item \textbf{Pha 2: Vùng bão hòa tối ưu ($M_{\text{pair}} \in [20, 40]$):} Độ chính xác đạt đỉnh và duy trì ổn định quanh $85\% - 87\%$ (trong biên độ $1\sigma \approx 2.5\%$). Mỗi cặp đối đầu nhận đủ 20--40 marker phân dị chuyên biệt. Mức \textbf{$M_{\text{pair}} = 35$ (bể 259 SNPs)} là điểm cân bằng lý tưởng.
+    \item \textbf{Pha 3: Quá tải số chiều \& Nhiễu ($M_{\text{pair}} \ge 50$):} Nạp thêm các locus $F_{ST}$ thấp gây nhiễu, số đặc trưng $P > N$ làm giảm nhẹ độ chính xác ($83.3\%$) và Lasso gặp cảnh báo không hội tụ (runtime tăng từ 1s lên 29s).
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7: BỐN THUẬT TOÁN CHỌN LỌC ĐẶC TRƯNG CHO TẦNG 2
+% ------------------------------------------------------------------------------
+\begin{frame}{6. Bốn thuật toán chọn lọc đặc trưng cho Tầng 2}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Hệ thống 4 thuật toán tối ưu hóa đa biến}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{1. Rosenberg's $I_n$ (Filter đơn biến):} Đánh giá lượng thông tin tương hỗ độc lập của từng locus giữa 5 tiểu quần thể.
+    \item \textbf{2. mRMR (Filter lai):} Tối đa hóa thông tin tương hỗ đồng thời phạt nặng các marker có tương quan cao với locus đã chọn.
+    \item \textbf{3. Lasso $L_1$-Regularization (Embedded):} Sử dụng hình học khối đa diện nhọn để ép trọng số marker dư thừa về đúng bằng 0.
+    \item \textbf{4. RFE (Wrapper đệ quy):} Cắt tỉa từng bước dựa trên độ lớn trọng số mô hình và liên tục tái thích nghi.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Thiết kế thực nghiệm phân tầng nghiêm ngặt}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Đánh giá 5-Fold Stratified CV:} Đảm bảo tỷ lệ 5 nhóm dân số đồng đều tuyệt đối giữa tập Train và Validation.
+    \item \textbf{Mô hình thẩm định:} Mô hình Hồi quy Logistic Đa thức (Multinomial Logistic Regression).
+    \item \textbf{Hệ thống thước đo đa chiều:}
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item CV Accuracy (\%), Macro-F1 (\%) và Micro-F1 (\%)
+        \item Hệ số tương quan toàn diện Matthews Correlation (MCC)
+        \item Tỷ lệ nhận diện độc lập (Recall) cho **toàn bộ 5 nhóm**: Kinh (KHV), Hán Nam (CHS), Hán Bắc (CHB), Nhật (JPT), Dai (CDX).
+      \end{itemize}
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: BẢNG KẾT QUẢ SO SÁNH HIỆU NĂNG ĐẦY ĐỦ 5 TIỂU QUẦN THỂ
+% ------------------------------------------------------------------------------
+\begin{frame}{7. So sánh hiệu năng các thuật toán khi cắt giảm số lượng SNP (Tầng 2)}
+\vspace{-0.25cm}
+\begin{center}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+\textbf{Thuật toán ($k$ SNPs)} & \textbf{CV Acc (\%)} & \textbf{Macro-F1} & \textbf{Micro-F1} & \textbf{MCC} & \textbf{Kinh (KHV)} & \textbf{Hán Nam} & \textbf{Hán Bắc} & \textbf{Nhật Bản} & \textbf{Dai (CDX)} \\
+\midrule
+\rowcolor{black!8} \textbf{Combined-170 (Chuẩn đại lục)} & 42.46\% $\pm$ 2.03 & 42.32\% & 42.46\% & 0.2814 & 43.42\% & 24.76\% & 39.81\% & 67.38\% & 36.55\% \\
+\midrule
+\multicolumn{10}{l}{\textbf{\textit{Mốc $k = 20$ SNPs (siêu tinh gọn -- cắt giảm 92\% số ứng viên)}}} \\
+  -- Informativeness ($I_n$) & 63.48\% $\pm$ 3.11 & 63.16\% & 63.48\% & 0.5455 & 63.53\% & 55.24\% & 48.67\% & 79.57\% & 70.76\% \\
+  -- mRMR & \textbf{68.46\% $\pm$ 2.65} & \textbf{68.12\%} & \textbf{68.46\%} & \textbf{0.6082} & 64.74\% & 60.00\% & 59.29\% & 86.67\% & 71.87\% \\
+  -- Lasso $L_1$-Regularization & 62.30\% $\pm$ 1.36 & 61.95\% & 62.30\% & 0.5303 & 49.58\% & 61.90\% & 67.05\% & 70.05\% & 62.28\% \\
+  -- RFE & 64.29\% $\pm$ 3.34 & 64.04\% & 64.29\% & 0.5546 & 54.58\% & 60.95\% & 59.24\% & 87.57\% & 57.89\% \\
+\midrule
+\multicolumn{10}{l}{\textbf{\textit{Mốc $k = 30$ SNPs (ngưỡng cân bằng tối ưu)}}} \\
+  -- Informativeness ($I_n$) & 67.85\% $\pm$ 2.22 & 67.49\% & 67.85\% & 0.6001 & 63.63\% & 61.90\% & 55.38\% & 85.43\% & 72.92\% \\
+  -- mRMR & 74.22\% $\pm$ 3.48 & 73.84\% & 74.22\% & 0.6804 & 67.84\% & 69.52\% & 69.05\% & 91.43\% & 73.04\% \\
+  -- Lasso $L_1$-Regularization & 69.66\% $\pm$ 6.42 & 69.62\% & 69.66\% & 0.6229 & 62.74\% & 67.62\% & 71.81\% & 75.00\% & 70.99\% \\
+\rowcolor{DarkGreen!10}   -- RFE & \textcolor{DarkGreen}{\textbf{76.19\% $\pm$ 3.23}} & \textcolor{DarkGreen}{\textbf{76.17\%}} & \textcolor{DarkGreen}{\textbf{76.19\%}} & \textcolor{DarkGreen}{\textbf{0.7045}} & \textcolor{DarkGreen}{\textbf{79.84\%}} & 66.67\% & 72.81\% & 87.57\% & 74.04\% \\
+\midrule
+\multicolumn{10}{l}{\textbf{\textit{Mốc $k = 50$ SNPs (chuẩn tối ưu cho Multiplex PCR CE / MassARRAY)}}} \\
+  -- Informativeness ($I_n$) & 70.43\% $\pm$ 2.27 & 70.02\% & 70.43\% & 0.6326 & 67.84\% & 62.86\% & 61.14\% & 90.38\% & 69.77\% \\
+  -- mRMR & 79.96\% $\pm$ 1.66 & 79.62\% & 79.96\% & 0.7515 & 75.68\% & 69.52\% & 82.52\% & \textbf{96.14\%} & 74.97\% \\
+  -- Lasso $L_1$-Regularization & 83.53\% $\pm$ 2.65 & 83.53\% & 83.53\% & 0.7963 & 82.74\% & 80.00\% & 80.76\% & 87.48\% & \textbf{87.08\%} \\
+\rowcolor{DarkGreen!10}   -- RFE & \textcolor{DarkGreen}{\textbf{86.11\% $\pm$ 3.64}} & \textcolor{DarkGreen}{\textbf{85.96\%}} & \textcolor{DarkGreen}{\textbf{86.11\%}} & \textcolor{DarkGreen}{\textbf{0.8279}} & \textcolor{DarkGreen}{\textbf{80.84\%}} & \textcolor{DarkGreen}{\textbf{84.76\%}} & \textcolor{DarkGreen}{\textbf{85.62\%}} & 94.19\% & 84.97\% \\
+\midrule
+\multicolumn{10}{l}{\textbf{\textit{Mốc $k = 100$ SNPs (chuẩn cao cấp cho Targeted NGS)}}} \\
+  -- Informativeness ($I_n$) & 75.19\% $\pm$ 2.62 & 74.93\% & 75.19\% & 0.6911 & 70.63\% & 65.71\% & 67.10\% & 96.14\% & 76.08\% \\
+  -- mRMR & 84.53\% $\pm$ 2.60 & 84.26\% & 84.53\% & 0.8080 & 76.74\% & 82.86\% & 87.52\% & 98.10\% & 76.32\% \\
+  -- Lasso $L_1$-Regularization & 90.68\% $\pm$ 2.38 & 90.69\% & 90.68\% & 0.8842 & 88.84\% & 86.67\% & 86.48\% & 98.10\% & 93.51\% \\
+\rowcolor{DarkGreen!10}   -- RFE & \textcolor{DarkGreen}{\textbf{94.05\% $\pm$ 2.42}} & \textcolor{DarkGreen}{\textbf{93.99\%}} & \textcolor{DarkGreen}{\textbf{94.05\%}} & \textcolor{DarkGreen}{\textbf{0.9264}} & \textcolor{DarkGreen}{\textbf{90.89\%}} & \textcolor{DarkGreen}{\textbf{96.19\%}} & \textcolor{DarkGreen}{\textbf{90.24\%}} & \textcolor{DarkGreen}{\textbf{98.10\%}} & \textcolor{DarkGreen}{\textbf{94.68\%}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+\vspace{0.08cm}
+\centering\footnotesize{\textbf{Nhận xét:} Panel đại lục Combined-170 chỉ đạt 42.46\% Acc (độ nhạy Hán Nam chỉ 24.76\%); Trong khi đó, thuật toán RFE đạt \textbf{86.11\% Acc} (với 50 SNPs) và đạt \textbf{94.05\% Acc, 0.9264 MCC} (với 100 SNPs), nâng độ nhạy cả 5 nhóm vượt $90\%$.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9: KHẢO SÁT MA TRẬN NHẦM LẪN (CONFUSION MATRIX 50 vs 100 SNPs)
+% ------------------------------------------------------------------------------
+\begin{frame}{8. Đánh giá chi tiết qua ma trận nhầm lẫn (Confusion Matrix)}
+\vspace{-0.2cm}
+\begin{columns}[c]
+\begin{column}{0.50\textwidth}
+\centering
+\textbf{\footnotesize 1. Ma trận nhầm lẫn: Panel 50 SNPs (RFE)}\\[0.05cm]
+\includegraphics[height=0.50\textheight, width=0.96\linewidth, keepaspectratio]{figures/tier2_eas_confusion_matrix_50snps.png}
+\end{column}
+
+\begin{column}{0.50\textwidth}
+\centering
+\textbf{\footnotesize 2. Ma trận nhầm lẫn: Panel 100 SNPs (RFE)}\\[0.05cm]
+\includegraphics[height=0.50\textheight, width=0.96\linewidth, keepaspectratio]{figures/tier2_eas_confusion_matrix_100snps.png}
+\end{column}
+\end{columns}
+\vspace{0.15cm}
+\centering\footnotesize{\textbf{Nhận xét:} Khi mở rộng từ 50 lên 100 SNPs, độ chính xác tăng từ 86.11\% lên 94.05\% (đường chéo rõ rệt, cả 5 nhóm đều đạt độ nhạy $>90\%$). Các ca nhầm lẫn nhỏ còn lại tập trung giữa các nhóm tiếp giáp địa lý (Kinh $\leftrightarrow$ Dai $4.3\% - 7.1\%$, Hán Bắc $\leftrightarrow$ Hán Nam $2.9\% - 7.8\%$), không có hiện tượng nhầm lẫn với người Nhật.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10: ĐỀ XUẤT 2 PANEL TỐI ƯU CHO ỨNG DỤNG THỰC TẾ
+% ------------------------------------------------------------------------------
+\begin{frame}{9. Đề xuất hai tập panel AISNP tối ưu cho ứng dụng thực tế}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{1. Panel 50 SNPs (RFE) -- Phiên bản nhỏ gọn / tiết kiệm}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Số lượng marker:} Đúng \textbf{50 SNPs} (tuyển chọn tối ưu từ bể 260 loci phân hóa cao).
+    \item \textbf{Hiệu năng thực nghiệm:} Đạt \textbf{86.11\% Acc}, Macro-F1 \textbf{85.96\%}, MCC \textbf{0.8279}.
+    \item \textbf{Cân bằng 5 nhóm:} Đảm bảo độ nhạy nhận diện $\ge 80.8\%$ cho toàn bộ 5 tiểu quần thể Đông Á.
+    \item \textbf{Ứng dụng thực tiễn:} Phù hợp cho các bài toán cần sàng lọc nhanh, tiết kiệm chi phí xét nghiệm trong điều tra nguồn gốc địa phương của mẫu dấu vết.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{2. Panel 100 SNPs (RFE) -- Phiên bản độ chính xác cao}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Số lượng marker:} \textbf{100 SNPs} (gia tăng độ bao phủ thông tin phân hóa giữa các nhánh NST).
+    \item \textbf{Hiệu năng thực nghiệm:} Đạt đỉnh \textbf{94.05\% Acc}, Macro-F1 \textbf{93.99\%}, MCC \textbf{0.9264}.
+    \item \textbf{Độ chính xác vượt bậc:} Nhận diện 98.1\% người Nhật, 96.2\% Hán Nam, 94.7\% người Dai, 90.9\% người Kinh, 90.2\% Hán Bắc.
+    \item \textbf{Ứng dụng thực tiễn:} Cung cấp bằng chứng định danh nguồn gốc tiểu quần thể tin cậy ở mức cao nhất phục vụ công tác giám định tư pháp.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 11: KẾT LUẬN & KIẾN TRÚC PHÂN TẦNG TOÀN DIỆN
+% ------------------------------------------------------------------------------
+\begin{frame}{10. Kết luận và kiến trúc suy luận phân tầng hoàn chỉnh}
+\begin{block}{Kết luận chính của giai đoạn nghiên cứu Tầng 2}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Khẳng định tính khả thi:} Đã chứng minh có thể phân biệt chính xác cao các nhóm dân số có quan hệ huyết thống rất gần nhau (Kinh, Hán, Nhật, Dai) bằng panel nhỏ gọn khai phá trực tiếp từ dữ liệu hệ gen.
+    \item \textbf{Đột phá hiệu năng:} Khắc phục hoàn toàn sự thất bại của panel đại lục Combined-170 ($42.46\% \to 86.11\%$ với 50 SNPs và $94.05\%$ với 100 SNPs).
+    \item \textbf{Sự vượt trội của học máy đa biến:} RFE và Lasso loại bỏ triệt để thông tin trùng lặp, duy trì độ nhạy cân bằng vượt trội so với các bộ lọc đơn biến truyền thống.
+\end{itemize}
+\end{block}
+
+\vspace{0.15cm}
+
+\begin{block}{Mô hình suy luận phân tầng 2 bước (Hierarchical BGA Architecture)}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Tầng 1 (Cấp Châu Lục):} Dùng bộ \textbf{25--30 SNPs} tối ưu xác định đại lục với độ chính xác $\ge 98\%$.
+    \item \textbf{Tầng 2 (Cấp Tiểu Quần Thể):} Nếu kết quả là Đông Á $\to$ tự động kích hoạt panel \textbf{50 SNPs Đông Á} để bóc tách chính xác danh tính người Kinh, Hán Nam, Hán Bắc, Nhật Bản hay người Dai.
+    \item \textbf{Định hướng nhân rộng:} Tiếp tục áp dụng đúng quy trình khai phá và kiểm chuẩn này cho các châu lục tiếp theo (Châu Âu -- EUR, Châu Phi -- AFR).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\end{document}
