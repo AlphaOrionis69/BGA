@@ -20,6 +20,7 @@
 \usepackage{amsmath, amssymb}
 \usepackage{booktabs}
 \usepackage{colortbl}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning}
 
@@ -52,7 +53,7 @@
 % ==============================================================================
 % 4. THÔNG TIN TIÊU ĐỀ (CHỈ GIỮ TIÊU ĐỀ)
 % ==============================================================================
-\title[\textbf{BGA Phân tầng \& Explainable AI}]{\textbf{SUY LUẬN NGUỒN GỐC DI TRUYỀN (BGA)\\[0.2cm]PHÂN TẦNG VỚI EXPLAINABLE AI}}
+\title[\textbf{BGA Phân tầng}]{\textbf{SUY LUẬN NGUỒN GỐC DI TRUYỀN (BGA)\\[0.2cm]TIẾP CẬN MÔ HÌNH PHÂN TẦNG}}
 \author{}
 \institute{}
 \date{}
@@ -145,29 +146,30 @@ $1|1$ & Alt / Alt & Đồng hợp tử đột biến & \textbf{2} \\
 % SLIDE 5: BẢNG KẾT QUẢ BENCHMARK TOÀN DIỆN
 % ------------------------------------------------------------------------------
 \begin{frame}{4. Bảng Kết quả Toàn diện: Flat Classification Benchmark}
-\footnotesize
+\vspace{-0.25cm}
 \begin{center}
-\begin{tabular}{lcccccc}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
 \toprule
-\textbf{Panel} & \textbf{Số SNPs} & \textbf{Mục tiêu} & \textbf{Mô hình Tốt nhất} & \textbf{Test Acc (\%)} & \textbf{Test MCC} & \textbf{AMR Recall (\%)} \\
+\textbf{Panel} & \textbf{SNPs} & \textbf{Mục tiêu} & \textbf{Mô hình} & \textbf{Acc (\%)} & \textbf{Macro-F1} & \textbf{Micro-F1} & \textbf{MCC} & \textbf{AMR Rec.} \\
 \midrule
-\rowcolor{black!5} \textbf{5-AISNP} & 5 & 5 Đại lục & Linear SVM & 91.22\% & 0.8902 & \textcolor{CrimsonRed}{\textbf{55.07\%}} \\
-\rowcolor{black!5} \textbf{Kidd-55} & 54 & 5 Đại lục & Logistic Regression & 98.00\% & 0.9748 & \textbf{91.30\%} \\
-\rowcolor{black!5} \textbf{Seldin-128} & 127 & 5 Đại lục & Linear SVM & 97.80\% & 0.9723 & \textbf{89.86\%} \\
-\rowcolor{black!5} \textbf{Combined-170} & 168 & 5 Đại lục & Logistic Regression & \textcolor{DarkGreen}{\textbf{99.00\%}} & \textcolor{DarkGreen}{\textbf{0.9875}} & \textcolor{DarkGreen}{\textbf{94.20\%}} \\
+\rowcolor{NavyBlue!7} \textbf{5-AISNP} & 5 & 5 Đại lục & Linear SVM & 91.22\% & 88.57\% & 91.22\% & 0.8902 & \textcolor{CrimsonRed}{\textbf{55.07\%}} \\
+\rowcolor{NavyBlue!7} \textbf{Kidd-55} & 54 & 5 Đại lục & Logistic Reg. & 98.00\% & 97.58\% & 98.00\% & 0.9748 & \textbf{91.30\%} \\
+\rowcolor{NavyBlue!7} \textbf{Seldin-128} & 127 & 5 Đại lục & Linear SVM & 97.80\% & 97.38\% & 97.80\% & 0.9723 & \textbf{89.86\%} \\
+\rowcolor{NavyBlue!7} \textbf{Combined-170} & 168 & 5 Đại lục & Logistic Reg. & \textcolor{DarkGreen}{\textbf{99.00\%}} & \textcolor{DarkGreen}{\textbf{98.80\%}} & \textcolor{DarkGreen}{\textbf{99.00\%}} & \textcolor{DarkGreen}{\textbf{0.9875}} & \textcolor{DarkGreen}{\textbf{92.75\%}} \\
 \midrule
-\rowcolor{red!5} \textbf{5-AISNP} & 5 & 26 Quần thể & Linear SVM & 27.74\% & 0.2553 & --- \\
-\rowcolor{red!5} \textbf{Kidd-55} & 54 & 26 Quần thể & Random Forest & 44.11\% & 0.4187 & --- \\
-\rowcolor{red!5} \textbf{Seldin-128} & 127 & 26 Quần thể & Logistic Regression & 40.32\% & 0.3792 & --- \\
-\rowcolor{red!5} \textbf{Combined-170} & 168 & 26 Quần thể & Random Forest & \textcolor{CrimsonRed}{\textbf{48.30\%}} & 0.4624 & --- \\
+\rowcolor{CrimsonRed!7} \textbf{5-AISNP} & 5 & 26 Q.thể & Linear SVM & 27.74\% & 20.03\% & 27.74\% & 0.2553 & --- \\
+\rowcolor{CrimsonRed!7} \textbf{Kidd-55} & 54 & 26 Q.thể & Random Forest & 44.11\% & 42.76\% & 44.11\% & 0.4187 & --- \\
+\rowcolor{CrimsonRed!7} \textbf{Seldin-128} & 127 & 26 Q.thể & Logistic Reg. & 40.32\% & 40.52\% & 40.32\% & 0.3792 & --- \\
+\rowcolor{CrimsonRed!7} \textbf{Combined-170} & 168 & 26 Q.thể & Random Forest & \textcolor{CrimsonRed}{\textbf{48.30\%}} & \textcolor{CrimsonRed}{\textbf{46.51\%}} & \textcolor{CrimsonRed}{\textbf{48.30\%}} & 0.4624 & --- \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{center}
-\normalsize
-\vspace{0.2cm}
+\vspace{0.1cm}
 \begin{itemize}
-    \item \textbf{Cấp Đại lục (5 Classes):} Tăng marker giải quyết triệt để lỗi AMR ($55\% \rightarrow 94\%$) và đạt hiệu năng tiệm cận hoàn hảo ($99.00\%$).
-    \item \textbf{Cấp 26 Quần thể:} Dù nạp tới 168 SNPs, mô hình phẳng \textbf{hoàn toàn bất lực (dưới 48.30\%)}.
+    \item \textbf{Cấp Đại lục (5 Classes):} Tăng marker giải quyết triệt để lỗi AMR ($55\% \rightarrow 93\%$), đạt hiệu năng vượt trội trên cả Macro-F1 ($98.80\%$) và Micro-F1 / Accuracy ($99.00\%$).
+    \item \textbf{Cấp 26 Quần thể:} Dù nạp tới 168 SNPs, mô hình phẳng \textbf{hoàn toàn bất lực} (Macro-F1 chỉ đạt $46.51\%$, Test Acc / Micro-F1 dưới $48.30\%$).
 \end{itemize}
 \end{frame}
 
@@ -199,7 +201,7 @@ $1|1$ & Alt / Alt & Đồng hợp tử đột biến & \textbf{2} \\
     \item \textbf{Tập hợp Cây (Random Forest):} $44.93\%$
     \item \textbf{Mạng Nơ-ron (MLP 128--64):} $45.53\%$
     \item \textbf{SVM Phi tuyến (RBF Kernel):} $50.12\%$
-    \item \textit{Bản chất:} Mọi họ mô hình đều bị chặn trần quanh mốc $45\% - 50\%$ do \textbf{Giới hạn sai số Bayes}.
+    \item \textit{Bản chất:} Mọi họ mô hình đều bị bão hòa quanh mốc $45\% - 50\%$ khi chỉ dùng chung tập marker đại lục.
 \end{itemize}
 \end{block}
 \end{column}
@@ -254,26 +256,26 @@ $1|1$ & Alt / Alt & Đồng hợp tử đột biến & \textbf{2} \\
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 8: EXPLAINABLE AI VỚI TREESHAP
+% SLIDE 8: KẾT LUẬN & ĐỊNH HƯỚNG PHÁT TRIỂN
 % ------------------------------------------------------------------------------
-\begin{frame}{7. Minh bạch hóa Mô hình với Explainable AI (TreeSHAP)}
+\begin{frame}{7. Kết luận \& Định hướng Phát triển}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{block}{Yêu cầu Minh bạch trong Giám định Pháp y}
+\begin{block}{Kết luận (Key Findings)}
 \begin{itemize}
-    \item Các mô hình học máy dạng cây (Random Forest, XGBoost) có độ chính xác cao nhưng bản chất là "hộp đen".
-    \item Trong tố tụng tư pháp, kết quả giám định cần cơ sở sinh học rõ ràng, không thể chỉ dừng lại ở con số xác suất.
-    \item Cần giải thích tường minh: \textit{Những biến dị di truyền nào đóng vai trò quyết định đến nguồn gốc dự đoán?}
+    \item \textbf{Giới hạn Phân loại Phẳng:} Bị chặn trần dưới $50\%$ ở 26 quần thể do thiếu hụt thông tin phân hóa nội vùng trong các panel đại lục.
+    \item \textbf{Kiến trúc Phân tầng:} Là hướng tiếp cận cần thiết để chia nhỏ bài toán, nhưng bắt buộc phải kết hợp với tập marker đặc thù khu vực.
+    \item \textbf{Khả năng Tinh gọn Marker:} Bộ marker toàn cầu có tính dư thừa cao; hoàn toàn có thể rút gọn quy mô mà vẫn bảo toàn độ chính xác cấp đại lục.
 \end{itemize}
 \end{block}
 \end{column}
 
 \begin{column}{0.48\textwidth}
-\begin{block}{Cơ chế \& Ứng dụng của TreeSHAP}
+\begin{block}{Định hướng Phát triển}
 \begin{itemize}
-    \item \textbf{Lý thuyết trò chơi (Shapley Values):} Đo lường chính xác mức độ đóng góp biên của từng alen vào việc tăng hoặc giảm xác suất dự đoán.
-    \item \textbf{Giải thích Cục bộ (Local Attribution):} Lập biểu đồ đóng góp alen (Waterfall plot) cho từng cá thể, cung cấp chứng cứ rõ ràng trước tòa án.
-    \item \textbf{Kiểm chứng Toàn cục (Global Attribution):} Đánh giá mức độ ảnh hưởng của các marker, xác nhận mô hình học đúng các locus sinh học đặc trưng.
+    \item \textbf{Bổ sung Marker Nội vùng:} Tích hợp các AISNP đặc thù khu vực (như Đông Á / KHV) để nâng cao độ chính xác phân loại quần thể con.
+    \item \textbf{Tối ưu hóa Panel Marker:} Chọn lọc tập marker tối thiểu cho từng tầng, giúp tiết kiệm chi phí xét nghiệm thực tế.
+    \item \textbf{Hoàn thiện Pipeline 2 Tầng:} Tự động hóa quy trình phân tầng từ cấp đại lục đến quần thể cận kề.
 \end{itemize}
 \end{block}
 \end{column}
@@ -281,30 +283,70 @@ $1|1$ & Alt / Alt & Đồng hợp tử đột biến & \textbf{2} \\
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 9: KẾT LUẬN & ĐỊNH HƯỚNG PHÁT TRIỂN (VIẾT LẠI CHUẨN MỰC HỌC THUẬT)
+% PHỤ LỤC: KẾT QUẢ CHI TIẾT TOÀN BỘ MÔ HÌNH & CHỈ SỐ BENCHMARK
 % ------------------------------------------------------------------------------
-\begin{frame}{8. Kết luận \& Định hướng Phát triển}
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-\begin{block}{Kết luận Khoa học (Key Findings)}
-\begin{itemize}
-    \item \textbf{Giới hạn của Phân loại Phẳng:} Mô hình phẳng một bước bị chặn trần quanh mốc $<50\%$ khi phân loại 26 quần thể, bất kể họ thuật toán sử dụng, do thiếu hụt thông tin nội vùng trong các marker đại lục.
-    \item \textbf{Vai trò của Kiến trúc Phân tầng:} Cấu trúc phân cấp 2 tầng là điều kiện cần để thu hẹp không gian bài toán, nhưng bắt buộc phải đi liền với các tập marker phân hóa đặc thù cho từng khu vực.
-    \item \textbf{Khả năng Tinh gọn Marker:} Bộ marker toàn cầu có tính dư thừa cao; hoàn toàn có thể rút gọn quy mô mà vẫn bảo toàn độ chính xác cấp đại lục.
-\end{itemize}
-\end{block}
-\end{column}
+\appendix
 
-\begin{column}{0.48\textwidth}
-\begin{block}{Định hướng Triển khai Kế tiếp}
-\begin{itemize}
-    \item \textbf{Tối ưu hóa Tập Marker:} Áp dụng các phương pháp chọn lọc biến (như mRMR) để xác định tập marker tối thiểu, hiệu năng cao cho từng tầng phân loại.
-    \item \textbf{Hoàn thiện Mô hình Phân tầng:} Tích hợp các mô hình nhánh chuyên trách nội vùng kết hợp với các chỉ thị sinh học thích nghi của từng khu vực địa lý.
-    \item \textbf{Đóng gói Mô-đun Giải thích XAI:} Xây dựng quy trình tự động trích xuất chứng cứ TreeSHAP (Waterfall và Beeswarm plot), phục vụ yêu cầu giải trình trong tố tụng tư pháp.
-\end{itemize}
-\end{block}
-\end{column}
-\end{columns}
+\begin{frame}{Phụ lục A: Chi tiết Benchmark 5 Siêu Quần thể (Cấp Đại lục)}
+\vspace{-0.3cm}
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccccc}
+\toprule
+\textbf{Panel} & \textbf{SNPs} & \textbf{Mô hình} & \multicolumn{4}{c}{\textbf{Tập Kiểm tra (Holdout Test 20\%)}} & \multicolumn{3}{c}{\textbf{Kiểm định Chéo (5-Fold CV)}} & \textbf{AMR} \\
+\cmidrule(lr){4-7} \cmidrule(lr){8-10}
+& & & \textbf{Acc (\%)} & \textbf{Bal-Acc (\%)} & \textbf{Macro-F1 (\%)} & \textbf{MCC} & \textbf{Acc (Mean $\pm$ Std)} & \textbf{Macro-F1 (\%)} & \textbf{MCC} & \textbf{Recall (\%)} \\
+\midrule
+\textbf{5-AISNP} & 5 & Linear SVM & 91.22\% & 88.51\% & 88.57\% & 0.8902 & 90.06 $\pm$ 0.64\% & 87.66\% & 0.8752 & 55.07\% \\
+\textbf{5-AISNP} & 5 & Random Forest & 89.62\% & 86.65\% & 86.61\% & 0.8694 & 89.82 $\pm$ 0.94\% & 87.21\% & 0.8723 & 52.17\% \\
+\textbf{5-AISNP} & 5 & Logistic Regression & 90.82\% & 87.92\% & 87.91\% & 0.8853 & 90.14 $\pm$ 0.41\% & 87.52\% & 0.8767 & 52.17\% \\
+\midrule
+\rowcolor{NavyBlue!5} \textbf{Kidd-55} & 54 & Linear SVM & 97.41\% & 96.73\% & 96.87\% & 0.9673 & 96.81 $\pm$ 0.47\% & 96.12\% & 0.9598 & 88.41\% \\
+\rowcolor{NavyBlue!5} \textbf{Kidd-55} & 54 & Random Forest & 97.60\% & 96.61\% & 96.99\% & 0.9701 & 96.33 $\pm$ 0.67\% & 95.37\% & 0.9542 & 84.06\% \\
+\rowcolor{NavyBlue!5} \textbf{Kidd-55} & 54 & Logistic Regression & 98.00\% & 97.51\% & 97.58\% & 0.9748 & 97.56 $\pm$ 0.53\% & 97.04\% & 0.9693 & 91.30\% \\
+\midrule
+\textbf{Seldin-128} & 127 & Linear SVM & 97.80\% & 97.17\% & 97.38\% & 0.9723 & 97.16 $\pm$ 0.61\% & 96.58\% & 0.9643 & 89.86\% \\
+\textbf{Seldin-128} & 127 & Random Forest & 95.81\% & 94.31\% & 94.77\% & 0.9479 & 94.37 $\pm$ 0.78\% & 92.81\% & 0.9307 & 75.36\% \\
+\textbf{Seldin-128} & 127 & Logistic Regression & 97.60\% & 96.79\% & 97.10\% & 0.9699 & 97.72 $\pm$ 0.47\% & 97.26\% & 0.9713 & 86.96\% \\
+\midrule
+\rowcolor{NavyBlue!5} \textbf{Combined-170} & 168 & Linear SVM & 98.40\% & 98.08\% & 98.09\% & 0.9799 & 98.60 $\pm$ 0.22\% & 98.32\% & 0.9824 & \textbf{94.20\%} \\
+\rowcolor{NavyBlue!5} \textbf{Combined-170} & 168 & Random Forest & 97.41\% & 96.37\% & 96.76\% & 0.9676 & 96.93 $\pm$ 0.67\% & 96.07\% & 0.9619 & 82.61\% \\
+\rowcolor{NavyBlue!5} \textbf{Combined-170} & 168 & Logistic Regression & \textcolor{DarkGreen}{\textbf{99.00\%}} & \textcolor{DarkGreen}{\textbf{98.55\%}} & \textcolor{DarkGreen}{\textbf{98.80\%}} & \textcolor{DarkGreen}{\textbf{0.9875}} & \textcolor{DarkGreen}{\textbf{98.80 $\pm$ 0.46\%}} & \textcolor{DarkGreen}{\textbf{98.55\%}} & \textcolor{DarkGreen}{\textbf{0.9849}} & 92.75\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+\end{frame}
+
+\begin{frame}{Phụ lục B: Chi tiết Benchmark 26 Quần thể con (Cấp Nội vùng)}
+\vspace{-0.3cm}
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccccc}
+\toprule
+\textbf{Panel} & \textbf{SNPs} & \textbf{Mô hình} & \multicolumn{4}{c}{\textbf{Tập Kiểm tra (Holdout Test 20\%)}} & \multicolumn{3}{c}{\textbf{Kiểm định Chéo (5-Fold CV)}} & \textbf{AMR} \\
+\cmidrule(lr){4-7} \cmidrule(lr){8-10}
+& & & \textbf{Acc (\%)} & \textbf{Bal-Acc (\%)} & \textbf{Macro-F1 (\%)} & \textbf{MCC} & \textbf{Acc (Mean $\pm$ Std)} & \textbf{Macro-F1 (\%)} & \textbf{MCC} & \textbf{Recall (\%)} \\
+\midrule
+\textbf{5-AISNP} & 5 & Linear SVM & 27.74\% & 26.69\% & 20.03\% & 0.2553 & 27.52 $\pm$ 1.12\% & 18.71\% & 0.2535 & --- \\
+\textbf{5-AISNP} & 5 & Random Forest & 26.35\% & 25.20\% & 17.90\% & 0.2405 & 26.80 $\pm$ 1.45\% & 19.35\% & 0.2452 & --- \\
+\textbf{5-AISNP} & 5 & Logistic Regression & 27.35\% & 25.95\% & 18.33\% & 0.2513 & 27.28 $\pm$ 0.91\% & 18.47\% & 0.2510 & --- \\
+\midrule
+\rowcolor{CrimsonRed!5} \textbf{Kidd-55} & 54 & Linear SVM & 42.12\% & 41.31\% & 41.12\% & 0.3978 & 39.14 $\pm$ 1.32\% & 38.63\% & 0.3670 & --- \\
+\rowcolor{CrimsonRed!5} \textbf{Kidd-55} & 54 & Random Forest & 44.11\% & 43.23\% & 42.76\% & 0.4187 & 41.29 $\pm$ 1.15\% & 39.57\% & 0.3895 & --- \\
+\rowcolor{CrimsonRed!5} \textbf{Kidd-55} & 54 & Logistic Regression & 41.52\% & 40.83\% & 40.80\% & 0.3914 & 39.66 $\pm$ 1.50\% & 38.72\% & 0.3723 & --- \\
+\midrule
+\textbf{Seldin-128} & 127 & Linear SVM & 38.32\% & 38.72\% & 38.03\% & 0.3588 & 38.74 $\pm$ 2.13\% & 39.05\% & 0.3631 & --- \\
+\textbf{Seldin-128} & 127 & Random Forest & 34.53\% & 33.72\% & 32.67\% & 0.3188 & 35.10 $\pm$ 1.85\% & 33.31\% & 0.3249 & --- \\
+\textbf{Seldin-128} & 127 & Logistic Regression & 40.32\% & 40.63\% & 40.52\% & 0.3792 & 38.06 $\pm$ 1.75\% & 37.75\% & 0.3556 & --- \\
+\midrule
+\rowcolor{CrimsonRed!5} \textbf{Combined-170} & 168 & Linear SVM & 48.10\% & 48.04\% & 47.65\% & 0.4604 & 44.53 $\pm$ 2.72\% & 44.46\% & 0.4232 & --- \\
+\rowcolor{CrimsonRed!5} \textbf{Combined-170} & 168 & Random Forest & \textcolor{CrimsonRed}{\textbf{48.30\%}} & \textcolor{CrimsonRed}{\textbf{47.10\%}} & \textcolor{CrimsonRed}{\textbf{46.51\%}} & \textcolor{CrimsonRed}{\textbf{0.4624}} & 44.81 $\pm$ 2.00\% & 41.94\% & 0.4263 & --- \\
+\rowcolor{CrimsonRed!5} \textbf{Combined-170} & 168 & Logistic Regression & 44.71\% & 44.44\% & 44.19\% & 0.4249 & 44.21 $\pm$ 1.66\% & 43.74\% & 0.4197 & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
 \end{frame}
 
 \end{document}
