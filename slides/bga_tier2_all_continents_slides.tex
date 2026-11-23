@@ -80,7 +80,7 @@
 \begin{enumerate}\setlength{\itemsep}{2pt}
     \item \textbf{Bước 0 (Lọc sinh học khắt khe):} Lọc $MAF \ge 0.05$, Call rate $> 99\%$, $HWE > 10^{-5}$, cắt tỉa liên kết gen (LD pruning $r^2 < 0.1$, khoảng cách $> 500\text{ kb}$) $\to$ thu được \textbf{~60.000 -- 66.000 unlinked SNPs độc lập}.
     \item \textbf{Bước 1 (Lọc cặp thô $M_{\text{pair}}$):} Với mỗi cặp đối kháng song phương $\binom{K}{2}$, tính $F_{ST}$ toàn hệ gen và trích top $M_{\text{pair}}$ SNPs $\to$ Gom hợp thành \textbf{kho ứng viên (Candidate Pool)} theo dải đồng nhất $[20, 30, 40, 50]$.
-    \item \textbf{Bước 2 (Giảm chiều tinh tuyển):} Dùng 4 thuật toán (\textbf{SVM-RFE, L1-Lasso, Pairwise-$F_{ST}$, RF-MDI}) cắt giảm từ kho ứng viên xuống kích thước \textbf{Mined $k$} ($20 \to 100$ SNPs).
+    \item \textbf{Bước 2 (Giảm chiều tinh tuyển):} Dùng 4 thuật toán chuẩn hóa đồng bộ với Tầng 1 (\textbf{SVM-RFE, L1-Lasso, mRMR, Rosenberg's $I_n$}) cắt giảm từ kho ứng viên xuống kích thước \textbf{Mined $k$} ($20 \to 100$ SNPs).
 \end{enumerate}
 \end{block}
 \end{column}
@@ -127,14 +127,14 @@
 \resizebox{0.98\linewidth}{!}{%
 \begin{tabular}{ccccc}
 \toprule
-\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{RF-MDI} & \textbf{Pairwise-Fst} \\
+\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
 \midrule
-$k = 20$ & \textbf{83.02\%} & 79.82\% & 67.73\% & 61.11\% \\
-$k = 30$ & \textbf{89.90\%} & 88.47\% & 70.89\% & 61.98\% \\
-$k = 40$ & \textbf{93.37\%} & 91.93\% & 77.24\% & 59.66\% \\
-$k = 50$ & \textbf{96.54\%} & 91.94\% & 79.56\% & 61.98\% \\
-$k = 75$ & \textbf{98.56\%} & 96.53\% & 82.14\% & 70.30\% \\
-$k = 100$ & \textcolor{DarkGreen}{\textbf{99.71\%}} & 97.69\% & 85.31\% & 85.01\% \\
+$k = 20$ & \textbf{83.02\%} & 79.82\% & 80.40\% & 61.10\% \\
+$k = 30$ & \textbf{89.90\%} & 88.47\% & 84.71\% & 60.81\% \\
+$k = 40$ & \textbf{93.37\%} & 91.93\% & 84.72\% & 64.84\% \\
+$k = 50$ & \textbf{96.54\%} & 91.94\% & 88.17\% & 62.53\% \\
+$k = 75$ & \textbf{98.56\%} & 96.53\% & 90.50\% & 67.42\% \\
+$k = 100$ & \textcolor{DarkGreen}{\textbf{99.71\%}} & 97.69\% & 92.51\% & 69.17\% \\
 \bottomrule
 \end{tabular}%
 }
@@ -152,15 +152,15 @@ $k = 100$ & \textcolor{DarkGreen}{\textbf{99.71\%}} & 97.69\% & 85.31\% & 85.01\
 \resizebox{0.98\linewidth}{!}{%
 \begin{tabular}{ccccc}
 \toprule
-\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{RF-MDI} & \textbf{Pairwise-Fst} \\
+\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
 \midrule
-$k = 20$ & \textbf{65.01\%} & 59.44\% & 52.70\% & 45.32\% \\
-$k = 30$ & \textbf{71.77\%} & 65.01\% & 58.86\% & 45.32\% \\
-$k = 40$ & \textbf{76.54\%} & 71.58\% & 60.05\% & 48.10\% \\
-$k = 50$ & \textbf{79.92\%} & 73.37\% & 62.42\% & 55.46\% \\
-$k = 75$ & \textbf{89.07\%} & 79.72\% & 67.99\% & 56.65\% \\
-$k = 80$ & \textbf{90.46\%} & 81.32\% & 68.59\% & 58.04\% \\
-$k = 100$ & \textcolor{DeepCyan}{\textbf{92.84\%}} & 86.87\% & 72.36\% & 70.18\% \\
+$k = 20$ & \textbf{65.01\%} & 59.44\% & 59.64\% & 53.88\% \\
+$k = 30$ & \textbf{71.77\%} & 65.01\% & 67.99\% & 57.46\% \\
+$k = 40$ & \textbf{76.54\%} & 71.58\% & 71.58\% & 60.23\% \\
+$k = 50$ & \textbf{79.92\%} & 73.37\% & 74.76\% & 58.06\% \\
+$k = 75$ & \textbf{89.07\%} & 79.72\% & 76.93\% & 63.01\% \\
+$k = 80$ & \textbf{90.46\%} & 81.32\% & 78.43\% & 62.80\% \\
+$k = 100$ & \textcolor{DeepCyan}{\textbf{92.84\%}} & 86.87\% & 79.92\% & 62.61\% \\
 \bottomrule
 \end{tabular}%
 }
@@ -188,21 +188,21 @@ $k = 100$ & \textcolor{DeepCyan}{\textbf{92.84\%}} & 86.87\% & 72.36\% & 70.18\%
 \resizebox{0.98\linewidth}{!}{%
 \begin{tabular}{ccccc}
 \toprule
-\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{RF-MDI} & \textbf{Pairwise-Fst} \\
+\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
 \midrule
-$k = 20$ & \textbf{65.90\%} & 63.44\% & 61.37\% & 46.28\% \\
-$k = 30$ & \textbf{72.32\%} & 68.19\% & 64.67\% & 56.40\% \\
-$k = 40$ & \textbf{77.49\%} & 74.79\% & 67.36\% & 60.75\% \\
-$k = 50$ & \textbf{81.61\%} & 78.92\% & 68.18\% & 62.40\% \\
-$k = 75$ & \textbf{90.50\%} & 86.78\% & 71.71\% & 66.94\% \\
-$k = 80$ & \textbf{90.91\%} & 87.41\% & 71.49\% & 70.87\% \\
-$k = 100$ & \textcolor{AmberYellow}{\textbf{95.87\%}} & 87.40\% & 78.72\% & 73.75\% \\
+$k = 20$ & \textbf{65.90\%} & 63.44\% & 65.09\% & 58.48\% \\
+$k = 30$ & \textbf{72.32\%} & 68.19\% & 70.04\% & 58.47\% \\
+$k = 40$ & \textbf{77.49\%} & 74.79\% & 72.72\% & 62.40\% \\
+$k = 50$ & \textbf{81.61\%} & 78.92\% & 73.75\% & 64.46\% \\
+$k = 75$ & \textbf{90.50\%} & 86.78\% & 79.33\% & 70.66\% \\
+$k = 80$ & \textbf{90.91\%} & 87.41\% & 80.52\% & 71.30\% \\
+$k = 100$ & \textcolor{AmberYellow}{\textbf{95.87\%}} & 87.40\% & 82.23\% & 72.10\% \\
 \bottomrule
 \end{tabular}%
 }
 \end{center}
 \vspace{-0.1cm}
-\scriptsize{SAS vượt ngưỡng $90\%$ tại $k=75$ SNPs. SVM-RFE hoàn toàn áp đảo các thuật toán lọc đơn biến và mô hình cây.}
+\scriptsize{SAS vượt ngưỡng $90\%$ tại $k=75$ SNPs. SVM-RFE và L1-Lasso hoàn toàn áp đảo các thuật toán lọc mRMR và $I_n$.}
 \end{block}
 \end{column}
 
@@ -214,15 +214,15 @@ $k = 100$ & \textcolor{AmberYellow}{\textbf{95.87\%}} & 87.40\% & 78.72\% & 73.7
 \resizebox{0.98\linewidth}{!}{%
 \begin{tabular}{ccccc}
 \toprule
-\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{RF-MDI} & \textbf{Pairwise-Fst} \\
+\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
 \midrule
-$k = 20$ & \textbf{69.65\%} & 66.08\% & 63.50\% & 53.56\% \\
-$k = 30$ & \textbf{72.41\%} & 73.21\% & 70.84\% & 59.92\% \\
-$k = 40$ & \textbf{79.35\%} & 79.16\% & 71.83\% & 61.90\% \\
-$k = 50$ & \textbf{82.93\%} & 79.76\% & 72.02\% & 61.90\% \\
-$k = 70$ & \textbf{91.67\%} & 86.11\% & 72.03\% & 61.90\% \\
-$k = 75$ & \textbf{92.26\%} & 85.32\% & 73.22\% & 63.49\% \\
-$k = 100$ & \textcolor{NavyBlue}{\textbf{96.43\%}} & 90.69\% & 75.59\% & 72.01\% \\
+$k = 20$ & \textbf{69.65\%} & 66.08\% & 69.25\% & 61.10\% \\
+$k = 30$ & \textbf{72.41\%} & 73.21\% & 72.23\% & 64.08\% \\
+$k = 40$ & \textbf{79.35\%} & 79.16\% & 76.58\% & 65.47\% \\
+$k = 50$ & \textbf{82.93\%} & 79.76\% & 79.96\% & 66.06\% \\
+$k = 70$ & \textbf{91.67\%} & 86.11\% & 80.12\% & 67.50\% \\
+$k = 75$ & \textbf{92.26\%} & 85.32\% & 80.37\% & 68.25\% \\
+$k = 100$ & \textcolor{NavyBlue}{\textbf{96.43\%}} & 90.69\% & 82.54\% & 69.84\% \\
 \bottomrule
 \end{tabular}%
 }
@@ -456,7 +456,7 @@ $k = 100$ SNPs & Đồng đều & 91.11\% & 0.9093 & 93.9\% & 88.9\% & 94.7\% & 
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
     \item \textbf{Bản chất di truyền Tầng 2:} Biến thiên tần số alen giữa các quần thể con mang tính tích lũy cộng gộp liên tục (\textit{additive genetic drift}) trên không gian đa chiều.
-    \item \textbf{Cơ chế siêu phẳng đa biến:} SVM-RFE nắm bắt tương tác đồng thời giữa hàng chục locus và loại bỏ đệ quy các marker tương quan cao (LD), vượt trội thuật toán cây đơn lẻ.
+    \item \textbf{Cơ chế siêu phẳng đa biến:} SVM-RFE nắm bắt tương tác đồng thời giữa hàng chục locus trên không gian đa chiều, áp đảo các phương pháp lọc thống kê (mRMR, $I_n$) do tối ưu hóa trực tiếp hàm mất mát phân loại.
 \end{itemize}
 \end{block}
 \end{column}
