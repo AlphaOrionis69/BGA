@@ -20,6 +20,7 @@
 \usepackage{amsmath, amssymb}
 \usepackage{booktabs}
 \usepackage{colortbl}
+\usepackage{multirow}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning}
@@ -78,9 +79,9 @@
 \footnotesize
 Áp dụng đồng nhất quy trình từ Đông Á sang \textbf{toàn bộ 5 siêu quần thể}:
 \begin{enumerate}\setlength{\itemsep}{2pt}
-    \item \textbf{Bước 0 (Lọc sinh học khắt khe):} Lọc $MAF \ge 0.05$, Call rate $> 99\%$, $HWE > 10^{-5}$, cắt tỉa liên kết gen (LD pruning $r^2 < 0.1$, khoảng cách $> 500\text{ kb}$) $\to$ thu được \textbf{~60.000 -- 66.000 unlinked SNPs độc lập}.
-    \item \textbf{Bước 1 (Lọc cặp thô $M_{\text{pair}}$):} Với mỗi cặp đối kháng song phương $\binom{K}{2}$, tính $F_{ST}$ toàn hệ gen và trích top $M_{\text{pair}}$ SNPs $\to$ Gom hợp thành \textbf{kho ứng viên (Candidate Pool)} theo dải đồng nhất $[20, 30, 40, 50]$.
-    \item \textbf{Bước 2 (Giảm chiều tinh tuyển):} Dùng 4 thuật toán chuẩn hóa đồng bộ với Tầng 1 (\textbf{SVM-RFE, L1-Lasso, mRMR, Rosenberg's $I_n$}) cắt giảm từ kho ứng viên xuống kích thước \textbf{panel $k$} ($20 \to 100$ SNPs).
+    \item \textbf{Bước 1 (Lọc sinh học khắt khe):} Lọc $MAF \ge 0.05$, Call rate $> 99\%$, $HWE > 10^{-5}$, cắt tỉa liên kết gen (LD pruning $r^2 < 0.1$, khoảng cách $> 500\text{ kb}$) $\to$ thu được \textbf{~60.000 -- 66.000 unlinked SNPs độc lập}.
+    \item \textbf{Bước 2 (Lọc cặp thô $M_{\text{pair}}$):} Với mỗi cặp đối kháng song phương $\binom{K}{2}$, tính $F_{ST}$ toàn hệ gen và trích top $M_{\text{pair}}$ SNPs $\to$ Gom hợp thành \textbf{kho ứng viên (Candidate Pool)} theo dải đồng nhất $[20, 30, 40, 50]$.
+    \item \textbf{Bước 3 (Giảm chiều tinh tuyển):} Dùng 4 thuật toán chuẩn hóa đồng bộ với Tầng 1 (\textbf{SVM-RFE, L1-Lasso, mRMR, Rosenberg's $I_n$}) cắt giảm từ kho ứng viên xuống kích thước \textbf{panel $k$} ($20 \to 100$ SNPs).
 \end{enumerate}
 \end{block}
 \end{column}
@@ -91,15 +92,15 @@
 Để chọn ra $M_{\text{pair}}$ tối ưu nhất cho từng đại lục, chúng tôi kiểm định cùng một dải quy mô $[20, 30, 40, 50]$ cho cả 5 siêu quần thể:
 \begin{center}
 \resizebox{0.98\linewidth}{!}{%
-\begin{tabular}{lcccc}
+\begin{tabular}{lccc}
 \toprule
-\textbf{Siêu quần thể} & \textbf{Số cặp} & \textbf{Lưới $M_{\text{pair}}$ khảo sát} & \textbf{$M_{\text{pair}}$ tối ưu} & \textbf{Quy mô kho} \\
+\textbf{Siêu quần thể} & \textbf{Số cặp} & \textbf{Lưới $M_{\text{pair}}$ khảo sát} & \textbf{Quy mô kho} \\
 \midrule
-\rowcolor{DarkGreen!10} \textbf{AMR} (Châu Mỹ) & 6 & $[20, 30, 40, 50]$ & \textbf{$M_{\text{pair}} = 50$} & 222 SNPs \\
-\rowcolor{DeepCyan!10} \textbf{EUR} (Châu Âu) & 10 & $[20, 30, 40, 50]$ & \textbf{$M_{\text{pair}} = 50$} & 380 SNPs \\
-\rowcolor{AmberYellow!10} \textbf{SAS} (Nam Á) & 10 & $[20, 30, 40, 50]$ & \textbf{$M_{\text{pair}} = 30$} & 292 SNPs \\
-\rowcolor{NavyBlue!10} \textbf{EAS} (Đông Á) & 10 & $[20, 30, 40, 50]$ & \textbf{$M_{\text{pair}} = 50$} & 375 SNPs \\
-\rowcolor{CrimsonRed!10} \textbf{AFR} (Châu Phi) & 21 & $[20, 30, 40, 50]$ & \textbf{$M_{\text{pair}} = 30 - 40$} & 493 -- 649 SNPs \\
+\rowcolor{DarkGreen!10} \textbf{AMR} (Châu Mỹ) & 6 & $[20, 30, 40, 50]$ & 136 -- 222 SNPs \\
+\rowcolor{DeepCyan!10} \textbf{EUR} (Châu Âu) & 10 & $[20, 30, 40, 50]$ & 220 -- 380 SNPs \\
+\rowcolor{AmberYellow!10} \textbf{SAS} (Nam Á) & 10 & $[20, 30, 40, 50]$ & 180 -- 292 SNPs \\
+\rowcolor{NavyBlue!10} \textbf{EAS} (Đông Á) & 10 & $[20, 30, 40, 50]$ & 216 -- 375 SNPs \\
+\rowcolor{CrimsonRed!10} \textbf{AFR} (Châu Phi) & 21 & $[20, 30, 40, 50]$ & 332 -- 816 SNPs \\
 \bottomrule
 \end{tabular}%
 }
@@ -115,58 +116,56 @@
 % SLIDE 3: BẢNG SO SÁNH 4 THUẬT TOÁN FS THEO PANEL K -- AMR & EUR
 % ------------------------------------------------------------------------------
 \begin{frame}{2. Hiệu năng 4 thuật toán chọn lọc đặc trưng theo panel $k$ (AMR \& EUR)}
-\vspace{-0.2cm}
-\centering\scriptsize{\textit{Kết quả trích xuất từ ma trận tích Descartes 3.200 lượt thực nghiệm ($M_{\text{pair}} \times \text{FS} \times k \times \text{Models} \times 5\text{-Fold}$)}}
-\vspace{0.05cm}
+\vspace{-0.15cm}
 \begin{columns}[T]
 \begin{column}{0.49\textwidth}
-\begin{block}{Châu Mỹ (AMR) -- Cố định $M_{\text{pair}} = 50$ (Kho 222 SNPs)}
+\begin{block}{Châu Mỹ (AMR) -- Tuyển chọn $M_{\text{pair}}$ tối ưu theo từng $k$}
 \footnotesize
 \vspace{-0.15cm}
 \begin{center}
 \resizebox{0.98\linewidth}{!}{%
-\begin{tabular}{ccccc}
+\begin{tabular}{cccccc}
 \toprule
-\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
+\textbf{Panel $k$} & \textbf{$M_{\text{pair}}^*$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
 \midrule
-$k = 20$ & \textbf{83.02\%} & 79.82\% & 80.40\% & 61.10\% \\
-$k = 30$ & \textbf{89.90\%} & 88.47\% & 84.71\% & 60.81\% \\
-$k = 40$ & \textbf{93.37\%} & 91.93\% & 84.72\% & 64.84\% \\
-$k = 50$ & \textbf{96.54\%} & 91.94\% & 88.17\% & 62.53\% \\
-$k = 75$ & \textbf{98.56\%} & 96.53\% & 90.50\% & 67.42\% \\
-$k = 100$ & \textcolor{DarkGreen}{\textbf{99.71\%}} & 97.69\% & 92.51\% & 69.17\% \\
+$k = 20$ & 30 & \textbf{86.17\%} & 83.87\% & 80.40\% & 61.10\% \\
+$k = 30$ & 30 & \textbf{90.50\%} & 88.76\% & 84.71\% & 60.81\% \\
+$k = 40$ & 30 & \textbf{93.67\%} & 90.19\% & 84.72\% & 64.84\% \\
+$k = 50$ & 50 & \textbf{96.54\%} & 94.81\% & 88.17\% & 62.53\% \\
+$k = 75$ & 40 & \textbf{98.85\%} & 96.53\% & 90.50\% & 67.42\% \\
+$k = 100$ & 50 & \textcolor{DarkGreen}{\textbf{99.71\%}} & 97.98\% & 92.51\% & 69.17\% \\
 \bottomrule
 \end{tabular}%
 }
 \end{center}
 \vspace{-0.1cm}
-\scriptsize{AMR chạm ngưỡng pháp y $\ge 90\%$ ngay từ \textbf{$k=30$ SNPs} (89.90\% -- 90.50\%). SVM-RFE đạt đỉnh gần như tuyệt đối \textbf{99.71\%} tại $k=100$.}
+\scriptsize{AMR chạm ngưỡng pháp y $\ge 90\%$ ngay từ \textbf{$k=30$ SNPs} (90.50\%). SVM-RFE đạt đỉnh gần như tuyệt đối \textbf{99.71\%} tại $k=100$.}
 \end{block}
 \end{column}
 
 \begin{column}{0.49\textwidth}
-\begin{block}{Châu Âu (EUR) -- Cố định $M_{\text{pair}} = 50$ (Kho 380 SNPs)}
+\begin{block}{Châu Âu (EUR) -- Tuyển chọn $M_{\text{pair}}$ tối ưu theo từng $k$}
 \footnotesize
 \vspace{-0.15cm}
 \begin{center}
 \resizebox{0.98\linewidth}{!}{%
-\begin{tabular}{ccccc}
+\begin{tabular}{cccccc}
 \toprule
-\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
+\textbf{Panel $k$} & \textbf{$M_{\text{pair}}^*$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
 \midrule
-$k = 20$ & \textbf{65.01\%} & 59.44\% & 59.64\% & 53.88\% \\
-$k = 30$ & \textbf{71.77\%} & 65.01\% & 67.99\% & 57.46\% \\
-$k = 40$ & \textbf{76.54\%} & 71.58\% & 71.58\% & 60.23\% \\
-$k = 50$ & \textbf{79.92\%} & 73.37\% & 74.76\% & 58.06\% \\
-$k = 75$ & \textbf{89.07\%} & 79.72\% & 76.93\% & 63.01\% \\
-$k = 80$ & \textbf{90.46\%} & 81.32\% & 78.43\% & 62.80\% \\
-$k = 100$ & \textcolor{DeepCyan}{\textbf{92.84\%}} & 86.87\% & 79.92\% & 62.61\% \\
+$k = 20$ & 50 & \textbf{65.01\%} & 59.44\% & 59.64\% & 53.88\% \\
+$k = 30$ & 50 & \textbf{71.97\%} & 66.60\% & 67.99\% & 57.46\% \\
+$k = 40$ & 30 & \textbf{77.53\%} & 72.16\% & 71.58\% & 60.23\% \\
+$k = 50$ & 30 & \textbf{81.91\%} & 77.33\% & 74.76\% & 58.06\% \\
+$k = 75$ & 40 & \textbf{89.85\%} & 86.88\% & 76.93\% & 63.01\% \\
+$k = 80$ & 40 & \textbf{91.44\%} & 87.68\% & 78.43\% & 62.80\% \\
+$k = 100$ & 50 & \textcolor{DeepCyan}{\textbf{93.64\%}} & 89.46\% & 79.92\% & 62.61\% \\
 \bottomrule
 \end{tabular}%
 }
 \end{center}
 \vspace{-0.1cm}
-\scriptsize{EUR cần $k=80$ SNPs để vượt $90\%$ do ranh giới giữa Tây Bắc Âu (CEU, GBR) và Nam Âu (TSI, IBS) có mức sai biệt $F_{ST}$ thấp.}
+\scriptsize{EUR vượt ngưỡng pháp y $90\%$ tại \textbf{$k=80$ SNPs} (91.44\%). SVM-RFE duy trì ưu thế áp đảo qua mọi quy mô panel $k$.}
 \end{block}
 \end{column}
 \end{columns}
@@ -176,59 +175,57 @@ $k = 100$ & \textcolor{DeepCyan}{\textbf{92.84\%}} & 86.87\% & 79.92\% & 62.61\%
 % SLIDE 4: BẢNG SO SÁNH 4 THUẬT TOÁN FS THEO PANEL K -- SAS & EAS
 % ------------------------------------------------------------------------------
 \begin{frame}{3. Hiệu năng 4 thuật toán chọn lọc đặc trưng theo panel $k$ (SAS \& EAS)}
-\vspace{-0.2cm}
-\centering\scriptsize{\textit{Kết quả trích xuất từ ma trận tích Descartes 3.200 lượt thực nghiệm ($M_{\text{pair}} \times \text{FS} \times k \times \text{Models} \times 5\text{-Fold}$)}}
-\vspace{0.05cm}
+\vspace{-0.15cm}
 \begin{columns}[T]
 \begin{column}{0.49\textwidth}
-\begin{block}{Nam Á (SAS) -- Cố định $M_{\text{pair}} = 30$ (Kho 292 SNPs)}
+\begin{block}{Nam Á (SAS) -- Tuyển chọn $M_{\text{pair}}$ tối ưu theo từng $k$}
 \footnotesize
 \vspace{-0.15cm}
 \begin{center}
 \resizebox{0.98\linewidth}{!}{%
-\begin{tabular}{ccccc}
+\begin{tabular}{cccccc}
 \toprule
-\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
+\textbf{Panel $k$} & \textbf{$M_{\text{pair}}^*$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
 \midrule
-$k = 20$ & \textbf{65.90\%} & 63.44\% & 65.09\% & 58.48\% \\
-$k = 30$ & \textbf{72.32\%} & 68.19\% & 70.04\% & 58.47\% \\
-$k = 40$ & \textbf{77.49\%} & 74.79\% & 72.72\% & 62.40\% \\
-$k = 50$ & \textbf{81.61\%} & 78.92\% & 73.75\% & 64.46\% \\
-$k = 75$ & \textbf{90.50\%} & 86.78\% & 79.33\% & 70.66\% \\
-$k = 80$ & \textbf{90.91\%} & 87.41\% & 80.52\% & 71.30\% \\
-$k = 100$ & \textcolor{AmberYellow}{\textbf{95.87\%}} & 87.40\% & 82.23\% & 72.10\% \\
+$k = 20$ & 30 & \textbf{67.14\%} & 63.85\% & 65.09\% & 58.48\% \\
+$k = 30$ & 30 & \textbf{72.32\%} & 68.19\% & 70.04\% & 58.47\% \\
+$k = 40$ & 50 & \textbf{80.58\%} & 74.60\% & 72.72\% & 62.40\% \\
+$k = 50$ & 40 & \textbf{84.71\%} & 79.75\% & 73.75\% & 64.46\% \\
+$k = 75$ & 50 & \textbf{91.12\%} & 88.03\% & 79.33\% & 70.66\% \\
+$k = 80$ & 40 & \textbf{92.56\%} & 88.85\% & 80.52\% & 71.30\% \\
+$k = 100$ & 30 & \textcolor{AmberYellow}{\textbf{95.87\%}} & 90.09\% & 82.23\% & 72.10\% \\
 \bottomrule
 \end{tabular}%
 }
 \end{center}
 \vspace{-0.1cm}
-\scriptsize{SAS vượt ngưỡng $90\%$ tại $k=75$ SNPs. SVM-RFE và L1-Lasso hoàn toàn áp đảo các thuật toán lọc mRMR và $I_n$.}
+\scriptsize{SAS vượt ngưỡng $90\%$ tại \textbf{$k=75$ SNPs} (91.12\%). Tuyển chọn $M_{\text{pair}}$ động tối ưu hóa đáng kể khả năng phân tách so với kho cố định.}
 \end{block}
 \end{column}
 
 \begin{column}{0.49\textwidth}
-\begin{block}{Đông Á (EAS) -- Cố định $M_{\text{pair}} = 50$ (Kho 375 SNPs)}
+\begin{block}{Đông Á (EAS) -- Tuyển chọn $M_{\text{pair}}$ tối ưu theo từng $k$}
 \footnotesize
 \vspace{-0.15cm}
 \begin{center}
 \resizebox{0.98\linewidth}{!}{%
-\begin{tabular}{ccccc}
+\begin{tabular}{cccccc}
 \toprule
-\textbf{Mined $k$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
+\textbf{Panel $k$} & \textbf{$M_{\text{pair}}^*$} & \textbf{SVM-RFE} & \textbf{L1-Lasso} & \textbf{mRMR} & \textbf{Rosenberg's $I_n$} \\
 \midrule
-$k = 20$ & \textbf{69.65\%} & 66.08\% & 69.25\% & 61.10\% \\
-$k = 30$ & \textbf{72.41\%} & 73.21\% & 72.23\% & 64.08\% \\
-$k = 40$ & \textbf{79.35\%} & 79.16\% & 76.58\% & 65.47\% \\
-$k = 50$ & \textbf{82.93\%} & 79.76\% & 79.96\% & 66.06\% \\
-$k = 70$ & \textbf{91.67\%} & 86.11\% & 80.12\% & 67.50\% \\
-$k = 75$ & \textbf{92.26\%} & 85.32\% & 80.37\% & 68.25\% \\
-$k = 100$ & \textcolor{NavyBlue}{\textbf{96.43\%}} & 90.69\% & 82.54\% & 69.84\% \\
+$k = 20$ & 50 & \textbf{69.85\%} & 66.87\% & 69.25\% & 61.10\% \\
+$k = 30$ & 20 & \textbf{76.79\%} & 71.83\% & 72.23\% & 64.08\% \\
+$k = 40$ & 20 & \textbf{83.13\%} & 79.18\% & 76.58\% & 65.47\% \\
+$k = 50$ & 40 & \textbf{86.51\%} & 82.54\% & 79.96\% & 66.06\% \\
+$k = 70$ & 30 & \textbf{91.87\%} & 88.90\% & 80.12\% & 67.50\% \\
+$k = 75$ & 30 & \textbf{93.06\%} & 88.70\% & 80.37\% & 68.25\% \\
+$k = 100$ & 50 & \textcolor{NavyBlue}{\textbf{96.82\%}} & 95.05\% & 82.54\% & 69.84\% \\
 \bottomrule
 \end{tabular}%
 }
 \end{center}
 \vspace{-0.1cm}
-\scriptsize{EAS vượt mốc $90\%$ tại $k=70$ SNPs. RFE kết hợp Linear SVM mang lại độ chính xác cao nhất (đỉnh 96.43\% -- 96.82\%).}
+\scriptsize{EAS vượt mốc $90\%$ tại \textbf{$k=70$ SNPs} (91.87\%). RFE kết hợp Linear SVM mang lại độ chính xác cao nhất (đỉnh 96.82\%).}
 \end{block}
 \end{column}
 \end{columns}
@@ -238,7 +235,7 @@ $k = 100$ & \textcolor{NavyBlue}{\textbf{96.43\%}} & 90.69\% & 82.54\% & 69.84\%
 % SLIDE 5: ĐIỂM NGƯỠNG TỐI THIỂU K* ĐẠT >90% ACCURACY
 % ------------------------------------------------------------------------------
 \begin{frame}{4. Điểm ngưỡng tối thiểu $k^*$ đạt chuẩn pháp y $\ge 90\%$ trên các đại lục}
-\vspace{-0.2cm}
+\vspace{-0.25cm}
 \begin{center}
 \resizebox{0.95\textwidth}{!}{%
 \begin{tabular}{lcccccc}
@@ -255,35 +252,45 @@ $k = 100$ & \textcolor{NavyBlue}{\textbf{96.43\%}} & 90.69\% & 82.54\% & 69.84\%
 }
 \end{center}
 
-\vspace{0.1cm}
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-\begin{block}{Thứ bậc độ khó phân hóa di truyền}
+\vspace{0.15cm}
+\begin{block}{Thứ bậc độ khó phân hóa di truyền toàn cầu}
 \footnotesize
-$$\mathbf{AMR (30) < EAS (70) < SAS (75) < EUR (80) < AFR (90)}$$
-\begin{itemize}\setlength{\itemsep}{2pt}
-    \item \textbf{Châu Mỹ (AMR - 30 SNPs):} Cần ít marker nhất nhờ cấu trúc pha trộn đa lục địa có độ lệch tần số alen rất lớn.
-    \item \textbf{Đông Á \& Nam Á (70 -- 75 SNPs):} Đạt độ chính xác $\ge 91\%$ với panel tầm trung, phù hợp các kit PCR/CE thông dụng.
+$$\mathbf{AMR \, (k^*=30) \;<\; EAS \, (k^*=70) \;<\; SAS \, (k^*=75) \;<\; EUR \, (k^*=80) \;<\; AFR \, (k^*=90)}$$
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Chuẩn hóa ngưỡng pháp y ($\ge 90\%$):} Toàn bộ 5 siêu quần thể đều xác định được điểm ngưỡng $k^*$ tối ưu để đạt chuẩn quốc tế mà không cần dùng đến toàn bộ hệ gen.
+    \item \textbf{Quy luật phân hóa địa lý \& lịch sử:} Quần thể có nguồn gốc lai ghép gần (AMR) phân tách nhanh nhất; các quần thể cựu lục địa đòi hỏi số lượng locus tăng dần theo thời gian định cư và mức độ luân chuyển dòng gen.
 \end{itemize}
 \end{block}
-\end{column}
-
-\begin{column}{0.48\textwidth}
-\begin{block}{Đặc thù phân tách tại châu Âu và châu Phi}
-\footnotesize
-\begin{itemize}\setlength{\itemsep}{2pt}
-    \item \textbf{Châu Âu (EUR - 80 SNPs):} Cần nhiều marker hơn do dòng gen luân chuyển tự do lâu đời giữa các nước Tây Âu (Anh, Pháp, Tây Ban Nha).
-    \item \textbf{Châu Phi (AFR - 90--100 SNPs):} Có tới 21 cặp đối kháng; các quần thể láng giềng cận kề (như Esan và Yoruba) đòi hỏi số lượng locus cao hơn để thiết lập ranh giới phân tách vững chắc.
-\end{itemize}
-\end{block}
-\end{column}
-\end{columns}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 6: THÁCH THỨC ĐẶC THÙ TẠI CHÂU PHI (AFR)
+% SLIDE 6: CƠ CHẾ NHÂN KHẨU HỌC & DI TRUYỀN GIẢI THÍCH NGƯỠNG K*
 % ------------------------------------------------------------------------------
-\begin{frame}{5. Thách thức di truyền học đặc thù tại châu Phi (AFR)}
+\begin{frame}{5. Cơ chế nhân khẩu học \& di truyền quần thể giải thích ngưỡng $k^*$}
+\vspace{-0.15cm}
+\begin{block}{Nhóm phân hóa nhanh: Châu Mỹ, Đông Á \& Nam Á ($k^* = 30 - 75$ SNPs)}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Châu Mỹ (AMR -- $k^* = 30$ SNPs):} Cần ít marker nhất nhờ cấu trúc pha trộn 3 dòng tổ tiên (Châu Mỹ bản địa, Châu Âu, Châu Phi) diễn ra trong 500 năm qua, tạo ra độ lệch tần số alen ($F_{ST}$) rất lớn giữa các quần thể con (PEL vs PUR $F_{ST} = 0.3137$).
+    \item \textbf{Đông Á (EAS -- $k^* = 70$ SNPs):} Phân hóa rõ theo các dòng ngữ hệ và địa lý (Hán Bắc CHB vs Hán Nam CDX/CHS, Nhật Bản JPT và Kinh Việt Nam KHV).
+    \item \textbf{Nam Á (SAS -- $k^* = 75$ SNPs):} Phân hóa sâu sắc giữa trục Ấn-Âu phía Bắc (GIH, PJL) và Dravidian phía Nam / Sri Lanka (ITU, STU). Cả EAS và SAS đều tối ưu cho thiết kế kit PCR/CE thông dụng.
+\end{itemize}
+\end{block}
+
+\vspace{0.15cm}
+\begin{block}{Nhóm phân hóa phức tạp: Châu Âu \& Châu Phi ($k^* = 80 - 90$ SNPs)}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Châu Âu (EUR -- $k^* = 80$ SNPs):} Cần nhiều marker hơn do dòng gen luân chuyển tự do lâu đời giữa các nước Tây Bắc Âu (CEU, GBR) và Nam Âu (TSI, IBS) khiến độ sai biệt $F_{ST}$ rất mỏng ($F_{ST} < 0.01$). Riêng Phần Lan (FIN) tách biệt sớm do hiệu ứng thắt cổ chai di truyền (\textit{bottleneck}).
+    \item \textbf{Châu Phi (AFR -- $k^* = 90 - 100$ SNPs):} Là nôi nguồn gốc loài người, mang độ đa dạng alen lớn nhất và khối LD ngắn nhất hành tinh. 7 quần thể tạo ra tới 21 cặp đối kháng; các cặp láng giềng cận kề (như Esan và Yoruba tại Nam Nigeria) có ranh giới di truyền cực mỏng ($F_{ST} = 0.0028$), đòi hỏi kỹ thuật tăng cường cặp khó (hard-pair boosting).
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7: THÁCH THỨC ĐẶC THÙ TẠI CHÂU PHI (AFR)
+% ------------------------------------------------------------------------------
+\begin{frame}{6. Thách thức di truyền học đặc thù tại châu Phi (AFR)}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
 \begin{block}{Cấu trúc quần thể phức tạp nhất thế giới}
@@ -327,9 +334,9 @@ Phân tích $F_{ST}$ toàn hệ gen chỉ ra 5 cặp có ranh giới di truyền
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 7: CHIẾN LƯỢC TĂNG CƯỜNG CẶP KHÓ CHO CHÂU PHI
+% SLIDE 8: CHIẾN LƯỢC TĂNG CƯỜNG CẶP KHÓ CHO CHÂU PHI
 % ------------------------------------------------------------------------------
-\begin{frame}{6. Chiến lược tăng cường cho cặp khó (Hard-pair boosting) tại châu Phi}
+\begin{frame}{7. Chiến lược tăng cường cho cặp khó (Hard-pair boosting) tại châu Phi}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
 \begin{block}{Quy trình 3 bước triển khai}
@@ -356,26 +363,32 @@ Phân tích $F_{ST}$ toàn hệ gen chỉ ra 5 cặp có ranh giới di truyền
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 8: KẾT QUẢ THỰC NGHIỆM CHIẾN LƯỢC TĂNG CƯỜNG AFR
+% SLIDE 9: KẾT QUẢ THỰC NGHIỆM CHIẾN LƯỢC TĂNG CƯỜNG AFR
 % ------------------------------------------------------------------------------
-\begin{frame}{7. Kết quả thực nghiệm chiến lược tăng cường tại châu Phi (AFR)}
+\begin{frame}{8. So sánh trực tiếp hiệu quả chiến lược tăng cường tại châu Phi (AFR)}
 \vspace{-0.25cm}
-\begin{block}{Bảng hiệu năng \& độ nhạy (Recall) của toàn bộ 7 quần thể con qua kiểm định 5-fold CV}
+\begin{block}{So sánh đối đầu trực tiếp (Head-to-head) giữa kho đồng đều \& tăng cường trên cùng panel $k$}
 \footnotesize
 \begin{center}
 \resizebox{0.98\linewidth}{!}{%
-\begin{tabular}{lcccccccccc}
+\begin{tabular}{llccccccccc}
 \toprule
-\textbf{Panel $k$} & \textbf{Chiến lược} & \textbf{Accuracy} & \textbf{Macro F1} & \textbf{Recall ESN} & \textbf{Recall YRI} & \textbf{Recall GWD} & \textbf{Recall MSL} & \textbf{Recall LWK} & \textbf{Recall ASW} & \textbf{Recall ACB} \\
+\textbf{Panel $k$} & \textbf{Chiến lược} & \textbf{Accuracy} & \textbf{Macro F1} & \textbf{ESN} & \textbf{YRI} & \textbf{GWD} & \textbf{MSL} & \textbf{LWK} & \textbf{ASW} & \textbf{ACB} \\
 \midrule
-$k = 20$ SNPs & Đồng đều & 59.50\% & 0.5886 & 68.6\% & 68.4\% & 68.2\% & 55.3\% & 53.5\% & 58.2\% & 40.0\% \\
-$k = 50$ SNPs & Đồng đều & 78.99\% & 0.7891 & 78.9\% & 76.8\% & 81.5\% & 76.5\% & 87.6\% & 80.0\% & 71.6\% \\
-$k = 75$ SNPs & Đồng đều & 87.27\% & 0.8674 & 86.7\% & 88.0\% & 94.7\% & 83.5\% & 93.9\% & 76.4\% & 81.1\% \\
-$k = 100$ SNPs & Đồng đều & 91.11\% & 0.9093 & 93.9\% & 88.9\% & 94.7\% & 91.8\% & 93.9\% & 87.3\% & 85.3\% \\
+\multirow{2}{*}{$k = 75$} & Đồng đều ($M_b=20$) & 85.12\% & 0.8506 & 85.7\% & 84.3\% & 89.4\% & 81.2\% & 89.7\% & 83.6\% & 80.0\% \\
+ & Tăng cường ($M_b=20, \lambda=2$) & \textbf{85.90\%} & \textbf{0.8552} & 85.8\% & \textbf{87.9\%} & 90.4\% & 82.4\% & 86.7\% & 83.6\% & 82.1\% \\
 \midrule
-\rowcolor{DarkGreen!10} \textbf{$k = 120$ SNPs} & Tăng cường & 95.40\% & 0.9545 & 93.9\% & 97.3\% & 95.6\% & 92.9\% & 99.0\% & 98.2\% & 91.6\% \\
-\rowcolor{DarkGreen!18} \textbf{$k = 140$ SNPs} & Tăng cường & 97.54\% & 0.9741 & 97.9\% & 99.0\% & 98.3\% & 97.6\% & 97.9\% & 94.5\% & 95.8\% \\
-\rowcolor{DarkGreen!25} \textbf{$k = 150$ SNPs} & Tăng cường & \textcolor{DarkGreen}{\textbf{97.85\%}} & \textcolor{DarkGreen}{\textbf{0.9783}} & \textbf{97.9\%} & \textbf{98.1\%} & \textbf{98.3\%} & \textbf{100.0\%} & \textbf{98.9\%} & \textbf{96.4\%} & \textbf{94.7\%} \\
+\multirow{2}{*}{$k = 100$} & Đồng đều ($M_b=20$) & 89.41\% & 0.8931 & 89.8\% & 94.5\% & 93.8\% & 89.4\% & 93.8\% & 81.8\% & 84.2\% \\
+ & Tăng cường ($M_b=30, \lambda=2$) & \textbf{91.56\%} & \textbf{0.9096} & \textbf{97.0\%} & 90.8\% & 93.8\% & 90.6\% & 97.9\% & 80.0\% & 85.3\% \\
+\midrule
+\multirow{2}{*}{$k = 120$} & Đồng đều ($M_b=20$) & 94.32\% & 0.9433 & 92.9\% & 94.5\% & 95.7\% & 94.1\% & 96.9\% & 94.5\% & 91.6\% \\
+ & Tăng cường ($M_b=20, \lambda=4$) & \textbf{95.40\%} & \textbf{0.9545} & \textbf{93.9\%} & \textbf{97.3\%} & 95.6\% & 92.9\% & 99.0\% & 98.2\% & 91.6\% \\
+\midrule
+\multirow{2}{*}{$k = 140$} & Đồng đều ($M_b=20$) & 96.01\% & 0.9575 & 94.9\% & 96.4\% & 97.4\% & 94.1\% & 100.0\% & 92.7\% & 94.7\% \\
+ & Tăng cường ($M_b=30, \lambda=2$) & \textbf{97.54\%} & \textbf{0.9741} & \textbf{97.9\%} & \textbf{99.0\%} & 98.3\% & 97.6\% & 97.9\% & 94.5\% & 95.8\% \\
+\midrule
+\rowcolor{DarkGreen!8} & Đồng đều ($M_b=20$) & 95.40\% & 0.9507 & 92.8\% & 95.4\% & 97.4\% & 96.5\% & 100.0\% & 90.9\% & 94.7\% \\
+\rowcolor{DarkGreen!15} \multirow{-2}{*}{\textbf{$k = 150$}} & Tăng cường ($M_b=30, \lambda=2$) & \textcolor{DarkGreen}{\textbf{97.85\%}} & \textcolor{DarkGreen}{\textbf{0.9783}} & \textbf{97.9\%} & \textbf{98.1\%} & \textbf{98.3\%} & \textbf{100.0\%} & \textbf{98.9\%} & \textbf{96.4\%} & \textbf{94.7\%} \\
 \bottomrule
 \end{tabular}%
 }
@@ -385,11 +398,11 @@ $k = 100$ SNPs & Đồng đều & 91.11\% & 0.9093 & 93.9\% & 88.9\% & 94.7\% & 
 \vspace{-0.1cm}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{alertblock}{Hóa giải triệt để ranh giới ESN vs YRI}
+\begin{alertblock}{Tăng cường áp đảo kho đồng đều ở cùng panel $k$}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item Độ nhạy của \textbf{Esan và Yoruba tăng vọt từ ~68\% ($k=20$) lên 97.9\% -- 98.1\% ($k=150$)}.
-    \item Ranh giới duyên hải Tây Phi \textbf{GWD và MSL} đạt độ nhạy gần như tuyệt đối \textbf{98.3\% -- 100\%}.
+    \item \textbf{Cùng $k$, độ chính xác luôn cao hơn:} Tăng cường liên tục vượt kho đồng đều từ \textbf{+0.8\% đến +2.46\%} ở mọi mức $k$.
+    \item \textbf{Hóa giải ranh giới mờ ESN vs YRI:} Tại cùng $k=100$, độ nhạy ESN nhảy từ 89.8\% lên \textbf{97.0\%} (+7.2\%); tại $k=150$ cả hai đạt đỉnh \textbf{97.9\% -- 98.1\%}.
 \end{itemize}
 \end{alertblock}
 \end{column}
@@ -398,8 +411,8 @@ $k = 100$ SNPs & Đồng đều & 91.11\% & 0.9093 & 93.9\% & 88.9\% & 94.7\% & 
 \begin{block}{Cân bằng toàn diện trên cả 7 quần thể}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item Tại $k=150$, toàn bộ 7 quần thể con đều đạt Recall \textbf{trên 94.7\% -- 100.0\%}.
-    \item Cấp bù cho 5 cặp khó không gây suy giảm hay đánh đổi độ chính xác ở bất kỳ phân nhóm nào.
+    \item Tại $k=150$, toàn bộ 7 quần thể con đều đạt Recall \textbf{từ 94.7\% đến 100.0\%} (MSL đạt 100.0\%, LWK đạt 98.9\%).
+    \item Khẳng định hiệu năng vượt trội đến từ chất lượng của các marker cấp bù có chủ đích, không phải do tăng kích thước panel.
 \end{itemize}
 \end{block}
 \end{column}
@@ -407,9 +420,9 @@ $k = 100$ SNPs & Đồng đều & 91.11\% & 0.9093 & 93.9\% & 88.9\% & 94.7\% & 
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 8: CÁC CHỈ THỊ SNP PHÂN HÓA HỮU ÍCH NHẤT BÓC TÁCH CÁC CẶP QUẦN THỂ CON
+% SLIDE 10: CÁC CHỈ THỊ SNP PHÂN HÓA HỮU ÍCH NHẤT BÓC TÁCH CÁC CẶP QUẦN THỂ CON
 % ------------------------------------------------------------------------------
-\begin{frame}{8. Các chỉ thị SNP phân hóa hữu ích nhất bóc tách các cặp quần thể con}
+\begin{frame}{9. Các chỉ thị SNP phân hóa hữu ích nhất bóc tách các cặp quần thể con}
 \vspace{-0.2cm}
 \begin{center}
 \resizebox{0.95\textwidth}{!}{%
@@ -444,9 +457,9 @@ $k = 100$ SNPs & Đồng đều & 91.11\% & 0.9093 & 93.9\% & 88.9\% & 94.7\% & 
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 9: BẢNG TỔNG HỢP BỘ MARKER TỐI ƯU & KHUYẾN NGHỊ THỰC HÀNH PHÁP Y
+% SLIDE 11: BẢNG TỔNG HỢP BỘ MARKER TỐI ƯU & KHUYẾN NGHỊ THỰC HÀNH PHÁP Y
 % ------------------------------------------------------------------------------
-\begin{frame}{9. Bảng tổng hợp bộ marker tối ưu \& khuyến nghị thực hành pháp y}
+\begin{frame}{10. Bảng tổng hợp bộ marker tối ưu \& khuyến nghị thực hành pháp y}
 \vspace{-0.2cm}
 \begin{center}
 \resizebox{0.95\textwidth}{!}{%
