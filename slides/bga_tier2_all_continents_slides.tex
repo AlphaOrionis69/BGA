@@ -54,7 +54,7 @@
 % 4. THÔNG TIN TIÊU ĐỀ
 % ==============================================================================
 \title[\textbf{BGA Tầng 2 -- Toàn cầu \& Châu Phi}]{\textbf{ĐỊNH DANH NGUỒN GỐC DI TRUYỀN (BGA) TẦNG 2}}
-\subtitle{Quy trình Khai phá Chuẩn hóa trên 4 Siêu Quần Thể \& Chiến lược Tối ưu Đột phá cho Châu Phi (AFR)}
+\subtitle{Quy trình khai phá chuẩn hóa trên toàn bộ 5 siêu quần thể \& chiến lược tăng cường cho châu Phi (AFR)}
 \author{}
 \institute{}
 \date{}
@@ -69,42 +69,43 @@
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 2: QUY TRÌNH 2 BƯỚC TẦNG 2 ÁP DỤNG TRÊN 4 SIÊU QUẦN THỂ & ABLATION M_PAIR
+% SLIDE 2: QUY TRÌNH CHUẨN HÓA TẦNG 2 & KHẢO SÁT QUY MÔ M_PAIR
 % ------------------------------------------------------------------------------
-\begin{frame}{1. Quy trình 2 Bước Tầng 2 Chuẩn hóa \& Thực nghiệm Đa Quy mô $M_{\text{pair}}$}
+\begin{frame}{1. Quy trình chuẩn hóa Tầng 2 \& khảo sát quy mô kho ứng viên $M_{\text{pair}}$}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{block}{Quy trình Khai phá 2 Bước Chuẩn hóa}
+\begin{block}{Quy trình 3 bước chuẩn hóa toàn hệ gen}
 \footnotesize
-Áp dụng đồng nhất quy trình từ Đông Á (EAS) sang \textbf{4 siêu quần thể còn lại}:
-\begin{enumerate}\setlength{\itemsep}{3pt}
-    \item \textbf{Bước 1 (Lọc cặp thô $M_{\text{pair}}$):} Với mỗi cặp đối kháng song phương $\binom{K}{2}$, tính $F_{ST}$ toàn hệ gen và trích top $M_{\text{pair}}$ SNPs $\to$ Gom hợp thành \textbf{Kho ứng viên (Candidate Pool)}.
+Áp dụng đồng nhất quy trình từ Đông Á sang \textbf{toàn bộ 5 siêu quần thể}:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+    \item \textbf{Bước 0 (Lọc sinh học khắt khe):} Lọc $MAF \ge 0.05$, Call rate $> 99\%$, $HWE > 10^{-5}$, cắt tỉa liên kết gen (LD pruning $r^2 < 0.1$, khoảng cách $> 500\text{ kb}$) $\to$ thu được \textbf{~60.000 -- 66.000 unlinked SNPs độc lập}.
+    \item \textbf{Bước 1 (Lọc cặp thô $M_{\text{pair}}$):} Với mỗi cặp đối kháng song phương $\binom{K}{2}$, tính $F_{ST}$ toàn hệ gen và trích top $M_{\text{pair}}$ SNPs $\to$ Gom hợp thành \textbf{kho ứng viên (Candidate Pool)} theo dải đồng nhất $[20, 30, 40, 50]$.
     \item \textbf{Bước 2 (Giảm chiều tinh tuyển):} Dùng 4 thuật toán (\textbf{SVM-RFE, L1-Lasso, Pairwise-$F_{ST}$, RF-MDI}) cắt giảm từ kho ứng viên xuống kích thước \textbf{Mined $k$} ($20 \to 100$ SNPs).
 \end{enumerate}
 \end{block}
 \end{column}
 
 \begin{column}{0.50\textwidth}
-\begin{block}{Thực nghiệm Ablation Đa Quy mô $M_{\text{pair}}$}
+\begin{block}{Khảo sát quy mô kho ứng viên $M_{\text{pair}}$}
 \footnotesize
-Để chọn ra $M_{\text{pair}}$ tối ưu nhất cho từng đại lục, chúng tôi đã kiểm định 4 mức quy mô kho ứng viên:
+Để chọn ra $M_{\text{pair}}$ tối ưu nhất cho từng đại lục, chúng tôi kiểm định cùng một dải quy mô $[20, 30, 40, 50]$ cho cả 5 siêu quần thể:
 \begin{center}
 \resizebox{0.98\linewidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-\textbf{Siêu Q.thể} & \textbf{Số Cặp} & \textbf{Lưới $M_{\text{pair}}$ khảo sát} & \textbf{$M_{\text{pair}}$ Tối ưu} & \textbf{Quy mô Kho} \\
+\textbf{Siêu quần thể} & \textbf{Số cặp} & \textbf{Lưới $M_{\text{pair}}$ khảo sát} & \textbf{$M_{\text{pair}}$ tối ưu} & \textbf{Quy mô kho} \\
 \midrule
 \rowcolor{DarkGreen!10} \textbf{AMR} (Châu Mỹ) & 6 & $[20, 30, 40, 50]$ & \textbf{$M_{\text{pair}} = 50$} & 222 SNPs \\
 \rowcolor{DeepCyan!10} \textbf{EUR} (Châu Âu) & 10 & $[20, 30, 40, 50]$ & \textbf{$M_{\text{pair}} = 50$} & 380 SNPs \\
 \rowcolor{AmberYellow!10} \textbf{SAS} (Nam Á) & 10 & $[20, 30, 40, 50]$ & \textbf{$M_{\text{pair}} = 30$} & 292 SNPs \\
 \rowcolor{NavyBlue!10} \textbf{EAS} (Đông Á) & 10 & $[20, 30, 40, 50]$ & \textbf{$M_{\text{pair}} = 50$} & 375 SNPs \\
-\rowcolor{CrimsonRed!10} \textbf{AFR} (Châu Phi) & 21 & $[10, 15, 20, 25]$ & \textbf{$M_{\text{pair}} = 25$} & 412 SNPs \\
+\rowcolor{CrimsonRed!10} \textbf{AFR} (Châu Phi) & 21 & $[20, 30, 40, 50]$ & \textbf{$M_{\text{pair}} = 30 - 40$} & 493 -- 649 SNPs \\
 \bottomrule
 \end{tabular}%
 }
 \end{center}
 \vspace{-0.1cm}
-\scriptsize{\textit{Kết luận: Mỗi châu lục có một $M_{\text{pair}}$ tối ưu riêng; chọn đúng $M_{\text{pair}}$ giúp tối đa hóa độ phân kỳ mà không gây quá tải số chiều ($P > N$).}}
+\scriptsize{\textbf{Tính tương thích:} Việc chuẩn hóa cùng một dải $M_{\text{pair}} \in [20, 50]$ giúp so sánh trực tiếp hiệu quả của kho ứng viên giữa các lục địa; riêng AFR có 21 cặp nên kho phình to nhanh hơn ($332 \to 816$ SNPs), đòi hỏi kỹ thuật tăng cường mục tiêu ở panel lớn.}
 \end{block}
 \end{column}
 \end{columns}
@@ -113,7 +114,10 @@
 % ------------------------------------------------------------------------------
 % SLIDE 3: BẢNG SO SÁNH 4 THUẬT TOÁN FS THEO MINED K -- AMR & EUR
 % ------------------------------------------------------------------------------
-\begin{frame}{2. Hiệu năng 4 Thuật toán Chọn lọc Đặc trưng theo Mined $k$ (AMR \& EUR)}
+\begin{frame}{2. Hiệu năng 4 thuật toán chọn lọc đặc trưng theo Mined $k$ (AMR \& EUR)}
+\vspace{-0.2cm}
+\centering\scriptsize{\textit{Kết quả trích xuất từ ma trận tích Descartes 3.200 lượt thực nghiệm ($M_{\text{pair}} \times \text{FS} \times k \times \text{Models} \times 5\text{-Fold}$)}}
+\vspace{0.05cm}
 \begin{columns}[T]
 \begin{column}{0.49\textwidth}
 \begin{block}{Châu Mỹ (AMR) -- Cố định $M_{\text{pair}} = 50$ (Kho 222 SNPs)}
@@ -171,7 +175,10 @@ $k = 100$ & \textcolor{DeepCyan}{\textbf{92.84\%}} & 86.87\% & 72.36\% & 70.18\%
 % ------------------------------------------------------------------------------
 % SLIDE 4: BẢNG SO SÁNH 4 THUẬT TOÁN FS THEO MINED K -- SAS & EAS
 % ------------------------------------------------------------------------------
-\begin{frame}{3. Hiệu năng 4 Thuật toán Chọn lọc Đặc trưng theo Mined $k$ (SAS \& EAS)}
+\begin{frame}{3. Hiệu năng 4 thuật toán chọn lọc đặc trưng theo Mined $k$ (SAS \& EAS)}
+\vspace{-0.2cm}
+\centering\scriptsize{\textit{Kết quả trích xuất từ ma trận tích Descartes 3.200 lượt thực nghiệm ($M_{\text{pair}} \times \text{FS} \times k \times \text{Models} \times 5\text{-Fold}$)}}
+\vspace{0.05cm}
 \begin{columns}[T]
 \begin{column}{0.49\textwidth}
 \begin{block}{Nam Á (SAS) -- Cố định $M_{\text{pair}} = 30$ (Kho 292 SNPs)}
@@ -228,21 +235,21 @@ $k = 100$ & \textcolor{NavyBlue}{\textbf{96.43\%}} & 90.69\% & 75.59\% & 72.01\%
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 5: ĐIỂM NGƯỠNG TỐI THIỂU K* ĐẠT >90% ACCURACY & CROSSOVER
+% SLIDE 5: ĐIỂM NGƯỠNG TỐI THIỂU K* ĐẠT >90% ACCURACY
 % ------------------------------------------------------------------------------
-\begin{frame}{4. Điểm ngưỡng Tối thiểu $k^*$ Đạt $\ge 90\%$ \& Hiện tượng Đổi ngôi EAS vs SAS}
+\begin{frame}{4. Điểm ngưỡng tối thiểu $k^*$ đạt chuẩn pháp y $\ge 90\%$ trên các đại lục}
 \vspace{-0.2cm}
 \begin{center}
 \resizebox{0.95\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
-\textbf{Siêu Quần Thể} & \textbf{Ngưỡng $k^*$} & \textbf{Acc tại $k^*$ (\%)} & \textbf{Cấu hình Đạt Ngưỡng $k^*$} & \textbf{Độ chính xác Đỉnh (Peak)} & \textbf{Cấu hình Đạt Đỉnh} \\
+\textbf{Siêu quần thể} & \textbf{Ngưỡng $k^*$} & \textbf{Độ chính xác tại $k^*$ (\%)} & \textbf{Cấu hình đạt ngưỡng $k^*$} & \textbf{Độ chính xác đỉnh} & \textbf{Cấu hình đạt đỉnh} \\
 \midrule
 \rowcolor{DarkGreen!10} \textbf{AMR} (Châu Mỹ) & \textbf{$k^* = 30$} & \textbf{90.50\%} & $M_{\text{pair}}=30$, SVM-RFE, Linear SVM & \textcolor{DarkGreen}{\textbf{99.71\%}} (tại $k=100$) & $M_{\text{pair}}=50$, SVM-RFE, Linear SVM \\
 \rowcolor{NavyBlue!10} \textbf{EAS} (Đông Á) & \textbf{$k^* = 70$} & \textbf{91.87\%} & $M_{\text{pair}}=30$, SVM-RFE, Linear SVM & \textcolor{NavyBlue}{\textbf{96.82\%}} (tại $k=100$) & $M_{\text{pair}}=50$, SVM-RFE, Logistic Reg \\
 \rowcolor{AmberYellow!10} \textbf{SAS} (Nam Á) & \textbf{$k^* = 75$} & \textbf{91.12\%} & $M_{\text{pair}}=50$, SVM-RFE, Linear SVM & \textcolor{AmberYellow}{\textbf{95.87\%}} (tại $k=100$) & $M_{\text{pair}}=30$, SVM-RFE, Linear SVM \\
 \rowcolor{DeepCyan!10} \textbf{EUR} (Châu Âu) & \textbf{$k^* = 80$} & \textbf{91.44\%} & $M_{\text{pair}}=40$, SVM-RFE, Linear SVM & \textcolor{DeepCyan}{\textbf{93.64\%}} (tại $k=100$) & $M_{\text{pair}}=50$, SVM-RFE, Logistic Reg \\
-\rowcolor{CrimsonRed!10} \textbf{AFR} (Châu Phi) & \textbf{$k^* = 90$} & \textbf{91.10\%} & $M_{\text{pair}}=20$, SVM-RFE, Logistic Reg & \textcolor{CrimsonRed}{\textbf{98.93\%}} (tại $k=200$) & Hard-Boosted, SVM-RFE, Logistic Reg \\
+\rowcolor{CrimsonRed!10} \textbf{AFR} (Châu Phi) & \textbf{$k^* = 90$} & \textbf{91.26\%} & Tăng cường, SVM-RFE, Linear SVM & \textcolor{CrimsonRed}{\textbf{97.85\%}} (tại $k=150$) & Tăng cường, SVM-RFE, Linear SVM \\
 \bottomrule
 \end{tabular}%
 }
@@ -251,22 +258,22 @@ $k = 100$ & \textcolor{NavyBlue}{\textbf{96.43\%}} & 90.69\% & 75.59\% & 72.01\%
 \vspace{0.1cm}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{block}{Thứ bậc Độ khó Phân hóa Di truyền}
+\begin{block}{Thứ bậc độ khó phân hóa di truyền}
 \footnotesize
 $$\mathbf{AMR (30) < EAS (70) < SAS (75) < EUR (80) < AFR (90)}$$
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item Châu Mỹ dễ nhất do tín hiệu tổ tiên đa lục địa cực lớn.
-    \item Châu Âu, Nam Á và Châu Phi cần từ 75--90 SNPs do các quần thể con chia sẻ dải dốc di truyền liên tục.
+    \item \textbf{Châu Mỹ (AMR - 30 SNPs):} Cần ít marker nhất nhờ cấu trúc pha trộn đa lục địa có độ lệch tần số alen rất lớn.
+    \item \textbf{Đông Á \& Nam Á (70 -- 75 SNPs):} Đạt độ chính xác $\ge 91\%$ với panel tầm trung, phù hợp các kit PCR/CE thông dụng.
 \end{itemize}
 \end{block}
 \end{column}
 
 \begin{column}{0.48\textwidth}
-\begin{block}{Cơ chế Đổi ngôi (Crossover) EAS vs SAS}
+\begin{block}{Đặc thù phân tách tại châu Âu và châu Phi}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item \textbf{Ở $k \le 50$ (EAS $>$ SAS):} EAS có 2 nhóm biệt lập cổ (JPT, CDX) giúp 50 SNPs tách gọn ngay $\implies$ Acc EAS đạt 86\% vs SAS 84\%.
-    \item \textbf{Ở $k = 75$ (SAS $>$ EAS):} EAS chạm rào cản Hán Nam vs Hán Bắc vs Kinh ($F_{ST} \approx 0.003$). Trong khi đó, SAS có đủ 75 SNPs để tam giác hóa dải dốc ANI-ASI $\implies$ Acc SAS tăng vọt lên \textbf{91.12\%}, vượt EAS!
+    \item \textbf{Châu Âu (EUR - 80 SNPs):} Cần nhiều marker hơn do dòng gen luân chuyển tự do lâu đời giữa các nước Tây Âu (Anh, Pháp, Tây Ban Nha).
+    \item \textbf{Châu Phi (AFR - 90--100 SNPs):} Có tới 21 cặp đối kháng; các quần thể láng giềng cận kề (như Esan và Yoruba) đòi hỏi số lượng locus cao hơn để thiết lập ranh giới phân tách vững chắc.
 \end{itemize}
 \end{block}
 \end{column}
@@ -276,10 +283,10 @@ $$\mathbf{AMR (30) < EAS (70) < SAS (75) < EUR (80) < AFR (90)}$$
 % ------------------------------------------------------------------------------
 % SLIDE 6: THÁCH THỨC ĐẶC THÙ TẠI CHÂU PHI (AFR)
 % ------------------------------------------------------------------------------
-\begin{frame}{5. Thách thức Di truyền học Đặc thù tại Châu Phi (AFR)}
+\begin{frame}{5. Thách thức di truyền học đặc thù tại châu Phi (AFR)}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{block}{Cấu trúc Quần thể Phức tạp Nhất Thế giới}
+\begin{block}{Cấu trúc quần thể phức tạp nhất thế giới}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{3pt}
     \item \textbf{Nôi nguồn gốc loài người:} Mang độ đa dạng alen cao nhất và khối liên kết gen (LD blocks) ngắn nhất hành tinh.
@@ -294,14 +301,14 @@ $$\mathbf{AMR (30) < EAS (70) < SAS (75) < EUR (80) < AFR (90)}$$
 \end{column}
 
 \begin{column}{0.50\textwidth}
-\begin{block}{5 Cặp Đối kháng Cực Khó (Hard Pairs, $F_{ST} \approx 0.002 - 0.004$)}
+\begin{block}{5 cặp đối kháng khó ($F_{ST} < 0.005$)}
 \footnotesize
-Phân tích $F_{ST}$ toàn hệ gen chỉ ra 5 cặp có ranh giới vô cùng mờ nhạt:
+Phân tích $F_{ST}$ toàn hệ gen chỉ ra 5 cặp có ranh giới di truyền rất mỏng:
 \begin{center}
 \resizebox{0.98\linewidth}{!}{%
 \begin{tabular}{lccl}
 \toprule
-\textbf{Cặp Đối Kháng} & \textbf{$\bar{F}_{ST}$ Toàn Bộ} & \textbf{Top 50 $F_{ST}$} & \textbf{Bản chất Di truyền} \\
+\textbf{Cặp đối kháng} & \textbf{$\bar{F}_{ST}$ toàn hệ gen} & \textbf{Top 50 $F_{ST}$} & \textbf{Bản chất di truyền} \\
 \midrule
 \rowcolor{CrimsonRed!15} \textbf{ESN vs YRI} & \textbf{0.00280} & 0.0572 & Cận kề Nam Nigeria, cùng ngữ hệ \\
 \rowcolor{CrimsonRed!10} \textbf{ACB vs YRI} & \textbf{0.00385} & 0.0564 & Nguồn gốc tổ tiên nô lệ Bight of Benin \\
@@ -313,7 +320,7 @@ Phân tích $F_{ST}$ toàn hệ gen chỉ ra 5 cặp có ranh giới vô cùng m
 }
 \end{center}
 \vspace{-0.1cm}
-\scriptsize{\textbf{Hậu quả kho đồng đều ($M_{\text{pair}}=20$):} Locus toàn cục bị hút về phía LWK (Đông Phi) hoặc ASW (Admixture), khiến cặp ESN--YRI chỉ đạt Recall 73\% ở $k=50$ SNPs!}
+\scriptsize{\textbf{Hạn chế của kho đồng đều ($M_{\text{pair}}=20$):} Marker toàn cục bị chi phối bởi LWK (Đông Phi) hoặc ASW, khiến cặp ESN--YRI chỉ đạt Recall ~73\% ở $k=50$ SNPs.}
 \end{block}
 \end{column}
 \end{columns}
@@ -322,12 +329,12 @@ Phân tích $F_{ST}$ toàn hệ gen chỉ ra 5 cặp có ranh giới vô cùng m
 % ------------------------------------------------------------------------------
 % SLIDE 7: CHIẾN LƯỢC TĂNG CƯỜNG CẶP KHÓ CHO CHÂU PHI
 % ------------------------------------------------------------------------------
-\begin{frame}{6. Chiến lược Tăng Cường Cặp Khó (Hard-Pair Targeted Boosting) cho AFR}
+\begin{frame}{6. Chiến lược tăng cường cho cặp khó (Hard-pair boosting) tại châu Phi}
 \begin{center}
 \begin{tikzpicture}[node distance=0.5cm, auto]
-    \node [rectangle, draw=CrimsonRed, fill=CrimsonRed!10, rounded corners, minimum width=4.2cm, minimum height=0.9cm, align=center, font=\footnotesize] (p1) {\textbf{Kho Đồng đều Cơ sở}\\\textit{21 cặp đều lấy $M_{\text{pair}}=20$}\\\textit{Kho 333 SNPs $\to$ Thiếu vi sai ESN-YRI}};
-    \node [rectangle, draw=DarkGreen, fill=DarkGreen!15, rounded corners, minimum width=4.8cm, minimum height=0.9cm, align=center, font=\footnotesize, right=0.8cm of p1] (p2) {\textbf{Chiến lược Tăng Cường Mục Tiêu}\\\textit{Cặp thường: $M_{\text{base}} = 20 - 30$ SNPs}\\\textit{\textbf{5 Cặp khó: $M_{\text{hard}} = 60 - 90$ SNPs}}};
-    \node [rectangle, draw=NavyBlue, fill=NavyBlue!15, rounded corners, minimum width=3.8cm, minimum height=0.9cm, align=center, font=\footnotesize, right=0.8cm of p2] (p3) {\textbf{Mở rộng Panel NGS}\\\textit{Mined $k = 110 \to 200$ SNPs}\\\textit{Tương thích kít Targeted NGS}};
+    \node [rectangle, draw=CrimsonRed, fill=CrimsonRed!10, rounded corners, minimum width=4.2cm, minimum height=0.9cm, align=center, font=\footnotesize] (p1) {\textbf{Kho đồng đều cơ sở}\\\textit{21 cặp đều lấy $M_{\text{base}} \in [20, 50]$}\\\textit{Kho 332 -- 816 SNPs $\to$ Thiếu vi sai ESN-YRI}};
+    \node [rectangle, draw=DarkGreen, fill=DarkGreen!15, rounded corners, minimum width=4.8cm, minimum height=0.9cm, align=center, font=\footnotesize, right=0.8cm of p1] (p2) {\textbf{Chiến lược tăng cường mục tiêu}\\\textit{Cặp thường: $M_{\text{base}} \in [20, 30, 40, 50]$}\\\textit{\textbf{5 cặp khó: $M_{\text{hard}} = \lambda \times M_{\text{base}}$ ($\lambda \in [1, 2, 3, 4]$)}}};
+    \node [rectangle, draw=NavyBlue, fill=NavyBlue!15, rounded corners, minimum width=3.8cm, minimum height=0.9cm, align=center, font=\footnotesize, right=0.8cm of p2] (p3) {\textbf{Dải panel kiểm định}\\\textit{15 mức $k \in [20 \to 150]$ SNPs}\\\textit{Đạt chuẩn pháp y cho toàn bộ 7 quần thể}};
 
     \draw[->, ultra thick, >=stealth, CrimsonRed] (p1) -- (p2) node[midway, above, font=\scriptsize\bfseries] {Đột phá};
     \draw[->, ultra thick, >=stealth, DarkGreen] (p2) -- (p3) node[midway, above, font=\scriptsize\bfseries] {Mở rộng};
@@ -337,21 +344,21 @@ Phân tích $F_{ST}$ toàn hệ gen chỉ ra 5 cặp có ranh giới vô cùng m
 \vspace{0.15cm}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{block}{Cơ sở Khoa học của Hard-Pair Boosting}
+\begin{block}{Cơ sở khoa học của hard-pair boosting}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{3pt}
-    \item \textbf{Cấp bù thông tin bất đối xứng:} Thay vì phân bổ marker cào bằng, ta chủ động \textbf{nhân gấp 3--4.5 lần số lượng locus} cho 5 cặp đối kháng khó nhất ($M_{\text{hard}} = 60 - 90$).
-    \item \textbf{Giải quyết triệt để điểm mù di truyền:} Bổ sung trực tiếp các alen vi phân (fine-scale private alleles) đặc hiệu cho ranh giới Esan--Yoruba và Gambia--Mende vào kho ứng viên (Kho đạt 511 -- 761 SNPs).
+    \item \textbf{Cấp bù thông tin có trọng số:} Thay vì cào bằng, ta nhân hệ số $\lambda \in [1, 2, 3, 4]$ lần số lượng locus cho 5 cặp đối kháng khó nhất ($M_{\text{hard}} = \lambda \times M_{\text{base}}$).
+    \item \textbf{Khảo sát lưới thông số hệ thống:} Thử nghiệm toàn diện $M_{\text{base}} \in [20, 30, 40, 50]$ kết hợp $\lambda \in [1..4]$ tạo ra các kho ứng viên đa quy mô (326 đến 1.150 SNPs), cấp đủ locus vi sai cho ranh giới Esan--Yoruba và Gambia--Mende.
 \end{itemize}
 \end{block}
 \end{column}
 
 \begin{column}{0.48\textwidth}
-\begin{block}{Tính Khả thi Công nghệ của Mined $k \in [140, 200]$}
+\begin{block}{Tính khả thi công nghệ của panel $k \le 150$ SNPs}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{3pt}
     \item \textbf{Dung lượng giải trình tự thế hệ mới (NGS/MPS):} Các kít giám định pháp y thương mại hiện đại (ForenSeq DNA Signature Prep, Ion AmpliSeq HID) có khả năng khuếch đại đa mồi từ \textbf{150 đến 230 SNPs} trong một giếng phản ứng duy nhất.
-    \item \textbf{Hiệu quả chi phí:} Panel $140 - 200$ SNPs mang lại độ phân giải tối đa cho toàn bộ lục địa Châu Phi mà chi phí xét nghiệm không tăng đáng kể.
+    \item \textbf{Hiệu quả thực tế:} Panel $110 - 150$ SNPs giải quyết triệt để ranh giới 7 quần thể châu Phi mà vẫn nằm trọn trong giới hạn thiết kế multiplex PCR/NGS.
 \end{itemize}
 \end{block}
 \end{column}
@@ -361,25 +368,27 @@ Phân tích $F_{ST}$ toàn hệ gen chỉ ra 5 cặp có ranh giới vô cùng m
 % ------------------------------------------------------------------------------
 % SLIDE 8: KẾT QUẢ THỰC NGHIỆM CHIẾN LƯỢC TĂNG CƯỜNG AFR
 % ------------------------------------------------------------------------------
-\begin{frame}{7. Kết quả Thực nghiệm Chiến lược Tăng cường AFR: Bứt phá 91\% $\to$ 98.9\%}
+\begin{frame}{7. Kết quả thực nghiệm chiến lược tăng cường tại châu Phi (AFR)}
 \vspace{-0.25cm}
-\begin{block}{Bảng Hiệu năng \& Độ nhạy (Recall) Thực tế qua 864 Lượt chạy Stratified 5-Fold CV}
+\begin{block}{Bảng hiệu năng \& độ nhạy (Recall) của toàn bộ 7 quần thể con qua kiểm định 5-fold CV}
 \footnotesize
 \begin{center}
-\resizebox{0.96\linewidth}{!}{%
-\begin{tabular}{lcccccccc}
+\resizebox{0.98\linewidth}{!}{%
+\begin{tabular}{lcccccccccc}
 \toprule
-\textbf{Panel Mined $k$} & \textbf{Accuracy (\%)} & \textbf{Macro F1} & \textbf{Recall ESN} & \textbf{Recall YRI} & \textbf{Recall GWD} & \textbf{Recall MSL} & \textbf{Recall ACB} & \textbf{Recall ASW} \\
+\textbf{Panel Mined $k$} & \textbf{Chiến lược} & \textbf{Accuracy} & \textbf{Macro F1} & \textbf{Recall ESN} & \textbf{Recall YRI} & \textbf{Recall GWD} & \textbf{Recall MSL} & \textbf{Recall LWK} & \textbf{Recall ASW} & \textbf{Recall ACB} \\
 \midrule
-$k = 50$ SNPs & 73.46\% & 0.7250 & 73.6\% & 73.3\% & 81.3\% & 74.1\% & 61.1\% & 67.3\% \\
-$k = 75$ SNPs & 83.44\% & 0.8309 & 81.7\% & 84.3\% & 91.1\% & 83.5\% & 72.6\% & 76.4\% \\
-$k = 90$ SNPs & 87.27\% & 0.8697 & 86.8\% & 81.5\% & 93.8\% & 89.4\% & 85.3\% & 76.4\% \\
-\rowcolor{black!6} $k = 100$ SNPs (Kho thô) & 91.10\% & 0.9097 & 92.0\% & 89.0\% & 97.3\% & 90.6\% & 88.4\% & 81.8\% \\
+$k = 20$ SNPs & Đồng đều & 59.50\% & 0.5886 & 68.6\% & 68.4\% & 68.2\% & 55.3\% & 53.5\% & 58.2\% & 40.0\% \\
+$k = 50$ SNPs & Đồng đều & 78.99\% & 0.7891 & 78.9\% & 76.8\% & 81.5\% & 76.5\% & 87.6\% & 80.0\% & 71.6\% \\
+$k = 75$ SNPs & Đồng đều & 87.27\% & 0.8674 & 86.7\% & 88.0\% & 94.7\% & 83.5\% & 93.9\% & 76.4\% & 81.1\% \\
+$k = 90$ SNPs & Tăng cường & 91.26\% & 0.9091 & 94.9\% & 89.0\% & 96.4\% & 90.6\% & 94.9\% & 81.8\% & 86.3\% \\
+$k = 100$ SNPs & Đồng đều & 91.11\% & 0.9093 & 93.9\% & 88.9\% & 94.7\% & 91.8\% & 93.9\% & 87.3\% & 85.3\% \\
 \midrule
-\rowcolor{DarkGreen!8} \textbf{$k = 120$ SNPs (Boosted)} & \textbf{94.32\%} & \textbf{0.9411} & \textbf{93.0\%} & \textbf{94.5\%} & \textbf{100.0\%} & \textbf{94.1\%} & \textbf{90.5\%} & \textbf{85.5\%} \\
-\rowcolor{DarkGreen!15} \textbf{$k = 140$ SNPs (Boosted)} & \textbf{95.55\%} & \textbf{0.9523} & \textbf{96.0\%} & \textbf{98.1\%} & \textbf{99.1\%} & \textbf{95.3\%} & \textbf{90.5\%} & \textbf{85.5\%} \\
-\rowcolor{DarkGreen!20} \textbf{$k = 150$ SNPs (Boosted)} & \textbf{96.32\%} & \textbf{0.9605} & \textbf{96.0\%} & \textbf{98.1\%} & \textbf{99.1\%} & \textbf{96.5\%} & \textbf{93.7\%} & \textbf{87.3\%} \\
-\rowcolor{DarkGreen!30} \textbf{$k = 200$ SNPs (Boosted)} & \textcolor{DarkGreen}{\textbf{98.93\%}} & \textcolor{DarkGreen}{\textbf{0.9871}} & \textbf{99.0\%} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{96.5\%} & \textbf{100.0\%} & \textbf{94.5\%} \\
+\rowcolor{DarkGreen!8} \textbf{$k = 110$ SNPs} & Tăng cường & 93.10\% & 0.9269 & 95.9\% & 88.8\% & 96.5\% & 95.3\% & 96.9\% & 87.3\% & 88.4\% \\
+\rowcolor{DarkGreen!12} \textbf{$k = 120$ SNPs} & Tăng cường & 95.40\% & 0.9545 & 93.9\% & 97.3\% & 95.6\% & 92.9\% & 99.0\% & 98.2\% & 91.6\% \\
+\rowcolor{DarkGreen!16} \textbf{$k = 130$ SNPs} & Tăng cường & 96.63\% & 0.9655 & 96.9\% & 97.2\% & 97.4\% & 94.1\% & 100.0\% & 92.7\% & 95.8\% \\
+\rowcolor{DarkGreen!20} \textbf{$k = 140$ SNPs} & Tăng cường & 97.54\% & 0.9741 & 97.9\% & 99.0\% & 98.3\% & 97.6\% & 97.9\% & 94.5\% & 95.8\% \\
+\rowcolor{DarkGreen!25} \textbf{$k = 150$ SNPs} & Tăng cường & \textcolor{DarkGreen}{\textbf{97.85\%}} & \textcolor{DarkGreen}{\textbf{0.9783}} & \textbf{97.9\%} & \textbf{98.1\%} & \textbf{98.3\%} & \textbf{100.0\%} & \textbf{98.9\%} & \textbf{96.4\%} & \textbf{94.7\%} \\
 \bottomrule
 \end{tabular}%
 }
@@ -389,21 +398,75 @@ $k = 90$ SNPs & 87.27\% & 0.8697 & 86.8\% & 81.5\% & 93.8\% & 89.4\% & 85.3\% & 
 \vspace{-0.1cm}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{alertblock}{Hóa giải Hoàn toàn Ranh giới ESN vs YRI}
+\begin{alertblock}{Hóa giải triệt để ranh giới ESN vs YRI}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item Nhờ được bổ sung locus vi sai chuyên biệt, độ nhạy của \textbf{Esan tăng từ 73.6\% lên 96.0\% ($k=150$) và 99.0\% ($k=200$)}.
-    \item Độ nhạy của \textbf{Yoruba tăng từ 73.3\% lên 98.1\% ($k=150$) và 100.0\% ($k=200$)}.
+    \item Nhờ được bổ sung locus vi sai chuyên biệt, độ nhạy của \textbf{Esan và Yoruba tăng vọt từ 68\%--76\% ($k \le 50$) lên 97.9\% -- 98.1\% ($k=150$)}.
+    \item Cặp duyên hải Tây Phi \textbf{Gambia (GWD) và Mende (MSL)} đạt độ nhạy gần như tuyệt đối \textbf{98.3\% -- 100.0\%}.
 \end{itemize}
 \end{alertblock}
 \end{column}
 
 \begin{column}{0.48\textwidth}
-\begin{block}{Bước Nhảy vọt Hiệu năng Toàn diện}
+\begin{block}{Hiệu quả của chiến lược tăng cường theo panel $k$}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item Độ chính xác tổng thể tăng vọt từ \textbf{91.10\% lên 96.32\% ($k=150$) và đạt đỉnh 98.93\% ($k=200$)}.
-    \item Mô hình tuyến tính (\textbf{Logistic Regression $C=2.0$, Linear SVM}) vượt trội các mô hình phi tuyến (MLP đạt 93\%, HistGB đạt 91\%).
+    \item \textbf{Cơ chế thích ứng:} Với panel $k \le 100$, kho đồng đều ($M_{\text{base}}=30-40$) đã chạm ngưỡng pháp y (91.11\% -- 91.26\%); với panel mở rộng $k \in [110, 150]$ SNPs, chiến lược tăng cường mục tiêu cho 5 cặp khó giúp độ chính xác bứt phá lên đỉnh \textbf{97.85\%}.
+    \item \textbf{Khả năng giải quyết toàn diện:} Toàn bộ 7 quần thể con đều đạt độ nhạy trên 94.7\% -- 100.0\%, không có sự đánh đổi suy giảm giữa các phân nhóm.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: CÁC CHỈ THỊ SNP PHÂN HÓA HỮU ÍCH NHẤT BÓC TÁCH CÁC CẶP QUẦN THỂ CON
+% ------------------------------------------------------------------------------
+\begin{frame}{8. Các chỉ thị SNP phân hóa hữu ích nhất bóc tách các cặp quần thể con}
+\vspace{-0.2cm}
+\begin{center}
+\resizebox{0.95\textwidth}{!}{%
+\begin{tabular}{llcccl}
+\toprule
+\textbf{Siêu quần thể} & \textbf{Locus SNP} & \textbf{Nhiễm sắc thể} & \textbf{Vị trí (bp)} & \textbf{Max $F_{ST}$} & \textbf{Cặp quần thể phân biệt \& ý nghĩa sinh học} \\
+\midrule
+\rowcolor{DarkGreen!8} \textbf{AMR} (Châu Mỹ) & \texttt{rs488758} & Chr 8 & 41,607,715 & 0.3137 & PEL vs PUR (Tách người bản địa Peru khỏi quần thể lai Caribe) \\
+\rowcolor{DarkGreen!8} & \texttt{rs6420764} & Chr 6 & 138,374,999 & 0.2278 & CLM vs PEL (Phân tách dòng máu Colombia và Peru) \\
+\midrule
+\rowcolor{NavyBlue!8} \textbf{EAS} (Đông Á) & \texttt{rs4939526} & Chr 11 & 61,323,923 & 0.1167 & CHB vs JPT (Tách Hán Bắc Kinh khỏi Nhật Bản: $f_{\text{CHB}}=0.005$ vs $f_{\text{JPT}}=0.212$) \\
+\rowcolor{NavyBlue!8} & \texttt{rs9402549} & Chr 6 & 134,239,300 & 0.0987 & CDX vs CHB (Phân biệt nhóm Thái-Đới/Kinh với nhóm Hán phương Bắc) \\
+\midrule
+\rowcolor{AmberYellow!8} \textbf{SAS} (Nam Á) & \texttt{rs13001192} & Chr 2 & 188,530,745 & 0.1451 & GIH vs PJL (Phân biệt Gujarati Tây Ấn với Punjabi Bắc Ấn) \\
+\rowcolor{AmberYellow!8} & \texttt{rs1360573} & Chr 10 & 36,885,921 & 0.0742 & GIH vs STU (Tách quần thể Ấn-Âu với Dravidian Tamil Sri Lanka) \\
+\midrule
+\rowcolor{DeepCyan!8} \textbf{EUR} (Châu Âu) & \texttt{rs1033302} & Chr 2 & 105,093,698 & 0.1644 & FIN vs IBS (Tách biệt sâu sắc di truyền Phần Lan với Nam Âu Tây Ban Nha) \\
+\rowcolor{DeepCyan!8} & \texttt{rs55732330} & Chr 19 & 49,932,178 & 0.1079 & FIN vs TSI (Phân tách trục di truyền Bắc Âu -- Địa Trung Hải Ý) \\
+\midrule
+\rowcolor{CrimsonRed!8} \textbf{AFR} (Châu Phi) & \texttt{rs4559962} & Chr 17 & 7,594,710 & 0.1362 & GWD vs YRI (Phân tách Tây Phi Gambia với Nigeria) \\
+\rowcolor{CrimsonRed!8} & \texttt{rs2284843} & Chr 3 & 185,909,456 & 0.0955 & ESN vs YRI (Marker tăng cường giải quyết cặp chị em Nigeria khó nhất) \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+\vspace{-0.1cm}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Tuyển chọn tối ưu: Vì sao SVM-RFE thắng?}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Bản chất di truyền Tầng 2:} Biến thiên tần số alen giữa các quần thể con mang tính tích lũy cộng gộp liên tục (\textit{additive genetic drift}) trên không gian đa chiều.
+    \item \textbf{Cơ chế siêu phẳng đa biến:} SVM-RFE nắm bắt tương tác đồng thời giữa hàng chục locus và loại bỏ đệ quy các marker tương quan cao (LD), vượt trội thuật toán cây đơn lẻ.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Ý nghĩa sinh học \& tính khả thi ứng dụng}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Marker chuyên biệt từng cặp:} Mỗi locus đứng đầu giải quyết dứt điểm một ranh giới địa lý (ví dụ: \texttt{rs4939526} tách Hán vs Nhật, \texttt{rs9402549} tách Kinh vs Hán Bắc, \texttt{rs1033302} tách Phần Lan vs Nam Âu).
+    \item \textbf{Khả thi thiết kế kit thực địa:} Toàn bộ marker đã lọc sạch liên kết gen ($r^2 < 0.1$) và phân bố độc lập trên các nhiễm sắc thể, triệt tiêu hiện tượng mồi bắt cặp chéo khi khuếch đại đa mồi (multiplex PCR).
 \end{itemize}
 \end{block}
 \end{column}
@@ -413,19 +476,19 @@ $k = 90$ SNPs & 87.27\% & 0.8697 & 86.8\% & 81.5\% & 93.8\% & 89.4\% & 85.3\% & 
 % ------------------------------------------------------------------------------
 % SLIDE 9: BẢNG TỔNG HỢP BỘ MARKER TỐI ƯU & KHUYẾN NGHỊ THỰC HÀNH PHÁP Y
 % ------------------------------------------------------------------------------
-\begin{frame}{8. Bảng Tổng hợp Bộ Marker Tối ưu \& Khuyến nghị Thực hành Pháp y}
+\begin{frame}{9. Bảng tổng hợp bộ marker tối ưu \& khuyến nghị thực hành pháp y}
 \vspace{-0.2cm}
 \begin{center}
 \resizebox{0.95\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
-\textbf{Siêu Quần Thể} & \textbf{Quy mô Khuyến nghị} & \textbf{Acc Thực nghiệm} & \textbf{Locus Rank 1 Tiêu biểu} & \textbf{Cặp Phân Hóa Cực Đại} & \textbf{Tệp Lưu Trữ Cố định} \\
+\textbf{Siêu quần thể} & \textbf{Quy mô khuyến nghị} & \textbf{Độ chính xác thực nghiệm} & \textbf{Locus rank 1 tiêu biểu} & \textbf{Cặp phân hóa cực đại} & \textbf{Tệp lưu trữ cố định} \\
 \midrule
 \rowcolor{DarkGreen!8} \textbf{AMR} (Châu Mỹ) & \textbf{30 -- 50 SNPs} & 90.50\% -- 96.55\% & rs201761909 (Chr 19) & MXL vs PEL ($F_{ST}=0.0688$) & \texttt{tier2\_amr\_optimal\_panel\_snps.csv} \\
 \rowcolor{NavyBlue!8} \textbf{EAS} (Đông Á) & \textbf{70 -- 100 SNPs} & 91.87\% -- 96.82\% & rs4939526 (Chr 11) & CHB vs JPT ($F_{ST}=0.1167$) & \texttt{tier2\_eas\_optimal\_panel\_snps.csv} \\
 \rowcolor{AmberYellow!8} \textbf{SAS} (Nam Á) & \textbf{75 -- 100 SNPs} & 91.12\% -- 95.87\% & rs17485349 (Chr 10) & ITU vs STU ($F_{ST}=0.0199$) & \texttt{tier2\_sas\_optimal\_panel\_snps.csv} \\
 \rowcolor{DeepCyan!8} \textbf{EUR} (Châu Âu) & \textbf{80 -- 100 SNPs} & 91.44\% -- 93.64\% & rs75254238 (Chr 11) & FIN vs TSI ($F_{ST}=0.0725$) & \texttt{tier2\_eur\_optimal\_panel\_snps.csv} \\
-\rowcolor{CrimsonRed!8} \textbf{AFR} (Châu Phi) & \textbf{140 -- 150 SNPs} & \textbf{95.55\% -- 96.32\%} & rs17646556 (Chr 5) & ACB vs LWK ($F_{ST}=0.0633$) & \texttt{tier2\_afr\_optimal\_panel\_snps.csv} \\
+\rowcolor{CrimsonRed!8} \textbf{AFR} (Châu Phi) & \textbf{140 -- 150 SNPs} & \textbf{97.54\% -- 97.85\%} & rs17646556 (Chr 5) & ACB vs LWK ($F_{ST}=0.0633$) & \texttt{tier2\_afr\_optimal\_panel\_snps.csv} \\
 \midrule
 \rowcolor{black!5} \textbf{TOÀN CẦU (MASTER)} & \textbf{500 SNPs} & \multicolumn{4}{c}{\textbf{\texttt{results/tables/tier2\_all\_continents\_best\_snps\_top100.csv}} (Consolidated Master Table)} \\
 \bottomrule
@@ -436,17 +499,18 @@ $k = 90$ SNPs & 87.27\% & 0.8697 & 86.8\% & 81.5\% & 93.8\% & 89.4\% & 85.3\% & 
 \vspace{0.1cm}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{block}{Ý nghĩa Khoa học \& Khả năng Tái lặp}
+\begin{block}{Ý nghĩa khoa học \& khả năng tái lập}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
     \item \textbf{Cố định vĩnh viễn danh sách locus:} Toàn bộ marker đã có mã NCBI \texttt{rs...}, tọa độ gen, và tần số alen cụ thể; loại bỏ hoàn toàn hiện tượng lệch đặc trưng (feature leakage).
-    \item \textbf{Đạt chuẩn pháp y quốc tế ($\ge 90\%$):} Tất cả 5 lục địa đều vượt ngưỡng; riêng AMR đạt 99.7\% và AFR đạt 98.9\%.
+    \item \textbf{Đạt chuẩn pháp y quốc tế ($\ge 90\%$):} Cả 5 lục địa đều vượt ngưỡng; riêng AMR đạt 99.7\% ($k=100$) và AFR đạt 97.9\% ($k=150$).
+    \item \textbf{Định hướng phát triển tiếp theo:} Tích hợp Explainable AI (TreeSHAP) ở giai đoạn tiếp theo để xuất biểu đồ thác nước (Waterfall plots) giải trình mức độ đóng góp của từng marker cho từng ca giám định tại tòa án.
 \end{itemize}
 \end{block}
 \end{column}
 
 \begin{column}{0.48\textwidth}
-\begin{block}{Tối ưu Hóa Kinh phí & Khả thi Multiplex}
+\begin{block}{Tối ưu hóa kinh phí \& khả thi multiplex}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
     \item \textbf{Châu Mỹ:} Chỉ cần kít nhỏ 30 SNPs là đủ kết luận pháp y, tiết kiệm tối đa hóa chất phản ứng.
