@@ -80,7 +80,7 @@
 \begin{enumerate}\setlength{\itemsep}{2pt}
     \item \textbf{Bước 0 (Lọc sinh học khắt khe):} Lọc $MAF \ge 0.05$, Call rate $> 99\%$, $HWE > 10^{-5}$, cắt tỉa liên kết gen (LD pruning $r^2 < 0.1$, khoảng cách $> 500\text{ kb}$) $\to$ thu được \textbf{~60.000 -- 66.000 unlinked SNPs độc lập}.
     \item \textbf{Bước 1 (Lọc cặp thô $M_{\text{pair}}$):} Với mỗi cặp đối kháng song phương $\binom{K}{2}$, tính $F_{ST}$ toàn hệ gen và trích top $M_{\text{pair}}$ SNPs $\to$ Gom hợp thành \textbf{kho ứng viên (Candidate Pool)} theo dải đồng nhất $[20, 30, 40, 50]$.
-    \item \textbf{Bước 2 (Giảm chiều tinh tuyển):} Dùng 4 thuật toán chuẩn hóa đồng bộ với Tầng 1 (\textbf{SVM-RFE, L1-Lasso, mRMR, Rosenberg's $I_n$}) cắt giảm từ kho ứng viên xuống kích thước \textbf{Mined $k$} ($20 \to 100$ SNPs).
+    \item \textbf{Bước 2 (Giảm chiều tinh tuyển):} Dùng 4 thuật toán chuẩn hóa đồng bộ với Tầng 1 (\textbf{SVM-RFE, L1-Lasso, mRMR, Rosenberg's $I_n$}) cắt giảm từ kho ứng viên xuống kích thước \textbf{panel $k$} ($20 \to 100$ SNPs).
 \end{enumerate}
 \end{block}
 \end{column}
@@ -112,9 +112,9 @@
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 3: BẢNG SO SÁNH 4 THUẬT TOÁN FS THEO MINED K -- AMR & EUR
+% SLIDE 3: BẢNG SO SÁNH 4 THUẬT TOÁN FS THEO PANEL K -- AMR & EUR
 % ------------------------------------------------------------------------------
-\begin{frame}{2. Hiệu năng 4 thuật toán chọn lọc đặc trưng theo Mined $k$ (AMR \& EUR)}
+\begin{frame}{2. Hiệu năng 4 thuật toán chọn lọc đặc trưng theo panel $k$ (AMR \& EUR)}
 \vspace{-0.2cm}
 \centering\scriptsize{\textit{Kết quả trích xuất từ ma trận tích Descartes 3.200 lượt thực nghiệm ($M_{\text{pair}} \times \text{FS} \times k \times \text{Models} \times 5\text{-Fold}$)}}
 \vspace{0.05cm}
@@ -173,9 +173,9 @@ $k = 100$ & \textcolor{DeepCyan}{\textbf{92.84\%}} & 86.87\% & 79.92\% & 62.61\%
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 4: BẢNG SO SÁNH 4 THUẬT TOÁN FS THEO MINED K -- SAS & EAS
+% SLIDE 4: BẢNG SO SÁNH 4 THUẬT TOÁN FS THEO PANEL K -- SAS & EAS
 % ------------------------------------------------------------------------------
-\begin{frame}{3. Hiệu năng 4 thuật toán chọn lọc đặc trưng theo Mined $k$ (SAS \& EAS)}
+\begin{frame}{3. Hiệu năng 4 thuật toán chọn lọc đặc trưng theo panel $k$ (SAS \& EAS)}
 \vspace{-0.2cm}
 \centering\scriptsize{\textit{Kết quả trích xuất từ ma trận tích Descartes 3.200 lượt thực nghiệm ($M_{\text{pair}} \times \text{FS} \times k \times \text{Models} \times 5\text{-Fold}$)}}
 \vspace{0.05cm}
@@ -330,35 +330,25 @@ Phân tích $F_{ST}$ toàn hệ gen chỉ ra 5 cặp có ranh giới di truyền
 % SLIDE 7: CHIẾN LƯỢC TĂNG CƯỜNG CẶP KHÓ CHO CHÂU PHI
 % ------------------------------------------------------------------------------
 \begin{frame}{6. Chiến lược tăng cường cho cặp khó (Hard-pair boosting) tại châu Phi}
-\begin{center}
-\begin{tikzpicture}[node distance=0.5cm, auto]
-    \node [rectangle, draw=CrimsonRed, fill=CrimsonRed!10, rounded corners, minimum width=4.2cm, minimum height=0.9cm, align=center, font=\footnotesize] (p1) {\textbf{Kho đồng đều cơ sở}\\\textit{21 cặp đều lấy $M_{\text{base}} \in [20, 50]$}\\\textit{Kho 332 -- 816 SNPs $\to$ Thiếu vi sai ESN-YRI}};
-    \node [rectangle, draw=DarkGreen, fill=DarkGreen!15, rounded corners, minimum width=4.8cm, minimum height=0.9cm, align=center, font=\footnotesize, right=0.8cm of p1] (p2) {\textbf{Chiến lược tăng cường mục tiêu}\\\textit{Cặp thường: $M_{\text{base}} \in [20, 30, 40, 50]$}\\\textit{\textbf{5 cặp khó: $M_{\text{hard}} = \lambda \times M_{\text{base}}$ ($\lambda \in [1, 2, 3, 4]$)}}};
-    \node [rectangle, draw=NavyBlue, fill=NavyBlue!15, rounded corners, minimum width=3.8cm, minimum height=0.9cm, align=center, font=\footnotesize, right=0.8cm of p2] (p3) {\textbf{Dải panel kiểm định}\\\textit{15 mức $k \in [20 \to 150]$ SNPs}\\\textit{Đạt chuẩn pháp y cho toàn bộ 7 quần thể}};
-
-    \draw[->, ultra thick, >=stealth, CrimsonRed] (p1) -- (p2) node[midway, above, font=\scriptsize\bfseries] {Đột phá};
-    \draw[->, ultra thick, >=stealth, DarkGreen] (p2) -- (p3) node[midway, above, font=\scriptsize\bfseries] {Mở rộng};
-\end{tikzpicture}
-\end{center}
-
-\vspace{0.15cm}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{block}{Cơ sở khoa học của hard-pair boosting}
+\begin{block}{Quy trình 3 bước triển khai}
 \footnotesize
-\begin{itemize}\setlength{\itemsep}{3pt}
-    \item \textbf{Cấp bù thông tin có trọng số:} Thay vì cào bằng, ta nhân hệ số $\lambda \in [1, 2, 3, 4]$ lần số lượng locus cho 5 cặp đối kháng khó nhất ($M_{\text{hard}} = \lambda \times M_{\text{base}}$).
-    \item \textbf{Khảo sát lưới thông số hệ thống:} Thử nghiệm toàn diện $M_{\text{base}} \in [20, 30, 40, 50]$ kết hợp $\lambda \in [1..4]$ tạo ra các kho ứng viên đa quy mô (326 đến 1.150 SNPs), cấp đủ locus vi sai cho ranh giới Esan--Yoruba và Gambia--Mende.
+\begin{itemize}\setlength{\itemsep}{4pt}
+    \item \textbf{Bước 1 (Nhận diện cặp khó):} Tính $F_{ST}$ toàn hệ gen cho 21 cặp đối kháng; lọc ra 5 cặp có ranh giới mờ nhất ($F_{ST} < 0.005$: ESN--YRI, ACB--YRI, GWD--MSL, ACB--ESN, ACB--ASW).
+    \item \textbf{Bước 2 (Cấp bù ứng viên bất đối xứng):} Cặp thường lấy $M_{\text{base}}$ SNPs; 5 cặp khó được nhân hệ số $\lambda \in [1, 2, 3, 4] \implies M_{\text{hard}} = \lambda \times M_{\text{base}}$.
+    \item \textbf{Bước 3 (Tinh tuyển đa biến):} Gom hợp kho ứng viên và dùng SVM-RFE / L1-Lasso rút gọn xuống panel $k \in [20 \to 150]$ SNPs.
 \end{itemize}
 \end{block}
 \end{column}
 
-\begin{column}{0.48\textwidth}
-\begin{block}{Tính khả thi công nghệ của panel $k \le 150$ SNPs}
+\begin{column}{0.50\textwidth}
+\begin{block}{Lưới tham số hệ thống \& mục tiêu tối ưu}
 \footnotesize
-\begin{itemize}\setlength{\itemsep}{3pt}
-    \item \textbf{Dung lượng giải trình tự thế hệ mới (NGS/MPS):} Các kít giám định pháp y thương mại hiện đại (ForenSeq DNA Signature Prep, Ion AmpliSeq HID) có khả năng khuếch đại đa mồi từ \textbf{150 đến 230 SNPs} trong một giếng phản ứng duy nhất.
-    \item \textbf{Hiệu quả thực tế:} Panel $110 - 150$ SNPs giải quyết triệt để ranh giới 7 quần thể châu Phi mà vẫn nằm trọn trong giới hạn thiết kế multiplex PCR/NGS.
+\begin{itemize}\setlength{\itemsep}{4pt}
+    \item \textbf{Lưới thông số khảo sát:} Quét toàn diện tích Descartes $M_{\text{base}} \in [20, 30, 40, 50]$ và $\lambda \in [1..4]$, hình thành các kho ứng viên đa quy mô từ 326 đến 1.475 SNPs.
+    \item \textbf{Hóa giải ranh giới Esan vs Yoruba:} Cung cấp trực tiếp các alen vi phân đặc hiệu riêng cho các cặp chị em, xóa bỏ điểm mù phân loại của kho đồng đều ($M_{\text{base}}=20$).
+    \item \textbf{Hiệu quả cân bằng:} Nâng cao đột phá độ nhạy cho các cặp khó nhất mà không gây suy giảm độ chính xác của các quần thể còn lại.
 \end{itemize}
 \end{block}
 \end{column}
@@ -376,18 +366,15 @@ Phân tích $F_{ST}$ toàn hệ gen chỉ ra 5 cặp có ranh giới di truyền
 \resizebox{0.98\linewidth}{!}{%
 \begin{tabular}{lcccccccccc}
 \toprule
-\textbf{Panel Mined $k$} & \textbf{Chiến lược} & \textbf{Accuracy} & \textbf{Macro F1} & \textbf{Recall ESN} & \textbf{Recall YRI} & \textbf{Recall GWD} & \textbf{Recall MSL} & \textbf{Recall LWK} & \textbf{Recall ASW} & \textbf{Recall ACB} \\
+\textbf{Panel $k$} & \textbf{Chiến lược} & \textbf{Accuracy} & \textbf{Macro F1} & \textbf{Recall ESN} & \textbf{Recall YRI} & \textbf{Recall GWD} & \textbf{Recall MSL} & \textbf{Recall LWK} & \textbf{Recall ASW} & \textbf{Recall ACB} \\
 \midrule
 $k = 20$ SNPs & Đồng đều & 59.50\% & 0.5886 & 68.6\% & 68.4\% & 68.2\% & 55.3\% & 53.5\% & 58.2\% & 40.0\% \\
 $k = 50$ SNPs & Đồng đều & 78.99\% & 0.7891 & 78.9\% & 76.8\% & 81.5\% & 76.5\% & 87.6\% & 80.0\% & 71.6\% \\
 $k = 75$ SNPs & Đồng đều & 87.27\% & 0.8674 & 86.7\% & 88.0\% & 94.7\% & 83.5\% & 93.9\% & 76.4\% & 81.1\% \\
-$k = 90$ SNPs & Tăng cường & 91.26\% & 0.9091 & 94.9\% & 89.0\% & 96.4\% & 90.6\% & 94.9\% & 81.8\% & 86.3\% \\
 $k = 100$ SNPs & Đồng đều & 91.11\% & 0.9093 & 93.9\% & 88.9\% & 94.7\% & 91.8\% & 93.9\% & 87.3\% & 85.3\% \\
 \midrule
-\rowcolor{DarkGreen!8} \textbf{$k = 110$ SNPs} & Tăng cường & 93.10\% & 0.9269 & 95.9\% & 88.8\% & 96.5\% & 95.3\% & 96.9\% & 87.3\% & 88.4\% \\
-\rowcolor{DarkGreen!12} \textbf{$k = 120$ SNPs} & Tăng cường & 95.40\% & 0.9545 & 93.9\% & 97.3\% & 95.6\% & 92.9\% & 99.0\% & 98.2\% & 91.6\% \\
-\rowcolor{DarkGreen!16} \textbf{$k = 130$ SNPs} & Tăng cường & 96.63\% & 0.9655 & 96.9\% & 97.2\% & 97.4\% & 94.1\% & 100.0\% & 92.7\% & 95.8\% \\
-\rowcolor{DarkGreen!20} \textbf{$k = 140$ SNPs} & Tăng cường & 97.54\% & 0.9741 & 97.9\% & 99.0\% & 98.3\% & 97.6\% & 97.9\% & 94.5\% & 95.8\% \\
+\rowcolor{DarkGreen!10} \textbf{$k = 120$ SNPs} & Tăng cường & 95.40\% & 0.9545 & 93.9\% & 97.3\% & 95.6\% & 92.9\% & 99.0\% & 98.2\% & 91.6\% \\
+\rowcolor{DarkGreen!18} \textbf{$k = 140$ SNPs} & Tăng cường & 97.54\% & 0.9741 & 97.9\% & 99.0\% & 98.3\% & 97.6\% & 97.9\% & 94.5\% & 95.8\% \\
 \rowcolor{DarkGreen!25} \textbf{$k = 150$ SNPs} & Tăng cường & \textcolor{DarkGreen}{\textbf{97.85\%}} & \textcolor{DarkGreen}{\textbf{0.9783}} & \textbf{97.9\%} & \textbf{98.1\%} & \textbf{98.3\%} & \textbf{100.0\%} & \textbf{98.9\%} & \textbf{96.4\%} & \textbf{94.7\%} \\
 \bottomrule
 \end{tabular}%
@@ -401,18 +388,18 @@ $k = 100$ SNPs & Đồng đều & 91.11\% & 0.9093 & 93.9\% & 88.9\% & 94.7\% & 
 \begin{alertblock}{Hóa giải triệt để ranh giới ESN vs YRI}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item Nhờ được bổ sung locus vi sai chuyên biệt, độ nhạy của \textbf{Esan và Yoruba tăng vọt từ 68\%--76\% ($k \le 50$) lên 97.9\% -- 98.1\% ($k=150$)}.
-    \item Cặp duyên hải Tây Phi \textbf{Gambia (GWD) và Mende (MSL)} đạt độ nhạy gần như tuyệt đối \textbf{98.3\% -- 100.0\%}.
+    \item Độ nhạy của \textbf{Esan và Yoruba tăng vọt từ ~68\% ($k=20$) lên 97.9\% -- 98.1\% ($k=150$)}.
+    \item Ranh giới duyên hải Tây Phi \textbf{GWD và MSL} đạt độ nhạy gần như tuyệt đối \textbf{98.3\% -- 100\%}.
 \end{itemize}
 \end{alertblock}
 \end{column}
 
 \begin{column}{0.48\textwidth}
-\begin{block}{Hiệu quả của chiến lược tăng cường theo panel $k$}
+\begin{block}{Cân bằng toàn diện trên cả 7 quần thể}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item \textbf{Cơ chế thích ứng:} Với panel $k \le 100$, kho đồng đều ($M_{\text{base}}=30-40$) đã chạm ngưỡng pháp y (91.11\% -- 91.26\%); với panel mở rộng $k \in [110, 150]$ SNPs, chiến lược tăng cường mục tiêu cho 5 cặp khó giúp độ chính xác bứt phá lên đỉnh \textbf{97.85\%}.
-    \item \textbf{Khả năng giải quyết toàn diện:} Toàn bộ 7 quần thể con đều đạt độ nhạy trên 94.7\% -- 100.0\%, không có sự đánh đổi suy giảm giữa các phân nhóm.
+    \item Tại $k=150$, toàn bộ 7 quần thể con đều đạt Recall \textbf{trên 94.7\% -- 100.0\%}.
+    \item Cấp bù cho 5 cặp khó không gây suy giảm hay đánh đổi độ chính xác ở bất kỳ phân nhóm nào.
 \end{itemize}
 \end{block}
 \end{column}
@@ -449,28 +436,11 @@ $k = 100$ SNPs & Đồng đều & 91.11\% & 0.9093 & 93.9\% & 88.9\% & 94.7\% & 
 }
 \end{center}
 
-\vspace{-0.1cm}
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-\begin{block}{Tuyển chọn tối ưu: Vì sao SVM-RFE thắng?}
+\vspace{0.25cm}
+\begin{center}
 \footnotesize
-\begin{itemize}\setlength{\itemsep}{2pt}
-    \item \textbf{Bản chất di truyền Tầng 2:} Biến thiên tần số alen giữa các quần thể con mang tính tích lũy cộng gộp liên tục (\textit{additive genetic drift}) trên không gian đa chiều.
-    \item \textbf{Cơ chế siêu phẳng đa biến:} SVM-RFE nắm bắt tương tác đồng thời giữa hàng chục locus trên không gian đa chiều, áp đảo các phương pháp lọc thống kê (mRMR, $I_n$) do tối ưu hóa trực tiếp hàm mất mát phân loại.
-\end{itemize}
-\end{block}
-\end{column}
-
-\begin{column}{0.48\textwidth}
-\begin{block}{Ý nghĩa sinh học \& tính khả thi ứng dụng}
-\footnotesize
-\begin{itemize}\setlength{\itemsep}{2pt}
-    \item \textbf{Marker chuyên biệt từng cặp:} Mỗi locus đứng đầu giải quyết dứt điểm một ranh giới địa lý (ví dụ: \texttt{rs4939526} tách Hán vs Nhật, \texttt{rs9402549} tách Kinh vs Hán Bắc, \texttt{rs1033302} tách Phần Lan vs Nam Âu).
-    \item \textbf{Khả thi thiết kế kit thực địa:} Toàn bộ marker đã lọc sạch liên kết gen ($r^2 < 0.1$) và phân bố độc lập trên các nhiễm sắc thể, triệt tiêu hiện tượng mồi bắt cặp chéo khi khuếch đại đa mồi (multiplex PCR).
-\end{itemize}
-\end{block}
-\end{column}
-\end{columns}
+\textit{Toàn bộ marker đã lọc sạch liên kết gen ($r^2 < 0.1$, khoảng cách $> 500\text{ kb}$) và phân bố độc lập trên các nhiễm sắc thể, sẵn sàng cho thiết kế đa mồi multiplex PCR / NGS.}
+\end{center}
 \end{frame}
 
 % ------------------------------------------------------------------------------
