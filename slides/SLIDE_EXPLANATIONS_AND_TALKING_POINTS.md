@@ -139,7 +139,7 @@ for p1, p2 in pairs:
   * EUR: 80 -- 100 SNPs (91.44% -- 93.64%)
   * AFR: 140 -- 150 SNPs (97.54% -- 97.85%)
   * Master Panel: 500 SNPs độc lập toàn cầu.
-* **Định hướng nghiên cứu tiếp theo (ngắn gọn, trực quan):**
-  * Tích hợp TreeSHAP để giải thích đóng góp của từng marker trên từng ca xét nghiệm.
-  * Đánh giá độ ổn định trên mẫu ADN hiện trường bị phân mảnh hoặc hàm lượng thấp.
-  * Mở rộng kiểm chứng trên các tập dữ liệu khác (như quần thể người Việt Nam).
+* **Định hướng: Tích hợp Explainable AI (TreeSHAP):**
+  * *Vị trí trong quy trình:* Đặt ở bước giải trình hậu phân loại (post-hoc interpretation layer), ngay sau khi mô hình Tầng 2 dự đoán xong nhãn quần thể. Không làm thay đổi mô hình phân loại đã huấn luyện.
+  * *Giải trình từng mẫu (Waterfall plot):* Đo lường định lượng giá trị SHAP của từng alen, giải thích rõ locus nào kéo xác suất về phía phân quần thể dự đoán.
+  * *Tầm quan trọng toàn cục (Beeswarm plot):* Xếp hạng mức độ đóng góp của từng marker trên toàn bộ quần thể, giúp minh bạch hóa cơ chế ra quyết định của mô hình.

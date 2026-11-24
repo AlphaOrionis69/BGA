@@ -426,12 +426,12 @@ Siêu quần thể & Quy mô khuyến nghị & Độ chính xác thực nghiệm
 \end{column}
 
 \begin{column}{0.48\textwidth}
-\begin{block}{Định hướng nghiên cứu tiếp theo}
+\begin{block}{Định hướng: Tích hợp Explainable AI (TreeSHAP)}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item \textbf{Giải thích mô hình (XAI -- TreeSHAP):} Đo lường mức độ đóng góp của từng marker cho từng ca xét nghiệm, giúp kết luận minh bạch.
-    \item \textbf{Thử nghiệm mẫu thực tế:} Đánh giá độ ổn định của panel trên các mẫu ADN bị phân mảnh hoặc hàm lượng thấp.
-    \item \textbf{Mở rộng dữ liệu:} Kiểm tra và tinh chỉnh mô hình trên các tập dữ liệu khác (như quần thể người Việt Nam).
+    \item \textbf{Vị trí trong quy trình:} Đặt ở bước giải trình hậu phân loại (post-hoc interpretation layer), ngay sau khi mô hình Tầng 2 dự đoán xong nhãn quần thể.
+    \item \textbf{Giải trình từng mẫu (Waterfall plot):} Định lượng mức độ đóng góp (SHAP value) của từng alen vào kết quả phân loại của cá thể.
+    \item \textbf{Tầm quan trọng toàn cục (Beeswarm plot):} Xác định các marker có tầm ảnh hưởng lớn nhất trên toàn bộ tập dữ liệu, minh bạch hóa mô hình.
 \end{itemize}
 \end{block}
 \end{column}
