@@ -143,3 +143,4 @@ for p1, p2 in pairs:
   * *Vị trí trong quy trình:* Đặt ở bước giải trình hậu phân loại (post-hoc interpretation layer), ngay sau khi mô hình Tầng 2 dự đoán xong nhãn quần thể. Không làm thay đổi mô hình phân loại đã huấn luyện.
   * *Giải trình từng mẫu (Waterfall plot):* Đo lường định lượng giá trị SHAP của từng alen, giải thích rõ locus nào kéo xác suất về phía phân quần thể dự đoán.
   * *Tầm quan trọng toàn cục (Beeswarm plot):* Xếp hạng mức độ đóng góp của từng marker trên toàn bộ quần thể, giúp minh bạch hóa cơ chế ra quyết định của mô hình.
+  * *Tài liệu tra cứu chuyên sâu & Hình ảnh trực quan:* Xem chi tiết tại [EXPLAINABLE_AI_TREESHAP_GUIDE.md](file:///home/geuse/Documents/BGA/slides/EXPLAINABLE_AI_TREESHAP_GUIDE.md).
