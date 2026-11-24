@@ -80,7 +80,7 @@
 Áp dụng đồng nhất cho cả 5 siêu quần thể:
 \begin{enumerate}\setlength{\itemsep}{3pt}
     \item \textbf{Bước 1 (Lọc dữ liệu sinh học):} Lọc $MAF \ge 0.05$, Call rate $> 99\%$, $HWE > 10^{-5}$, cắt tỉa liên kết gen (LD pruning $r^2 < 0.1$, khoảng cách $> 500\text{ kb}$) $\to$ thu được ~60.000 -- 66.000 SNPs độc lập.
-    \item \textbf{Bước 2 (Lọc cặp thô $M_{\text{pair}}$):} Với mỗi cặp đối kháng song phương $\binom{K}{2}$, tính $F_{ST}$ toàn hệ gen và trích top $M_{\text{pair}}$ SNPs $\to$ gom thành kho ứng viên theo dải $[20, 30, 40, 50]$.
+    \item \textbf{Bước 2 (Lọc cặp thô $M_{\text{pair}}$):} Với mỗi cặp đối kháng song phương $\binom{K}{2}$, tính chỉ số phân hóa từng locus $F_{ST}^{\text{locus}}$ và trích top $M_{\text{pair}}$ SNPs có $F_{ST}^{\text{locus}}$ cao nhất $\to$ gom thành kho ứng viên theo dải $[20, 30, 40, 50]$.
     \item \textbf{Bước 3 (Chọn lọc đặc trưng):} Dùng 4 thuật toán chuẩn hóa (SVM-RFE, L1-Lasso, mRMR, Rosenberg's $I_n$) giảm chiều từ kho ứng viên xuống kích thước panel $k$ ($20 \to 100$ SNPs).
 \end{enumerate}
 \end{block}
@@ -243,7 +243,7 @@ $$\mathbf{AMR \, (k^*=30) \;<\; EAS \, (k^*=70) \;<\; SAS \, (k^*=75) \;<\; EUR 
 \begin{block}{Nhóm phân hóa nhanh: Châu Mỹ, Đông Á \& Nam Á ($k^* = 30 - 75$ SNPs)}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{3pt}
-    \item \textbf{Châu Mỹ (AMR -- $k^* = 30$ SNPs):} Cần ít marker nhất nhờ cấu trúc pha trộn 3 dòng tổ tiên (bản địa, châu Âu, châu Phi) diễn ra trong 500 năm qua, tạo ra độ lệch tần số alen ($F_{ST}$) lớn giữa các nhóm con (PEL vs PUR $F_{ST} = 0.3137$).
+    \item \textbf{Châu Mỹ (AMR -- $k^* = 30$ SNPs):} Cần ít marker nhất nhờ cấu trúc pha trộn 3 dòng tổ tiên (bản địa, châu Âu, châu Phi) diễn ra trong 500 năm qua, tạo ra độ lệch tần số alen lớn giữa các nhóm con (với $F_{ST}^{\text{locus}}$ đạt tới 0.3137 tại locus phân biệt PEL vs PUR).
     \item \textbf{Đông Á (EAS -- $k^* = 70$ SNPs):} Phân hóa rõ theo các dòng ngữ hệ và địa lý (Hán Bắc CHB vs Hán Nam CDX/CHS, Nhật Bản JPT và Kinh Việt Nam KHV).
     \item \textbf{Nam Á (SAS -- $k^* = 75$ SNPs):} Phân biệt rõ giữa trục Ấn-Âu phía Bắc (GIH, PJL) và Dravidian phía Nam / Sri Lanka (ITU, STU). Cả EAS và SAS đều phù hợp với kit PCR/CE thông dụng.
 \end{itemize}
@@ -253,37 +253,36 @@ $$\mathbf{AMR \, (k^*=30) \;<\; EAS \, (k^*=70) \;<\; SAS \, (k^*=75) \;<\; EUR 
 \begin{block}{Nhóm phân hóa phức tạp: Châu Âu \& Châu Phi ($k^* = 80 - 90$ SNPs)}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{3pt}
-    \item \textbf{Châu Âu (EUR -- $k^* = 80$ SNPs):} Cần nhiều marker hơn do dòng gen luân chuyển tự do lâu đời giữa các nước Tây Bắc Âu (CEU, GBR) và Nam Âu (TSI, IBS) khiến độ sai biệt $F_{ST}$ nhỏ ($F_{ST} < 0.01$). Riêng Phần Lan (FIN) tách biệt sớm do hiệu ứng thắt cổ chai di truyền.
-    \item \textbf{Châu Phi (AFR -- $k^* = 90 - 100$ SNPs):} Độ đa dạng alen cao nhất thế giới và khối liên kết gen ngắn. 7 quần thể tạo ra 21 cặp đối kháng; trong đó cặp ESN và YRI có sai biệt $F_{ST} = 0.0028$ rất nhỏ, đòi hỏi chiến lược tăng cường cặp khó.
+    \item \textbf{Châu Âu (EUR -- $k^* = 80$ SNPs):} Cần nhiều marker hơn do dòng gen luân chuyển tự do lâu đời giữa các nước Tây Bắc Âu (CEU, GBR) và Nam Âu (TSI, IBS) khiến độ sai biệt $\bar{F}_{ST}^{\text{genome}}$ nhỏ ($\bar{F}_{ST}^{\text{genome}} < 0.01$). Riêng Phần Lan (FIN) tách biệt sớm do hiệu ứng thắt cổ chai di truyền.
+    \item \textbf{Châu Phi (AFR -- $k^* = 90 - 100$ SNPs):} Độ đa dạng alen cao nhất thế giới và khối liên kết gen ngắn. 7 quần thể tạo ra 21 cặp đối kháng; trong đó cặp ESN và YRI có sai biệt $\bar{F}_{ST}^{\text{genome}} = 0.0028$ rất nhỏ, đòi hỏi chiến lược tăng cường cặp khó.
 \end{itemize}
 \end{block}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 6: THÁCH THỨC ĐẶC THÙ TẠI CHÂU PHI (AFR) - BOX STACK
+% SLIDE 6: THÁCH THỨC DI TRUYỀN HỌC ĐẶC THÙ TẠI CHÂU PHI (AFR) - BOX STACK
 % ------------------------------------------------------------------------------
 \begin{frame}{5. Thách thức di truyền học đặc thù tại châu Phi (AFR)}
 \vspace{-0.15cm}
 \begin{block}{Đặc điểm cấu trúc di truyền quần thể châu Phi}
 \footnotesize
-\begin{itemize}\setlength{\itemsep}{2pt}
-    \item Độ đa dạng alen cao nhất và khối liên kết gen (LD blocks) ngắn nhất thế giới.
-    \item 7 quần thể con tạo ra $\binom{7}{2} = \mathbf{21\text{ cặp đối kháng song phương}}$:
-      Tây Phi (YRI, ESN, GWD, MSL), Đông Phi (LWK), Hải ngoại (ASW, ACB).
-    \item \textbf{Hạn chế của kho đồng đều ($M_{\text{base}}=20$):} Marker toàn cục bị chi phối bởi các cặp có $F_{ST}$ lớn (như LWK với $F_{ST} > 0.015$), khiến cặp láng giềng cận kề ESN--YRI chỉ đạt Recall ~73\% ở $k=50$ SNPs.
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Đa dạng di truyền cao nhất toàn cầu:} Là cái nôi của loài người hiện đại (\textit{Homo sapiens}), thời gian tích lũy đột biến lâu nhất, khối mất cân bằng liên kết (LD blocks) ngắn nhất.
+    \item \textbf{Không gian 21 cặp đối kháng:} Gồm 7 phân quần thể (ESN, YRI, GWD, MSL, LWK, ASW, ACB) tạo thành 21 cặp phân loại song phương.
+    \item \textbf{Hạn chế của kho đồng đều ($M_{\text{base}}=20$):} Marker toàn cục bị chi phối bởi các cặp có $\bar{F}_{ST}^{\text{genome}}$ lớn (như LWK với $\bar{F}_{ST}^{\text{genome}} > 0.015$), khiến cặp láng giềng cận kề ESN--YRI chỉ đạt Recall ~73\% ở $k=50$ SNPs.
 \end{itemize}
 \end{block}
 
 \vspace{0.1cm}
-\begin{block}{5 cặp đối kháng khó nhất ($F_{ST} < 0.005$)}
+\begin{block}{5 cặp đối kháng khó nhất ($\bar{F}_{ST}^{\text{genome}} < 0.005$)}
 \footnotesize
 \begin{center}
 \resizebox{0.95\linewidth}{!}{%
 \begin{tabular}{lccl}
 \toprule
-Cặp đối kháng & $\bar{F}_{ST}$ toàn hệ gen & Top 50 $F_{ST}$ & Đặc điểm di truyền \\
+Cặp đối kháng & $\bar{F}_{ST}^{\text{genome}}$ (toàn hệ gen) & $\bar{F}_{ST}^{\text{top50}}$ (Top 50 SNPs) & Đặc điểm di truyền \\
 \midrule
-\rowcolor{CrimsonRed!15} \textbf{ESN vs YRI} & \textbf{0.00280} & 0.0572 & Cận kề Nam Nigeria, cùng ngữ hệ Niger-Congo, $F_{ST}$ thấp nhất toàn cầu \\
+\rowcolor{CrimsonRed!15} \textbf{ESN vs YRI} & \textbf{0.00280} & 0.0572 & Cận kề Nam Nigeria, cùng ngữ hệ Niger-Congo, $\bar{F}_{ST}^{\text{genome}}$ thấp nhất toàn cầu \\
 \rowcolor{CrimsonRed!10} \textbf{ACB vs YRI} & \textbf{0.00385} & 0.0564 & Nguồn gốc tổ tiên nô lệ Bight of Benin (quê hương người Yoruba) \\
 \rowcolor{CrimsonRed!10} \textbf{GWD vs MSL} & \textbf{0.00439} & 0.0618 & Cùng dải duyên hải Tây Phi (Gambia \& Sierra Leone) \\
 \rowcolor{CrimsonRed!10} \textbf{ACB vs ESN} & \textbf{0.00439} & 0.0633 & Giao thoa dòng gen nô lệ Tây Phi và người Esan Nigeria \\
@@ -292,6 +291,8 @@ Cặp đối kháng & $\bar{F}_{ST}$ toàn hệ gen & Top 50 $F_{ST}$ & Đặc �
 \end{tabular}%
 }
 \end{center}
+\vspace{-0.1cm}
+\scriptsize{\textit{Ghi chú: $\bar{F}_{ST}^{\text{genome}}$ là trung bình toàn hệ gen đo mức độ sai biệt tổng thể; $\bar{F}_{ST}^{\text{top50}}$ là trung bình của 50 marker có $F_{ST}^{\text{locus}}$ cao nhất của cặp đó.}}
 \end{block}
 \end{frame}
 
@@ -303,7 +304,7 @@ Cặp đối kháng & $\bar{F}_{ST}$ toàn hệ gen & Top 50 $F_{ST}$ & Đặc �
 \begin{block}{Quy trình 3 bước thực hiện}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{3pt}
-    \item \textbf{Bước 1 (Xác định cặp khó qua $F_{ST}$):} Phân tích $F_{ST}$ toàn hệ gen cho 21 cặp đối kháng; chọn ra 5 cặp có ranh giới mờ nhất ($F_{ST} < 0.005$, thấp nhất là ESN vs YRI với $F_{ST} = 0.0028$).
+    \item \textbf{Bước 1 (Xác định cặp khó qua $\bar{F}_{ST}^{\text{genome}}$):} Phân tích $\bar{F}_{ST}^{\text{genome}}$ toàn hệ gen cho 21 cặp đối kháng; chọn ra 5 cặp có ranh giới mờ nhất ($\bar{F}_{ST}^{\text{genome}} < 0.005$, thấp nhất là ESN vs YRI với $\bar{F}_{ST}^{\text{genome}} = 0.0028$).
     \item \textbf{Bước 2 (Cấp bù marker bất đối xứng):} 16 cặp thường lấy $M_{\text{base}}$ SNPs; 5 cặp khó được nhân hệ số tăng cường $\lambda \in [1, 2, 3, 4] \implies M_{\text{hard}} = \lambda \times M_{\text{base}}$.
     \item \textbf{Bước 3 (Chọn lọc đặc trưng với SVM-RFE):} Gom hợp kho ứng viên đa quy mô và dùng SVM-RFE chọn ra panel mục tiêu $k \in [20 \to 150]$ SNPs.
 \end{itemize}
@@ -314,7 +315,7 @@ Cặp đối kháng & $\bar{F}_{ST}$ toàn hệ gen & Top 50 $F_{ST}$ & Đặc �
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{3pt}
     \item \textbf{Khảo sát tham số toàn diện:} Quét toàn bộ tích Descartes $M_{\text{base}} \in [20, 30, 40, 50]$ và $\lambda \in [1..4]$, hình thành các kho ứng viên từ 326 đến 1.475 SNPs.
-    \item \textbf{Tách biệt cặp ESN vs YRI ($F_{ST}=0.0028$):} Bổ sung các marker riêng cho cặp có độ tương đồng di truyền cao nhất, khắc phục hạn chế của kho đồng đều ($M_{\text{base}}=20$).
+    \item \textbf{Tách biệt cặp ESN vs YRI ($\bar{F}_{ST}^{\text{genome}}=0.0028$):} Bổ sung các marker riêng cho cặp có độ tương đồng di truyền cao nhất, khắc phục hạn chế của kho đồng đều ($M_{\text{base}}=20$).
     \item \textbf{Duy trì hiệu năng cân bằng:} Tăng độ nhạy cho các cặp khó mà không làm giảm độ chính xác của các quần thể còn lại.
 \end{itemize}
 \end{block}
@@ -365,7 +366,7 @@ Panel $k$ & Chiến lược & Accuracy & Macro F1 & ESN & YRI & GWD & MSL & LWK 
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{3pt}
     \item \textbf{Độ chính xác cao hơn ở cùng kích thước panel $k$:} Ngay cả khi so sánh với cấu hình đồng đều tốt nhất, tăng cường vẫn đạt độ chính xác cao hơn từ +0.15\% đến +1.22\%, đạt đỉnh \textbf{97.85\%} tại $k=150$ (Macro F1 = \textbf{0.9783}).
-    \item \textbf{Cải thiện độ nhạy cho cặp ESN vs YRI ($F_{ST}=0.0028$):} Tại $k=100$, độ nhạy của ESN đạt 97.0\% (so với 92.9\% của đồng đều tốt nhất $M_b=50$); tại $k=150$, cả ESN và YRI đều đạt trên 97.9\% -- 98.1\%.
+    \item \textbf{Cải thiện độ nhạy cho cặp ESN vs YRI ($\bar{F}_{ST}^{\text{genome}}=0.0028$):} Tại $k=100$, độ nhạy của ESN đạt 97.0\% (so với 92.9\% của đồng đều tốt nhất $M_b=50$); tại $k=150$, cả ESN và YRI đều đạt trên 97.9\% -- 98.1\%.
     \item \textbf{Nhóm duyên hải Tây Phi GWD và MSL:} Đạt độ nhạy cao (MSL đạt 100.0\%, GWD đạt 98.3\%).
 \end{itemize}
 \end{alertblock}
@@ -389,7 +390,7 @@ Panel $k$ & Chiến lược & Accuracy & Macro F1 & ESN & YRI & GWD & MSL & LWK 
 \resizebox{0.95\textwidth}{!}{%
 \begin{tabular}{llcccl}
 \toprule
-Siêu quần thể & Locus SNP & Nhiễm sắc thể & Vị trí (bp) & Max $F_{ST}$ & Cặp quần thể phân biệt \& ý nghĩa sinh học \\
+Siêu quần thể & Locus SNP & Nhiễm sắc thể & Vị trí (bp) & Max $F_{ST}^{\text{locus}}$ & Cặp quần thể phân biệt \& ý nghĩa sinh học \\
 \midrule
 \rowcolor{DarkGreen!8} AMR (Châu Mỹ) & \texttt{rs488758} & Chr 8 & 41,607,715 & 0.3137 & PEL vs PUR (Tách người bản địa Peru khỏi quần thể lai Caribe) \\
 \rowcolor{DarkGreen!8} & \texttt{rs6420764} & Chr 6 & 138,374,999 & 0.2278 & CLM vs PEL (Phân tách dòng máu Colombia và Peru) \\
@@ -420,19 +421,19 @@ Siêu quần thể & Locus SNP & Nhiễm sắc thể & Vị trí (bp) & Max $F_{
 % ------------------------------------------------------------------------------
 % SLIDE 11: BẢNG TỔNG HỢP BỘ MARKER TỐI ƯU & KHUYẾN NGHỊ THỰC HÀNH PHÁP Y
 % ------------------------------------------------------------------------------
-\begin{frame}{10. Khuyến nghị thực hành \& định hướng tiếp theo}
+\begin{frame}{10. Khuyến nghị thực hành \& quy mô panel tối ưu cho từng đại lục}
 \vspace{-0.2cm}
 \begin{center}
 \resizebox{0.95\textwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-Siêu quần thể & Quy mô khuyến nghị & Độ chính xác thực nghiệm & Locus rank 1 tiêu biểu & Cặp phân hóa lớn nhất \\
+Siêu quần thể & Quy mô khuyến nghị & Độ chính xác thực nghiệm & Locus rank 1 tiêu biểu & Cặp phân hóa lớn nhất ($\bar{F}_{ST}^{\text{genome}}$) \\
 \midrule
-\rowcolor{DarkGreen!8} AMR (Châu Mỹ) & 30 -- 50 SNPs & 90.50\% -- 96.55\% & rs201761909 (Chr 19) & MXL vs PEL ($F_{ST}=0.0688$) \\
-\rowcolor{NavyBlue!8} EAS (Đông Á) & 70 -- 100 SNPs & 91.87\% -- 96.82\% & rs4939526 (Chr 11) & CHB vs JPT ($F_{ST}=0.1167$) \\
-\rowcolor{AmberYellow!8} SAS (Nam Á) & 75 -- 100 SNPs & 91.12\% -- 95.87\% & rs17485349 (Chr 10) & ITU vs STU ($F_{ST}=0.0199$) \\
-\rowcolor{DeepCyan!8} EUR (Châu Âu) & 80 -- 100 SNPs & 91.44\% -- 93.64\% & rs75254238 (Chr 11) & FIN vs TSI ($F_{ST}=0.0725$) \\
-\rowcolor{CrimsonRed!8} AFR (Châu Phi) & 140 -- 150 SNPs & 97.54\% -- 97.85\% & rs17646556 (Chr 5) & ACB vs LWK ($F_{ST}=0.0633$) \\
+\rowcolor{DarkGreen!8} AMR (Châu Mỹ) & 30 -- 50 SNPs & 90.50\% -- 96.55\% & rs201761909 (Chr 19) & MXL vs PEL ($\bar{F}_{ST}=0.0688$) \\
+\rowcolor{NavyBlue!8} EAS (Đông Á) & 70 -- 100 SNPs & 91.87\% -- 96.82\% & rs4939526 (Chr 11) & CDX vs JPT ($\bar{F}_{ST}=0.0245$) \\
+\rowcolor{AmberYellow!8} SAS (Nam Á) & 75 -- 100 SNPs & 91.12\% -- 95.87\% & rs13001192 (Chr 2) & ITU vs STU ($\bar{F}_{ST}=0.0199$) \\
+\rowcolor{DeepCyan!8} EUR (Châu Âu) & 80 -- 100 SNPs & 91.44\% -- 93.64\% & rs1033302 (Chr 2) & FIN vs TSI ($\bar{F}_{ST}=0.0725$) \\
+\rowcolor{CrimsonRed!8} AFR (Châu Phi) & 140 -- 150 SNPs & 97.54\% -- 97.85\% & rs4559962 (Chr 17) & ACB vs LWK ($\bar{F}_{ST}=0.0633$) \\
 \midrule
 \rowcolor{black!5} TOÀN CẦU (MASTER) & 500 SNPs & \multicolumn{3}{c}{Tập hợp 100 SNPs tối ưu nhất từ mỗi siêu quần thể (500 SNPs độc lập toàn cầu)} \\
 \bottomrule
@@ -443,27 +444,53 @@ Siêu quần thể & Quy mô khuyến nghị & Độ chính xác thực nghiệm
 \vspace{0.1cm}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{block}{Khuyến nghị quy mô panel cho từng đại lục}
+\begin{block}{Khuyến nghị triển khai theo đại lục}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item \textbf{Châu Mỹ (AMR):} Khuyến nghị panel nhỏ 30 -- 50 SNPs, tối ưu kinh phí hóa chất thấp nhất.
-    \item \textbf{Đông Á \& Nam Á:} Khuyến nghị panel chuẩn 70 -- 100 SNPs, phân biệt tốt các nhóm theo địa lý và ngữ hệ.
-    \item \textbf{Châu Âu (EUR):} Khuyến nghị 80 -- 100 SNPs nhằm vượt qua độ sai biệt $F_{ST}$ nhỏ tại Tây Âu.
-    \item \textbf{Châu Phi (AFR):} Khuyến nghị panel chuyên sâu 140 -- 150 SNPs để phân biệt đầy đủ 7 quần thể con.
+    \item \textbf{Châu Mỹ (AMR):} Panel siêu gọn 30 -- 50 SNPs, tối thiểu hóa chi phí hóa chất.
+    \item \textbf{Đông Á \& Nam Á:} Panel chuẩn 70 -- 100 SNPs, phân loại tốt theo địa lý và ngữ hệ.
+    \item \textbf{Châu Âu (EUR):} Panel 80 -- 100 SNPs, phân tách các nhóm có $\bar{F}_{ST}^{\text{genome}}$ nhỏ.
+    \item \textbf{Châu Phi (AFR):} Panel chuyên sâu 140 -- 150 SNPs kết hợp tăng cường cặp khó.
 \end{itemize}
 \end{block}
 \end{column}
 
 \begin{column}{0.48\textwidth}
-\begin{block}{Định hướng nghiên cứu tiếp theo (Explainable AI -- TreeSHAP)}
+\begin{block}{Bộ kit tích hợp toàn cầu (Master 500-SNP Panel)}
 \footnotesize
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item \textbf{Mô hình có khả năng giải thích (XAI):} Tích hợp TreeSHAP ở giai đoạn tiếp theo để xuất biểu đồ Waterfall plot cho từng mẫu giám định.
-    \item \textbf{Đo lường mức độ đóng góp của từng marker:} Xác định rõ mỗi SNP đóng góp bao nhiêu vào kết quả phân loại, giúp kết quả minh bạch và tin cậy hơn trong ứng dụng thực tế.
+    \item \textbf{Quy mô tích hợp:} Gom 100 SNPs tốt nhất từ mỗi siêu quần thể $\to$ 500 SNPs độc lập hoàn toàn ($r^2 < 0.1$, cách nhau $> 500\text{ kb}$).
+    \item \textbf{Tương thích công nghệ NGS:} Tối ưu hóa cho các hệ máy giải trình tự thế hệ mới hiện hành (Illumina MiSeq FGx, Ion GeneStudio S5).
+    \item \textbf{Quy trình phân cấp 2 tầng:} Dùng 500 SNPs chạy một lần duy nhất: Tầng 1 định danh châu lục, Tầng 2 bóc tách phân quần thể chi tiết.
 \end{itemize}
 \end{block}
 \end{column}
 \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 12: ĐỊNH HƯỚNG NGHIÊN CỨU TIẾP THEO & ỨNG DỤNG THỰC TẾ
+% ------------------------------------------------------------------------------
+\begin{frame}{11. Định hướng nghiên cứu tiếp theo \& ứng dụng thực tế}
+\vspace{-0.15cm}
+\begin{block}{Trí tuệ nhân tạo có thể giải thích (Explainable AI -- TreeSHAP)}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Giải trình minh bạch từng ca giám định (Local Attribution):} Xuất đồ thị Waterfall plot cho từng mẫu ADN chưa rõ nguồn gốc, định lượng chính xác giá trị đóng góp (SHAP value) của từng alen vào xác suất phân loại.
+    \item \textbf{Loại bỏ tính chất ``hộp đen'' trong giám định tư pháp:} Cung cấp bằng chứng khoa học có thể kiểm chứng được, giúp kết luận giám định minh bạch và đáng tin cậy trước cơ quan thẩm quyền.
+    \item \textbf{Đánh giá tầm quan trọng đặc trưng toàn cục:} Phân tích Beeswarm plot để xác nhận lại các locus cốt lõi và phát hiện các tương tác alen phi tuyến phức tạp (epistasis).
+\end{itemize}
+\end{block}
+
+\vspace{0.15cm}
+\begin{block}{Kiểm chứng thực nghiệm sinh học phân tử \& Mở rộng ứng dụng}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Thử nghiệm trên mẫu ADN hiện trường:} Đánh giá độ nhạy và tính ổn định của panel trên mẫu ADN bị thoái hóa, phân mảnh hoặc hàm lượng thấp (degraded / low-template DNA).
+    \item \textbf{Tích hợp Microhaplotype:} Ghép các cụm 2--4 SNP liền kề thành microhaplotype nhằm tăng lực phân biệt (power of discrimination) và hỗ trợ bóc tách mẫu ADN hỗn hợp (DNA mixtures).
+    \item \textbf{Mở rộng quần thể nghiên cứu:} Đánh giá khả năng khái quát hóa mô hình trên các tập dữ liệu đa dạng sinh học khác (quần thể người Việt Nam và các dân tộc thiểu số).
+\end{itemize}
+\end{block}
 \end{frame}
 
 \end{document}
