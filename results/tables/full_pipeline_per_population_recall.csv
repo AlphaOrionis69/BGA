@@ -1,0 +1,157 @@
+Config,Pipeline_Mode,Subpopulation,Recall_Pct
+Recommended_500,All_Tree (TreeSHAP everywhere),ACB,71.57894736842105
+Recommended_500,All_Tree (TreeSHAP everywhere),ASW,56.36363636363636
+Recommended_500,All_Tree (TreeSHAP everywhere),BEB,79.06976744186046
+Recommended_500,All_Tree (TreeSHAP everywhere),CDX,79.56989247311827
+Recommended_500,All_Tree (TreeSHAP everywhere),CEU,67.67676767676768
+Recommended_500,All_Tree (TreeSHAP everywhere),CHB,77.66990291262135
+Recommended_500,All_Tree (TreeSHAP everywhere),CHS,73.33333333333333
+Recommended_500,All_Tree (TreeSHAP everywhere),CLM,69.14893617021278
+Recommended_500,All_Tree (TreeSHAP everywhere),ESN,84.84848484848484
+Recommended_500,All_Tree (TreeSHAP everywhere),FIN,85.85858585858585
+Recommended_500,All_Tree (TreeSHAP everywhere),GBR,73.62637362637363
+Recommended_500,All_Tree (TreeSHAP everywhere),GIH,92.07920792079209
+Recommended_500,All_Tree (TreeSHAP everywhere),GWD,88.49557522123894
+Recommended_500,All_Tree (TreeSHAP everywhere),IBS,80.37383177570094
+Recommended_500,All_Tree (TreeSHAP everywhere),ITU,76.47058823529412
+Recommended_500,All_Tree (TreeSHAP everywhere),JPT,91.34615384615384
+Recommended_500,All_Tree (TreeSHAP everywhere),KHV,83.83838383838383
+Recommended_500,All_Tree (TreeSHAP everywhere),LWK,90.72164948453609
+Recommended_500,All_Tree (TreeSHAP everywhere),MSL,82.35294117647058
+Recommended_500,All_Tree (TreeSHAP everywhere),MXL,65.625
+Recommended_500,All_Tree (TreeSHAP everywhere),PEL,94.11764705882352
+Recommended_500,All_Tree (TreeSHAP everywhere),PJL,84.375
+Recommended_500,All_Tree (TreeSHAP everywhere),PUR,73.07692307692307
+Recommended_500,All_Tree (TreeSHAP everywhere),STU,74.74747474747475
+Recommended_500,All_Tree (TreeSHAP everywhere),TSI,77.57009345794393
+Recommended_500,All_Tree (TreeSHAP everywhere),YRI,87.03703703703704
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),ACB,92.63157894736842
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),ASW,87.27272727272727
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),BEB,94.18604651162791
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),CDX,94.6236559139785
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),CEU,90.9090909090909
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),CHB,94.1747572815534
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),CHS,92.38095238095238
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),CLM,75.53191489361703
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),ESN,95.95959595959596
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),FIN,94.94949494949495
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),GBR,89.01098901098901
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),GIH,95.04950495049505
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),GWD,99.11504424778761
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),IBS,92.5233644859813
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),ITU,93.13725490196079
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),JPT,99.03846153846155
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),KHV,93.93939393939394
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),LWK,100.0
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),MSL,92.94117647058823
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),MXL,90.625
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),PEL,98.82352941176471
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),PJL,90.625
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),PUR,74.03846153846155
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),STU,91.91919191919192
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),TSI,93.45794392523365
+Recommended_500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),YRI,97.22222222222221
+Recommended_500,All_Linear (LinearSHAP everywhere),ACB,93.6842105263158
+Recommended_500,All_Linear (LinearSHAP everywhere),ASW,87.27272727272727
+Recommended_500,All_Linear (LinearSHAP everywhere),BEB,96.51162790697676
+Recommended_500,All_Linear (LinearSHAP everywhere),CDX,94.6236559139785
+Recommended_500,All_Linear (LinearSHAP everywhere),CEU,91.91919191919192
+Recommended_500,All_Linear (LinearSHAP everywhere),CHB,94.1747572815534
+Recommended_500,All_Linear (LinearSHAP everywhere),CHS,92.38095238095238
+Recommended_500,All_Linear (LinearSHAP everywhere),CLM,90.42553191489363
+Recommended_500,All_Linear (LinearSHAP everywhere),ESN,95.95959595959596
+Recommended_500,All_Linear (LinearSHAP everywhere),FIN,94.94949494949495
+Recommended_500,All_Linear (LinearSHAP everywhere),GBR,87.91208791208791
+Recommended_500,All_Linear (LinearSHAP everywhere),GIH,97.02970297029702
+Recommended_500,All_Linear (LinearSHAP everywhere),GWD,99.11504424778761
+Recommended_500,All_Linear (LinearSHAP everywhere),IBS,92.5233644859813
+Recommended_500,All_Linear (LinearSHAP everywhere),ITU,94.11764705882352
+Recommended_500,All_Linear (LinearSHAP everywhere),JPT,99.03846153846155
+Recommended_500,All_Linear (LinearSHAP everywhere),KHV,93.93939393939394
+Recommended_500,All_Linear (LinearSHAP everywhere),LWK,100.0
+Recommended_500,All_Linear (LinearSHAP everywhere),MSL,92.94117647058823
+Recommended_500,All_Linear (LinearSHAP everywhere),MXL,90.625
+Recommended_500,All_Linear (LinearSHAP everywhere),PEL,100.0
+Recommended_500,All_Linear (LinearSHAP everywhere),PJL,90.625
+Recommended_500,All_Linear (LinearSHAP everywhere),PUR,90.38461538461539
+Recommended_500,All_Linear (LinearSHAP everywhere),STU,92.92929292929293
+Recommended_500,All_Linear (LinearSHAP everywhere),TSI,93.45794392523365
+Recommended_500,All_Linear (LinearSHAP everywhere),YRI,97.22222222222221
+Uniform_Master500,All_Tree (TreeSHAP everywhere),ACB,67.36842105263158
+Uniform_Master500,All_Tree (TreeSHAP everywhere),ASW,49.09090909090909
+Uniform_Master500,All_Tree (TreeSHAP everywhere),BEB,79.06976744186046
+Uniform_Master500,All_Tree (TreeSHAP everywhere),CDX,79.56989247311827
+Uniform_Master500,All_Tree (TreeSHAP everywhere),CEU,67.67676767676768
+Uniform_Master500,All_Tree (TreeSHAP everywhere),CHB,77.66990291262135
+Uniform_Master500,All_Tree (TreeSHAP everywhere),CHS,73.33333333333333
+Uniform_Master500,All_Tree (TreeSHAP everywhere),CLM,69.14893617021278
+Uniform_Master500,All_Tree (TreeSHAP everywhere),ESN,85.85858585858585
+Uniform_Master500,All_Tree (TreeSHAP everywhere),FIN,85.85858585858585
+Uniform_Master500,All_Tree (TreeSHAP everywhere),GBR,73.62637362637363
+Uniform_Master500,All_Tree (TreeSHAP everywhere),GIH,92.07920792079209
+Uniform_Master500,All_Tree (TreeSHAP everywhere),GWD,93.80530973451327
+Uniform_Master500,All_Tree (TreeSHAP everywhere),IBS,80.37383177570094
+Uniform_Master500,All_Tree (TreeSHAP everywhere),ITU,76.47058823529412
+Uniform_Master500,All_Tree (TreeSHAP everywhere),JPT,91.34615384615384
+Uniform_Master500,All_Tree (TreeSHAP everywhere),KHV,83.83838383838383
+Uniform_Master500,All_Tree (TreeSHAP everywhere),LWK,87.62886597938144
+Uniform_Master500,All_Tree (TreeSHAP everywhere),MSL,75.29411764705883
+Uniform_Master500,All_Tree (TreeSHAP everywhere),MXL,62.5
+Uniform_Master500,All_Tree (TreeSHAP everywhere),PEL,95.29411764705881
+Uniform_Master500,All_Tree (TreeSHAP everywhere),PJL,84.375
+Uniform_Master500,All_Tree (TreeSHAP everywhere),PUR,73.07692307692307
+Uniform_Master500,All_Tree (TreeSHAP everywhere),STU,74.74747474747475
+Uniform_Master500,All_Tree (TreeSHAP everywhere),TSI,77.57009345794393
+Uniform_Master500,All_Tree (TreeSHAP everywhere),YRI,83.33333333333334
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),ACB,92.63157894736842
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),ASW,74.54545454545455
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),BEB,94.18604651162791
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),CDX,94.6236559139785
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),CEU,90.9090909090909
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),CHB,94.1747572815534
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),CHS,92.38095238095238
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),CLM,76.59574468085107
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),ESN,93.93939393939394
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),FIN,94.94949494949495
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),GBR,89.01098901098901
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),GIH,95.04950495049505
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),GWD,97.34513274336283
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),IBS,92.5233644859813
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),ITU,93.13725490196079
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),JPT,99.03846153846155
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),KHV,93.93939393939394
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),LWK,95.87628865979381
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),MSL,87.05882352941177
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),MXL,90.625
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),PEL,98.82352941176471
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),PJL,90.625
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),PUR,73.07692307692307
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),STU,91.91919191919192
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),TSI,93.45794392523365
+Uniform_Master500,Adaptive_Hybrid (TreeSHAP L1 + LinearSHAP L2),YRI,89.81481481481481
+Uniform_Master500,All_Linear (LinearSHAP everywhere),ACB,93.6842105263158
+Uniform_Master500,All_Linear (LinearSHAP everywhere),ASW,76.36363636363637
+Uniform_Master500,All_Linear (LinearSHAP everywhere),BEB,96.51162790697676
+Uniform_Master500,All_Linear (LinearSHAP everywhere),CDX,94.6236559139785
+Uniform_Master500,All_Linear (LinearSHAP everywhere),CEU,91.91919191919192
+Uniform_Master500,All_Linear (LinearSHAP everywhere),CHB,94.1747572815534
+Uniform_Master500,All_Linear (LinearSHAP everywhere),CHS,92.38095238095238
+Uniform_Master500,All_Linear (LinearSHAP everywhere),CLM,90.42553191489363
+Uniform_Master500,All_Linear (LinearSHAP everywhere),ESN,93.93939393939394
+Uniform_Master500,All_Linear (LinearSHAP everywhere),FIN,94.94949494949495
+Uniform_Master500,All_Linear (LinearSHAP everywhere),GBR,87.91208791208791
+Uniform_Master500,All_Linear (LinearSHAP everywhere),GIH,97.02970297029702
+Uniform_Master500,All_Linear (LinearSHAP everywhere),GWD,97.34513274336283
+Uniform_Master500,All_Linear (LinearSHAP everywhere),IBS,92.5233644859813
+Uniform_Master500,All_Linear (LinearSHAP everywhere),ITU,94.11764705882352
+Uniform_Master500,All_Linear (LinearSHAP everywhere),JPT,99.03846153846155
+Uniform_Master500,All_Linear (LinearSHAP everywhere),KHV,93.93939393939394
+Uniform_Master500,All_Linear (LinearSHAP everywhere),LWK,95.87628865979381
+Uniform_Master500,All_Linear (LinearSHAP everywhere),MSL,87.05882352941177
+Uniform_Master500,All_Linear (LinearSHAP everywhere),MXL,90.625
+Uniform_Master500,All_Linear (LinearSHAP everywhere),PEL,100.0
+Uniform_Master500,All_Linear (LinearSHAP everywhere),PJL,90.625
+Uniform_Master500,All_Linear (LinearSHAP everywhere),PUR,88.46153846153845
+Uniform_Master500,All_Linear (LinearSHAP everywhere),STU,92.92929292929293
+Uniform_Master500,All_Linear (LinearSHAP everywhere),TSI,93.45794392523365
+Uniform_Master500,All_Linear (LinearSHAP everywhere),YRI,89.81481481481481
