@@ -1,0 +1,8 @@
+Stage,FS_Method,Classifier,k_SNPs,Accuracy_Mean,Accuracy_Std,Macro_F1_Mean,Macro_F1_Std,Balanced_Acc_Mean
+Layer1_Superpop,L1_nested_rfe,LR_C1.0,50,97.63,0.87,97.18,1.03,97.13
+Layer2_Oracle_AFR,Pairwise_Fst,LDA_Shrinkage,1500,84.04,2.49,81.19,2.8,80.7
+Layer2_Oracle_AMR,SVM_RFE,LR_C1.0,1000,90.2,2.81,88.83,3.8,88.3
+Layer2_Oracle_EAS,Pairwise_Fst,LDA_Shrinkage,1000,84.76,3.62,84.8,3.58,84.84
+Layer2_Oracle_EUR,Pairwise_Fst,LDA_Shrinkage,3000,83.29,2.74,82.17,3.17,82.34
+Layer2_Oracle_SAS,SVM_RFE,LDA_Shrinkage,3000,82.63,4.32,82.96,4.14,82.97
+EndToEnd_26Class_LeakFree,Hierarchical_Nested_CV,L1_LR_C1.0 + L2_ClfMap,9550,82.69,1.35,82.55,1.45,81.51

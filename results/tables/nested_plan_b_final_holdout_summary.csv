@@ -1,0 +1,8 @@
+Stage,Classifier,k_SNPs,N_Test,Accuracy_Pct,Macro_F1_Pct,Balanced_Acc_Pct
+Layer1_Superpop,LR_C1.0,50,498,98.39,98.12,98.18
+Layer2_AFR,LDA_Shrinkage,1500,131,97.71,97.29,97.2
+Layer2_AMR,LR_C1.0,1000,70,100.0,100.0,100.0
+Layer2_EAS,LDA_Shrinkage,1000,101,100.0,100.0,100.0
+Layer2_EUR,LDA_Shrinkage,3000,100,100.0,100.0,100.0
+Layer2_SAS,LDA_Shrinkage,3000,96,100.0,100.0,100.0
+EndToEnd_26Class,Hierarchical_L1_L2,9550,498,97.79,98.39,97.6

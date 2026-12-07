@@ -1,0 +1,346 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% ==============================================================================
+% 1. HỖ TRỢ ĐA TRÌNH BIÊN DỊCH (Overleaf: pdfLaTeX, XeLaTeX, LuaLaTeX)
+% ==============================================================================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+\else
+  \usepackage{fontspec}
+  \usepackage[vietnamese]{babel}
+\fi
+
+% ==============================================================================
+% 2. GÓI TOÁN HỌC & BẢNG BIỂU CHUẨN
+% ==============================================================================
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% ==============================================================================
+% 3. CHỦ ĐỀ & PHỐI MÀU BEAMER (PROFESSIONAL THEME)
+% ==============================================================================
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usefonttheme{professionalfonts}
+
+\definecolor{NavyBlue}{RGB}{20, 45, 95}
+\definecolor{DeepCyan}{RGB}{0, 120, 130}
+\definecolor{CrimsonRed}{RGB}{180, 30, 40}
+\definecolor{AmberYellow}{RGB}{210, 140, 20}
+\definecolor{SoftGray}{RGB}{245, 247, 250}
+\definecolor{DarkGreen}{RGB}{20, 120, 50}
+
+\setbeamercolor{palette primary}{bg=NavyBlue, fg=white}
+\setbeamercolor{palette secondary}{bg=DeepCyan, fg=white}
+\setbeamercolor{palette tertiary}{bg=NavyBlue!90, fg=white}
+\setbeamercolor{structure}{fg=NavyBlue}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{block title}{bg=NavyBlue, fg=white}
+\setbeamercolor{block body}{bg=SoftGray, fg=black}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% ==============================================================================
+% 4. THÔNG TIN TIÊU ĐỀ
+% ==============================================================================
+\title[BGA Phân tầng -- LinearSHAP]{\textbf{SUY LUẬN NGUỒN GỐC ĐỊA SINH HỌC PHÂN TẦNG TÍCH HỢP LINEARSHAP}}
+\subtitle{Phân giải 26 phân quần thể trên dữ liệu tham chiếu 1000 Genomes Project Phase 3}
+\author{Báo cáo Project I}
+\institute{}
+\date{}
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% SLIDE 1: TIÊU ĐỀ
+% ------------------------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 2: ĐẶT VẤN ĐỀ & THÁCH THỨC BÀI TOÁN
+% ------------------------------------------------------------------------------
+\begin{frame}{1. Đặt vấn đề \& thách thức bài toán}
+\vspace{-0.15cm}
+\begin{block}{Mục tiêu nghiên cứu}
+\footnotesize
+Xây dựng hệ thống suy luận nguồn gốc địa sinh học (Biogeographical Ancestry -- BGA) ở hai cấp độ phân giải trên bộ dữ liệu \textit{1000 Genomes Project Phase 3} ($5$ siêu quần thể lục địa $\to$ $26$ phân quần thể nội vùng), kết hợp cơ chế giải trình minh bạch đến từng biến thể SNP.
+\end{block}
+
+\vspace{0.15cm}
+\begin{block}{Bốn thách thức kỹ thuật cốt lõi}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{4pt}
+    \item \textbf{Suy giảm hiệu năng của phân loại phẳng:} Các bộ chỉ thị AISNP truyền thống chỉ tối ưu cho cấp lục địa, khi áp dụng trực tiếp cho $26$ lớp khiến độ chính xác giảm mạnh xuống còn $\sim 44,77\%$.
+    \item \textbf{Chồng lấn đặc trưng giữa các quần thể gần:} Nhiều cặp lớp cùng khu vực (như \texttt{ESN--YRI}, \texttt{GBR--CEU}, \texttt{CHB--CHS}) có khoảng cách di truyền nhỏ, dễ bị bỏ sót nếu đánh giá đồng đều.
+    \item \textbf{Không gian số chiều siêu lớn ($p \gg n$):} Tầng~2 xử lý hàng trăm nghìn SNP trên cỡ mẫu vài trăm cá thể, đòi hỏi quy trình kiểm định chéo lồng nhau (\textit{Nested CV}) chống rò rỉ dữ liệu.
+    \item \textbf{Thiếu tính khả giải xuyên suốt:} Các hệ thống phân tầng hiện nay ít tích hợp công cụ giải trình định lượng cho cả hai bước định tuyến lục địa và phân giải nội vùng.
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 3: DỮ LIỆU THỰC NGHIỆM 1000 GENOMES PHASE 3
+% ------------------------------------------------------------------------------
+\begin{frame}{2. Cấu trúc bộ dữ liệu thực nghiệm 1000 Genomes Phase 3}
+\vspace{-0.2cm}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Siêu quần thể} & \textbf{Số phân quần thể} & \textbf{Mẫu gốc} & \textbf{Mẫu đồng bộ} & \textbf{Mẫu loại QC} & \textbf{SNPs độc lập Tầng 2} \\
+\midrule
+\rowcolor{CrimsonRed!10} Châu Phi (\texttt{AFR}) & 7 & 661 & 652 & 9 & 139.367 \\
+\rowcolor{DarkGreen!10} Châu Mỹ (\texttt{AMR}) & 4 & 347 & 347 & 0 & 70.521 \\
+\rowcolor{NavyBlue!10} Đông Á (\texttt{EAS}) & 5 & 504 & 504 & 0 & 60.749 \\
+\rowcolor{DeepCyan!10} Châu Âu (\texttt{EUR}) & 5 & 503 & 503 & 0 & 74.276 \\
+\rowcolor{AmberYellow!10} Nam Á (\texttt{SAS}) & 5 & 489 & 484 & 5 & 76.027 \\
+\midrule
+\rowcolor{black!5} \textbf{Tổng cộng} & \textbf{26} & \textbf{2.504} & \textbf{2.490} & \textbf{14} & \textbf{420.940} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+\vspace{0.15cm}
+\begin{block}{Đặc điểm dữ liệu sau tiền xử lý (\texttt{PLINK v1.90})}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Chuẩn hóa chất lượng:} Lọc $\text{MAF} \ge 0,05$, $\text{HWE} > 10^{-5}$ và cắt tỉa liên kết gen ($r^2 < 0,1$, cửa sổ $500\text{ kb}$), giữ lại $2.490$ mẫu đồng bộ đầy đủ trên cả hai tầng.
+    \item \textbf{Mất cân bằng lớp:} Cỡ mẫu dao động từ $55$ (\texttt{ASW}) đến $113$ (\texttt{GWD}), do đó cần sử dụng \texttt{Macro-F1} và \texttt{Balanced Accuracy} song song với \texttt{Accuracy}.
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 4: ĐỐI CHỨNG ĐƯỜNG CƠ SỞ PHÂN LOẠI PHẲNG
+% ------------------------------------------------------------------------------
+\begin{frame}{3. Đối chứng đường cơ sở: Sự sụp đổ của phân loại phẳng}
+\vspace{-0.2cm}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Bộ chỉ thị (SNPs)} & \textbf{Mô hình} & \textbf{Bài toán} & \textbf{Hold-out Acc} & \textbf{5-Fold CV Acc} & \textbf{CV Macro-F1} \\
+\midrule
+\texttt{5-AISNP} (5) & Linear SVM & 5 siêu quần thể & 91,22\% & 90,06\% $\pm$ 0,64\% & 87,66\% \\
+\texttt{Kidd-55} (54) & Logistic Reg. & 5 siêu quần thể & 98,00\% & 97,56\% $\pm$ 0,53\% & 97,04\% \\
+\texttt{Seldin-128} (127) & Logistic Reg. & 5 siêu quần thể & 97,60\% & 97,72\% $\pm$ 0,47\% & 97,26\% \\
+\rowcolor{DarkGreen!10} \texttt{Combined-170} (168) & Logistic Reg. & 5 siêu quần thể & \textbf{99,00\%} & \textbf{98,80\% $\pm$ 0,46\%} & \textbf{98,55\%} \\
+\midrule
+\rowcolor{CrimsonRed!10} \texttt{Combined-170} (168) & Random Forest & \textbf{Phẳng 26 lớp} & \textbf{48,90\%} & \textbf{44,77\% $\pm$ 1,73\%} & \textbf{41,95\%} \\
+\rowcolor{AmberYellow!10} \texttt{Combined-170} (168) & LR / RF & \textbf{Nội vùng Tầng 2} & -- & \textbf{50,73\%} (TB 5 vùng) & \textbf{49,41\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+\vspace{0.15cm}
+\begin{block}{Kết luận rút ra từ thực nghiệm đối chứng}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item Panel \texttt{Combined-170} đạt gần $99\%$ ở cấp độ lục địa nhưng sụp đổ xuống \textbf{44,77\%} khi phân loại phẳng $26$ lớp và chỉ đạt trung bình \textbf{50,73\%} khi dùng lại cho Tầng~2.
+    \item Cần tách biệt hoàn toàn không gian đặc trưng: xây dựng panel định tuyến tinh gọn cho Tầng~1 và khai phá bộ chỉ thị chuyên biệt theo từng châu lục cho Tầng~2.
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 5: KIẾN TRÚC PIPELINE HAI TẦNG ĐỀ XUẤT
+% ------------------------------------------------------------------------------
+\begin{frame}{4. Kiến trúc hệ thống suy luận phân tầng hai tầng}
+\vspace{-0.1cm}
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.65cm,
+    box/.style={rectangle, rounded corners=4pt, draw=NavyBlue, thick, fill=SoftGray, text width=2.45cm, minimum height=1.55cm, align=center, font=\scriptsize},
+    arrow/.style={-{Stealth[scale=1.1]}, thick, NavyBlue}
+]
+\node[box, fill=NavyBlue!10] (step1) {\textbf{1. Tiền xử lý}\\(\texttt{PLINK v1.90})\\[3pt]QC mẫu, lọc MAF, HWE \& cắt tỉa liên kết gen};
+\node[box, right=of step1, fill=DeepCyan!12, draw=DeepCyan] (step2) {\textbf{2. Tầng 1}\\(\textbf{50 AISNPs})\\[3pt]\texttt{L1\_Lasso} + \texttt{LR}\\Định tuyến $5$ siêu quần thể};
+\node[box, right=of step2, fill=AmberYellow!12, draw=AmberYellow] (step3) {\textbf{3. Tầng 2}\\(\textbf{9.500 SNPs})\\[3pt]$F_{ST}$ trọng số + \texttt{SVM-RFE} + \texttt{LDA}\\Phân giải $26$ lớp};
+\node[box, right=of step3, fill=DarkGreen!12, draw=DarkGreen] (step4) {\textbf{4. Giải trình}\\(\texttt{LinearSHAP})\\[3pt]Beeswarm toàn cục \& Waterfall từng cá thể};
+
+\draw[arrow] (step1) -- (step2);
+\draw[arrow] (step2) -- (step3);
+\draw[arrow] (step3) -- (step4);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.15cm}
+\begin{block}{Cơ chế chống rò rỉ dữ liệu \& đồng thuận đặc trưng}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{5-Fold Stratified Nested CV:} Toàn bộ quá trình tính $F_{ST}$, xếp hạng biến thể và ước lượng tham số chỉ thực hiện trên tập huấn luyện từng vòng lặp.
+    \item \textbf{Plan-B Stability Selection:} Tổng hợp tần suất xuất hiện qua $5$ fold để chốt bộ panel cố định gồm \textbf{9.550 SNPs} ($50$ SNPs Tầng~1 + $9.500$ SNPs Tầng~2).
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: TỐI ƯU HÓA TẦNG 1 & PHÂN GIẢI NỘI VÙNG TẦNG 2
+% ------------------------------------------------------------------------------
+\begin{frame}{5. Kết quả tối ưu hóa Tầng 1 và phân giải nội vùng Tầng 2}
+\vspace{-0.2cm}
+\begin{block}{Tầng 1: Rút gọn panel định tuyến lục địa (\texttt{L1\_Lasso} + \texttt{LR\_C1.0})}
+\footnotesize
+Giảm từ $168$ xuống còn \textbf{50 AISNPs} (tiết kiệm \textbf{70,2\%} đặc trưng) nhưng vẫn đạt độ chính xác \textbf{98,40\% $\pm$ 0,56\%} ($\text{Macro-F1} = 98,10\%$; \texttt{EAS} đạt $100\%$, \texttt{AFR} đạt $99,39\%$, \texttt{SAS} đạt $99,39\%$).
+\end{block}
+
+\vspace{0.1cm}
+\begin{block}{Tầng 2: Hiệu năng phân giải nội vùng theo từng siêu quần thể (5-Fold Nested CV)}
+\footnotesize
+\begin{center}
+\resizebox{0.96\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Khu vực} & \textbf{Số SNPs ($k_2$)} & \textbf{Thuật toán FS} & \textbf{Mô hình phân loại} & \textbf{5-Fold CV Acc} & \textbf{Macro-F1} & \textbf{Tăng vs Combined-170} \\
+\midrule
+\rowcolor{CrimsonRed!8} \texttt{AFR} (7 lớp) & 1.500 & \texttt{Pairwise\_Fst} & \texttt{LDA\_Shrinkage} & 86,96\% $\pm$ 1,86\% & 84,00\% & \textbf{+45,04\%} \\
+\rowcolor{DarkGreen!8} \texttt{AMR} (4 lớp) & 1.000 & \texttt{SVM\_RFE} & \texttt{LR\_C1.0} & 93,67\% $\pm$ 2,31\% & 93,38\% & \textbf{+26,53\%} \\
+\rowcolor{NavyBlue!8} \texttt{EAS} (5 lớp) & 1.000 & \texttt{Pairwise\_Fst} & \texttt{LDA\_Shrinkage} & 88,29\% $\pm$ 0,75\% & 88,28\% & \textbf{+40,49\%} \\
+\rowcolor{DeepCyan!8} \texttt{EUR} (5 lớp) & 3.000 & \texttt{Pairwise\_Fst} & \texttt{LDA\_Shrinkage} & 82,90\% $\pm$ 2,05\% & 81,86\% & \textbf{+27,63\%} \\
+\rowcolor{AmberYellow!8} \texttt{SAS} (5 lớp) & 3.000 & \texttt{SVM\_RFE} & \texttt{LDA\_Shrinkage} & 84,71\% $\pm$ 5,59\% & 85,03\% & \textbf{+43,21\%} \\
+\midrule
+\rowcolor{black!5} \textbf{Tổng / Trung bình} & \textbf{9.500} & -- & -- & \textbf{87,31\%} & \textbf{86,51\%} & \textbf{+36,58\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+\end{block}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7: ĐỐI CHIẾU MÔ HÌNH CÂY (TREESHAP) VS TUYẾN TÍNH (LINEARSHAP)
+% ------------------------------------------------------------------------------
+\begin{frame}{6. Đối chiếu họ mô hình cây (\texttt{TreeSHAP}) và tuyến tính (\texttt{LinearSHAP})}
+\vspace{-0.2cm}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Tầng / Vùng} & \textbf{Số SNPs} & \textbf{Mô hình cây tốt nhất} & \textbf{Tree Acc} & \textbf{Tree F1} & \textbf{Mô hình tuyến tính} & \textbf{Linear Acc} & \textbf{Chênh lệch} \\
+\midrule
+\texttt{Layer1\_50} & 50 & \texttt{CatBoost\_d4} & 97,95\% & 97,53\% & \texttt{LR\_C1.0} & \textbf{98,27\%} & \textbf{+0,32\%} \\
+\rowcolor{NavyBlue!8} \texttt{L2\_AFR\_1500} & 1.500 & \texttt{CatBoost\_d2} & 72,39\% & 69,90\% & \texttt{LDA\_Shrinkage} & \textbf{86,96\%} & \textbf{+14,57\%} \\
+\rowcolor{NavyBlue!8} \texttt{L2\_AMR\_1000} & 1.000 & \texttt{CatBoost\_d4} & 78,10\% & 73,76\% & \texttt{LR\_C1.0} & \textbf{93,67\%} & \textbf{+15,57\%} \\
+\rowcolor{NavyBlue!8} \texttt{L2\_EAS\_1000} & 1.000 & \texttt{ExtraTrees\_300} & 75,39\% & 75,12\% & \texttt{LDA\_Shrinkage} & \textbf{88,29\%} & \textbf{+12,90\%} \\
+\rowcolor{NavyBlue!8} \texttt{L2\_EUR\_3000} & 3.000 & \texttt{ExtraTrees\_300} & 68,39\% & 66,49\% & \texttt{LDA\_Shrinkage} & \textbf{82,90\%} & \textbf{+14,51\%} \\
+\rowcolor{NavyBlue!8} \texttt{L2\_SAS\_3000} & 3.000 & \texttt{XGBoost\_d2} & 68,39\% & 68,63\% & \texttt{LDA\_Shrinkage} & \textbf{84,71\%} & \textbf{+16,32\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+\vspace{0.15cm}
+\begin{block}{Lý giải kỹ thuật}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item Trên không gian Tầng~2 ($1.000\text{--}3.000$ đặc trưng, cỡ mẫu nhỏ), mô hình tuyến tính/LDA vượt trội tất cả $9$ thuật toán cây từ \textbf{12,90\% đến 16,32\%}.
+    \item Cây quyết định chia cắt không gian theo từng ngưỡng đơn lẻ gây phân mảnh mẫu khi $p \gg n$, trong khi \texttt{LDA\_Shrinkage} và \texttt{LR} tổng hợp đồng thời tín hiệu cộng gộp trên toàn bộ véc-tơ đặc trưng và hỗ trợ tính giải tích \texttt{LinearSHAP} chính xác.
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: KẾT QUẢ HỆ THỐNG ĐẦU-CUỐI 26 LỚP
+% ------------------------------------------------------------------------------
+\begin{frame}{7. Kết quả đánh giá hệ thống đầu-cuối 26 phân quần thể}
+\vspace{-0.2cm}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Chế độ kiểm định} & \textbf{Phạm vi đánh giá} & \textbf{Số SNPs} & \textbf{Accuracy} & \textbf{Macro-F1} & \textbf{Balanced Acc} \\
+\midrule
+\multirow{2}{*}{\textbf{5-Fold Nested CV} ($N=2.490$)}
+& Định tuyến Tầng~1 (5 siêu quần thể) & 50 & 97,63\% $\pm$ 0,87\% & 97,18\% & 97,13\% \\
+& \cellcolor{NavyBlue!12}\textbf{Đầu-cuối 26 phân quần thể} & \cellcolor{NavyBlue!12}\textbf{9.550} & \cellcolor{NavyBlue!12}\textbf{82,69\% $\pm$ 1,35\%} & \cellcolor{NavyBlue!12}\textbf{82,55\%} & \cellcolor{NavyBlue!12}\textbf{81,51\%} \\
+\midrule
+\multirow{2}{*}{\textbf{Plan-B Hold-out} ($N_{\text{test}}=498$)}
+& Định tuyến Tầng~1 (5 siêu quần thể) & 50 & 98,39\% & 98,12\% & 98,18\% \\
+& \cellcolor{DarkGreen!12}\textbf{Đầu-cuối 26 phân quần thể} & \cellcolor{DarkGreen!12}\textbf{9.550} & \cellcolor{DarkGreen!12}\textbf{97,79\%} & \cellcolor{DarkGreen!12}\textbf{98,39\%} & \cellcolor{DarkGreen!12}\textbf{97,60\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+\vspace{0.15cm}
+\begin{block}{Phân tích hiệu năng theo từng phân quần thể}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Bước nhảy vọt so với đường cơ sở:} Độ chính xác Nested CV đạt \textbf{82,69\%}, cao gấp \textbf{1,85 lần} so với phân loại phẳng ($44,77\%$).
+    \item \textbf{Độ phân giải cao trên đa số lớp:} $13/26$ lớp đạt $\text{F1} > 88\%$ (\texttt{LWK}: $100\%$, \texttt{JPT}: $99,52\%$, \texttt{FIN}: $98,98\%$, \texttt{KHV}: $88,44\%$). Sai số chủ yếu tập trung ở các cặp lớp chồng lấn tự nhiên như \texttt{ASW--ACB}, \texttt{GBR--CEU} và \texttt{CHB--CHS}.
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9: GIẢI TRÌNH QUYẾT ĐỊNH LINEARSHAP HAI TẦNG
+% ------------------------------------------------------------------------------
+\begin{frame}{8. Giải trình quyết định \texttt{LinearSHAP} hai tầng}
+\vspace{-0.2cm}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{llclcl}
+\toprule
+\textbf{Mẫu} & \textbf{Nhãn thật} & \textbf{T1 Tin cậy} & \textbf{Top SNP Tầng 1 ($\phi_j$)} & \textbf{T2 Tin cậy} & \textbf{Top SNP Tầng 2 ($\phi_j$)} \\
+\midrule
+\rowcolor{NavyBlue!8} \texttt{HG02137} & \texttt{EAS / KHV} & 100,00\% & \texttt{rs1229984} (+1,855) & 100,00\% & \texttt{rs56017929} (+4,800) \\
+\texttt{HG03280} & \texttt{AFR / ESN} & 99,99\% & \texttt{rs2814778} (+1,510) & 100,00\% & \texttt{rs886266} (+5,333) \\
+\rowcolor{NavyBlue!8} \texttt{NA18511} & \texttt{AFR / YRI} & 99,99\% & \texttt{rs2814778} (+1,510) & 100,00\% & \texttt{rs464028} (+3,611) \\
+\texttt{HG00129} & \texttt{EUR / GBR} & 98,73\% & \texttt{rs16891982} (+2,396) & 100,00\% & \texttt{rs79801821} (+3,619) \\
+\rowcolor{DarkGreen!8} \texttt{NA20862} & \texttt{SAS / GIH} & 83,84\% & \texttt{rs1040404} (+0,633) & \textbf{100,00\%} & \texttt{rs13001192} (+8,095) \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+\vspace{0.15cm}
+\begin{block}{Vai trò của khung giải trình hai tầng}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Tách bạch cơ chế suy luận:} Tầng~1 sử dụng các chỉ thị lục địa kinh điển (\texttt{rs2814778}, \texttt{rs1229984}, \texttt{rs16891982}), trong khi Tầng~2 dùng các biến thể nội vùng chuyên biệt để phân tách hai mẫu cùng châu lục (\texttt{HG03280} thuộc \texttt{ESN} và \texttt{NA18511} thuộc \texttt{YRI}).
+    \item \textbf{Củng cố độ tin cậy:} Mẫu \texttt{NA20862} (\texttt{SAS/GIH}) có xác suất Tầng~1 đạt $83,84\%$ nhưng được Tầng~2 nâng độ tin cậy lên \textbf{100,00\%}.
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10: KẾT LUẬN & HƯỚNG PHÁT TRIỂN
+% ------------------------------------------------------------------------------
+\begin{frame}{9. Kết luận và hướng phát triển}
+\vspace{-0.15cm}
+\begin{block}{Tổng kết đóng góp chính}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item Thiết kế thành công kiến trúc phân tầng hai tầng gồm \textbf{9.550 SNPs} ($50$ SNPs Tầng~1 + $9.500$ SNPs Tầng~2), nâng độ chính xác 5-Fold Nested CV lên \textbf{82,69\%} (gấp $1,85$ lần phân loại phẳng) và đạt \textbf{97,79\%} trên tập Hold-out Plan-B.
+    \item Chứng minh ưu thế vượt trội ($+12,9\% \to +16,3\%$) của mô hình tuyến tính/LDA so với họ mô hình cây trên bài toán đa gen số chiều lớn, đồng thời tích hợp giải trình \texttt{LinearSHAP} minh bạch ở cả hai tầng.
+\end{itemize}
+\end{block}
+
+\vspace{0.15cm}
+\begin{block}{Hạn chế và hướng phát triển tiếp theo}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item \textbf{Định tuyến mềm theo xác suất:} Thay thế định tuyến cứng ở Tầng~1 bằng công thức xác suất toàn phần cho các mẫu pha trộn đa lục địa có độ bất định cao.
+    \item \textbf{Mở rộng đặc trưng và dữ liệu:} Khai thác cụm đơn bội (\textit{Microhaplotypes}) để tách các cặp lớp gần (\texttt{GBR--CEU}, \texttt{CHB--CHS}), tích hợp dữ liệu hệ gen người Việt Nam (VN1K) và đóng gói thành dịch vụ web trực tuyến.
+\end{itemize}
+\end{block}
+
+\vspace{0.1cm}
+\centering
+\textbf{\textcolor{NavyBlue}{Trân trọng cảm ơn thầy cô và hội đồng đã lắng nghe!}}
+\end{frame}
+
+\end{document}

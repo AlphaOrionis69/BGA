@@ -44,3 +44,4 @@ Thumbs.db
 
 # Scratch and temporary testing files
 scratch/
+models/bga_nested_plan_b_final_pipeline.joblib
