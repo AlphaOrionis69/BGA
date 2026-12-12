@@ -1,0 +1,89 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+Sau khi khảo sát bài toán suy luận nguồn gốc địa sinh học và phân tích đặc trưng cấu trúc của bộ dữ liệu tham chiếu \textit{1000 Genomes Project Phase 3} ở Chương~\ref{chapter:Related_works}, chương này hệ thống hóa các nền tảng toán học và thống kê cốt lõi trực tiếp phục vụ cho việc thiết kế thuật toán và xây dựng mô hình của đề tài. Nội dung chương tập trung vào bốn trụ cột chính: (i) các đại lượng thống kê di truyền quần thể và chỉ số phân hóa tổ tiên $F_{ST}$; (ii) kỹ thuật chọn lọc đặc trưng trong không gian số chiều lớn $p \gg n$ cùng cơ chế chọn lọc ổn định; (iii) mô hình tuyến tính điều chuẩn và phân tích biệt thức co rút hiệp phương sai (\texttt{Shrinkage LDA}); và (iv) công thức giải tích của giá trị Shapley trên mô hình tuyến tính (\texttt{LinearSHAP}).
+
+\section{Cơ sở thống kê di truyền quần thể và chỉ thị tổ tiên}
+
+\subsection{Mã hóa kiểu gen cộng gộp và kiểm soát chất lượng hệ gen}
+
+Xét một biến thể đa hình đơn nucleotide (SNP) nhị alen tại vị trí $j$ trên nhiễm sắc thể thường với alen tham chiếu $A_0$ và alen thay thế $A_1$. Kiểu gen lưỡng bội của cá thể thứ $i$ tại biến thể $j$ được biểu diễn theo mô hình cộng gộp (\textit{additive genotype encoding}) $x_{ij} \in \{0, 1, 2\}$, tương ứng với số bản sao của alen $A_1$ ($0$: đồng hợp tử $A_0A_0$, $1$: dị hợp tử $A_0A_1$, $2$: đồng hợp tử $A_1A_1$). Trên tập $N$ cá thể không cùng huyết thống, tần số alen thay thế được ước lượng trực tiếp bởi $p_j = \frac{1}{2N}\sum_{i=1}^{N} x_{ij}$ và tần số alen phụ là $\text{MAF}_j = \min(p_j, 1 - p_j)$.
+
+Để loại bỏ nhiễu kỹ thuật trong dữ liệu giải trình tự, quy trình tiền xử lý hệ gen dựa trên ba tiêu chuẩn thống kê chuẩn hóa~\cite{purcell2007plink}:
+\begin{itemize}[leftmargin=1.1cm]
+	\item \textbf{Sàng lọc tần số alen phụ ($\text{MAF}$):} Loại bỏ các biến thể quá hiếm ($\text{MAF}_j < 0,05$) vốn dễ phát sinh sai số đọc trình tự và không có tính đại diện quần thể.
+	\item \textbf{Kiểm định cân bằng Hardy--Weinberg (HWE):} Trong quần thể giao phối ngẫu nhiên không chịu áp lực chọn lọc mạnh, tần số kỳ vọng của ba kiểu gen $(A_0A_0, A_0A_1, A_1A_1)$ tuân theo phân phối $((1-p_j)^2, 2p_j(1-p_j), p_j^2)$. Các biến thể sai lệch nghiêm trọng so với phân phối này ($p_{\text{HWE}} < 10^{-5}$ theo kiểm định $\chi^2$ một bậc tự do) bị loại bỏ do nghi ngờ lỗi gọi kiểu gen.
+	\item \textbf{Cắt tỉa mất cân bằng liên kết (\textit{LD Pruning}):} Hai biến thể $j$ và $k$ nằm gần nhau trên cùng một nhiễm sắc thể thường di truyền cùng nhau với hệ số tương quan bình phương $r^2 = \frac{(p_{11} - p_j p_k)^2}{p_j(1-p_j)p_k(1-p_k)}$, trong đó $p_{11}$ là tần số đồng xuất hiện của cặp alen $(A_1^{(j)}, A_1^{(k)})$. Việc loại bỏ một trong hai biến thể khi $r^2 \ge 0,1$ trong cửa sổ trượt $500\text{ kb}$ giúp triệt tiêu đa cộng tuyến và bảo đảm điều kiện độc lập đặc trưng cho thuật toán \texttt{LinearSHAP}.
+\end{itemize}
+
+\subsection{Chỉ số cố định quần thể $F_{ST}$ đối kháng cặp}
+
+Để định lượng mức độ biệt hóa di truyền của biến thể SNP $j$ giữa hai quần thể $u$ và $v$ có tần số alen lần lượt là $p_u$ và $p_v$, chỉ số cố định quần thể của Wright ($F_{ST}$) theo ước lượng của Weir và Cockerham~\cite{weir1984estimating} được sử dụng:
+\begin{equation}
+	F_{ST}(u, v) = \frac{(p_u - p_v)^2}{4\bar{p}(1 - \bar{p})}, \qquad \bar{p} = \frac{p_u + p_v}{2}.
+	\label{eq:pairwise_fst}
+\end{equation}
+Giá trị $F_{ST}(u, v) \in [0, 1]$ phản ánh tỷ lệ phương sai di truyền giữa hai quần thể so với tổng phương sai kỳ vọng. Khác với các độ đo trung bình toàn cục như độ thông tin tổ tiên $I_n$~\cite{rosenberg2003informativeness} vốn dễ bị chi phối bởi các nhóm ngoại lai ở xa, ma trận $F_{ST}(u, v)$ theo từng cặp cho phép nhận diện chính xác những biến thể đặc hiệu giúp tách biệt các cặp phân quần thể láng giềng có nền tảng di truyền gần gũi.
+
+\section{Chọn lọc đặc trưng và kiểm định ổn định trong không gian $p \gg n$}
+
+Trong dữ liệu hệ gen, số lượng biến thể ứng viên $p$ lớn hơn gấp nhiều lần số mẫu huấn luyện $n$ ($p \gg n$). Đề tài kết hợp ba cơ chế chọn lọc đặc trưng bổ trợ nhằm trích xuất tập chỉ thị tối ưu gồm $k$ biến thể:
+
+\begin{enumerate}[leftmargin=1.1cm]
+	\item \textbf{Phương pháp lọc theo $F_{ST}$ đối kháng có trọng số (\textit{Filter}):}
+	Trên tập các cặp phân quần thể $\mathcal{P} = \{(u, v) : 1 \le u < v \le K\}$, thay vì lấy trung bình cộng đơn thuần, mỗi cặp $(u, v)$ được gán trọng số tỷ lệ nghịch với độ phân hóa trung bình $\bar{F}_{ST}(u, v)$ của chính cặp đó và phân bổ ngân sách chỉ thị theo cơ chế xếp hạng xoay vòng (\textit{stratified round-robin}). Cách tiếp cận này ngăn chặn việc toàn bộ ngân sách SNP bị dồn vào các quần thể dễ phân biệt, bảo đảm đủ biến thể phân giải cho các cặp quần thể khó.
+
+	\item \textbf{Phương pháp nhúng với hồi quy điều chuẩn thưa LASSO $L_1$ (\textit{Embedded}):}
+	Trong hồi quy logistic đa thức với phân phối xác suất hậu nghiệm Softmax $P(y_i = c \mid \mathbf{x}_i; \mathbf{W}, \mathbf{b}) = \frac{\exp(\mathbf{w}_c^\top \mathbf{x}_i + b_c)}{\sum_{l=1}^{K} \exp(\mathbf{w}_l^\top \mathbf{x}_i + b_l)}$, việc tối ưu hàm mất mát entropy chéo âm kết hợp thành phần phạt chuẩn $L_1$~\cite{tibshirani1996lasso}:
+	\begin{equation}
+		\min_{\mathbf{W}, \mathbf{b}} -\frac{1}{n} \sum_{i=1}^{n} \sum_{c=1}^{K} \mathbb{I}(y_i = c) \ln P(y_i = c \mid \mathbf{x}_i; \mathbf{W}, \mathbf{b}) + \frac{1}{C} \sum_{c=1}^{K} \|\mathbf{w}_c\|_1
+		\label{eq:l1_multinomial_lr}
+	\end{equation}
+	ép phần lớn trọng số của các biến thể dư thừa về đúng bằng $0$. Mức độ đóng góp của biến thể $j$ được đánh giá qua chuẩn cột $S_{\text{L1}}(j) = \sum_{c=1}^{K} |w_{cj}|$, đặc biệt hiệu quả khi rút gọn bộ panel liên lục địa xuống số lượng chỉ thị cực nhỏ ở Tầng~1.
+
+	\item \textbf{Phương pháp bao bọc loại bỏ đặc trưng đệ quy SVM-RFE (\textit{Wrapper}):}
+	Đề xuất bởi Guyon và cộng sự~\cite{guyon2002gene}, \texttt{SVM-RFE} huấn luyện lặp bộ phân loại \texttt{Linear SVM} trên tập biến thể hiện hành và xếp hạng tầm quan trọng của từng SNP dựa trên tổng bình phương trọng số siêu phẳng tối đa lề $r_j = \sum_{c=1}^{K} w_{cj}^2$. Nhóm biến thể có $r_j$ nhỏ nhất bị loại bỏ dần qua từng vòng lặp cho đến khi còn đúng $k$ biến thể, giúp khai thác tương tác tuyến tính đa biến trên vùng biên giữa các quần thể pha trộn.
+\end{enumerate}
+
+\textbf{Lựa chọn ổn định (\textit{Stability Selection}) và Kiểm định chéo lồng nhau (\textit{Nested CV}):}
+Để khắc phục sự dao động thứ hạng đặc trưng khi cỡ mẫu nhỏ, kỹ thuật tổng hợp đồng thuận qua nhiều tập huấn luyện con~\cite{meinshausen2010stability} được áp dụng nhằm giữ lại các SNP có tần suất xuất hiện ổn định nhất. Toàn bộ quá trình tiền xử lý, tính chỉ số $F_{ST}$, chọn lọc đặc trưng và huấn luyện bộ phân loại được đóng gói nghiêm ngặt bên trong từng vòng lặp của giao thức $M$-Fold Nested CV~\cite{cawley2010overfitting}, loại bỏ hoàn toàn hiện tượng rò rỉ dữ liệu từ tập kiểm thử.
+
+\section{Mô hình tuyến tính điều chuẩn và Phân tích biệt thức co rút}
+
+\subsection{Hồi quy Logistic điều chuẩn $L_2$ và đặc tính đa gen cộng gộp}
+
+Khác với phạt thưa $L_1$, hồi quy logistic đa thức điều chuẩn $L_2$ (\textit{Ridge Logistic Regression}) tối thiểu hóa hàm mục tiêu với thành phần phạt $\frac{1}{2C}\sum_{c=1}^{K} \|\mathbf{w}_c\|_2^2$. Cơ chế điều chuẩn $L_2$ phân bổ trọng số mượt mà trên toàn bộ tập đặc trưng, phù hợp với bản chất \textit{đa gen cộng gộp} (\textit{polygenic additive effects}) của bài toán phân giải tiểu quần thể nội vùng, nơi tín hiệu phân biệt không tập trung ở một vài đột biến đơn lẻ mà là sự tích lũy tuyến tính của hàng nghìn biến thể SNP có hiệu ứng nhỏ.
+
+\subsection{Phân tích biệt thức tuyến tính có co rút hiệp phương sai (\texttt{Shrinkage LDA})}
+
+Phân tích biệt thức tuyến tính (LDA) giả định dữ liệu kiểu gen của mỗi quần thể $c \in \{1, \dots, K\}$ tuân theo phân phối chuẩn $\mathcal{N}(\boldsymbol{\mu}_c, \boldsymbol{\Sigma})$ với cùng ma trận hiệp phương sai nội lớp $\boldsymbol{\Sigma} \in \mathbb{R}^{p \times p}$, dẫn tới hàm điểm biệt thức tuyến tính:
+\begin{equation}
+	\delta_c(\mathbf{x}) = \mathbf{x}^\top \boldsymbol{\Sigma}^{-1} \boldsymbol{\mu}_c - \frac{1}{2} \boldsymbol{\mu}_c^\top \boldsymbol{\Sigma}^{-1} \boldsymbol{\mu}_c + \ln \pi_c.
+	\label{eq:lda_discriminant}
+\end{equation}
+Trong không gian $p \gg n$ (ví dụ $p = 3.000$ SNPs nhưng cỡ mẫu nội vùng chỉ khoảng $n \approx 400$), ma trận hiệp phương sai mẫu $\hat{\boldsymbol{\Sigma}}$ bị suy biến và không khả nghịch. Để giải quyết triệt để vấn đề này, ước lượng co rút Ledoit--Wolf~\cite{ledoit2004well} thay thế $\hat{\boldsymbol{\Sigma}}$ bằng tổ hợp lồi:
+\begin{equation}
+	\tilde{\boldsymbol{\Sigma}} = (1 - \lambda) \hat{\boldsymbol{\Sigma}} + \lambda \frac{\operatorname{tr}(\hat{\boldsymbol{\Sigma}})}{p} \mathbf{I}_p,
+	\label{eq:ledoit_wolf_shrinkage}
+\end{equation}
+trong đó hệ số co rút tối ưu $\lambda \in [0, 1]$ được tính giải tích để cực tiểu hóa sai số bình phương trung bình kỳ vọng. Phép biến đổi (\ref{eq:ledoit_wolf_shrinkage}) bảo đảm $\tilde{\boldsymbol{\Sigma}}$ luôn xác định dương, đồng thời giữ nguyên cấu trúc tuyến tính $\delta_c(\mathbf{x}) = \tilde{\mathbf{w}}_c^\top \mathbf{x} + \tilde{b}_c$ với $\tilde{\mathbf{w}}_c = \tilde{\boldsymbol{\Sigma}}^{-1}\boldsymbol{\mu}_c$. Ngược lại, các mô hình tập hợp cây quyết định (như Random Forest, Extra Trees, XGBoost, LightGBM, CatBoost) phân hoạch không gian bằng các ngưỡng trực giao đơn biến $x_{ij} \le \tau$ nên dễ làm phân mảnh dữ liệu khi thông tin phân loại trải đều trên hàng nghìn biến thể độc lập.
+
+\section{Giải trình cộng tính dựa trên giá trị Shapley (\texttt{LinearSHAP})}
+
+Khung giải thích SHAP (\textit{SHapley Additive exPlanations})~\cite{lundberg2017unified} phân rã đầu ra dự đoán $f(\mathbf{x})$ thành tổng đóng góp của từng biến thể dựa trên lý thuyết trò chơi hợp tác:
+\begin{equation}
+	f(\mathbf{x}) = \phi_0 + \sum_{j=1}^{p} \phi_j, \qquad \phi_j = \sum_{S \subseteq F \setminus \{j\}} \frac{|S|! \, (p - |S| - 1)!}{p!} \left[ f_x(S \cup \{j\}) - f_x(S) \right],
+	\label{eq:shapley_value}
+\end{equation}
+trong đó $\phi_0 = \mathbb{E}[f(\mathbf{X})]$ là giá trị kỳ vọng nền và $f_x(S) = \mathbb{E}[f(\mathbf{X}) \mid \mathbf{X}_S = \mathbf{x}_S]$.
+
+Trên không gian biến thể đã được cắt tỉa liên kết gen (đạt tính độc lập thống kê gần đúng) kết hợp với bộ phân loại có hàm quyết định tuyến tính $f_c(\mathbf{x}) = \mathbf{w}_c^\top \mathbf{x} + b_c$ (bao gồm cả log-odds của \texttt{Logistic Regression} lẫn hàm điểm biệt thức của \texttt{Shrinkage LDA}), độ phức tạp tính toán của (\ref{eq:shapley_value}) giảm từ hàm mũ $\mathcal{O}(2^p)$ xuống tuyến tính $\mathcal{O}(p)$ thông qua công thức giải tích chính xác của \texttt{LinearSHAP}~\cite{lundberg2017unified}:
+\begin{equation}
+	\phi_{j,c}(f_c, \mathbf{x}) = w_{cj} \left( x_j - \mathbb{E}_{\mathbf{X} \sim \mathcal{D}_{\text{bg}}}[X_j] \right) = w_{cj} (x_j - 2\bar{p}_j),
+	\label{eq:linear_shap}
+\end{equation}
+với $2\bar{p}_j$ là liều lượng alen trung bình của biến thể $j$ trên toàn bộ tập dữ liệu huấn luyện nền $\mathcal{D}_{\text{bg}}$. Công thức (\ref{eq:linear_shap}) cung cấp lời giải thích tường minh về mặt di truyền: khi cá thể mang bản sao alen đặc trưng vượt mức trung bình quần thể ($x_j > 2\bar{p}_j$ và $w_{cj} > 0$), đóng góp $\phi_{j,c}$ mang giá trị dương và củng cố trực tiếp quyết định gán nhãn quần thể $c$. Đối với nhóm mô hình cây đối chứng ở Chương~\ref{chapter:Experiment}, thuật toán \texttt{TreeSHAP}~\cite{lundberg2017unified} được sử dụng để tính giá trị Shapley trong thời gian đa thức $\mathcal{O}(TLD^2)$.
+
+Chương này đã thiết lập bốn nền tảng toán học và thống kê trực tiếp định hình kiến trúc của hệ thống. Trên cơ sở đó, Chương~\ref{chapter:Methodology} tiếp theo sẽ trình bày chi tiết phương pháp đề xuất và quy trình thực thi pipeline suy luận nguồn gốc địa sinh học phân tầng hai tầng tích hợp giải trình \texttt{LinearSHAP}.
+
+\end{document}

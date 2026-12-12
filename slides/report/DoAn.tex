@@ -1,0 +1,302 @@
+% =================== CÀI ĐẶT CHUNG ===================
+\documentclass[a4paper, twoside]{report}
+\usepackage{scrextend}
+\changefontsizes{13pt}
+
+% =================== GÓI LỆNH BỐ CỤC & TRANG ===================
+\usepackage[top=2cm, bottom=2cm, left=3.5cm, right=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%
+	\fancyhf{}
+	\fancyfoot[RO,RE]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
+	\renewcommand{\footrulewidth}{0pt}}
+\setlength{\headheight}{16pt}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{pdflscape}
+\else
+  \usepackage{lscape}
+\fi
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{afterpage}
+
+% =================== GÓI LỆNH HÌNH ẢNH, BẢNG, CHÚ THÍCH ===================
+\usepackage{graphicx}
+\graphicspath{{Hinhve/}{../Hinhve/}{../../results/figures/}}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{capt-of}
+\captionsetup[table]{position=top}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% =================== GÓI LỆNH TOÁN HỌC & THUẬT TOÁN ===================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\theoremstyle{definition}
+\newtheorem{example}{Ví dụ}[chapter]
+\counterwithin{equation}{chapter}
+\renewcommand{\theequation}{PT \thechapter.\arabic{equation}}
+
+% Môi trường Thuật toán tương thích đồng thời XeTeX (Tectonic) và pdfLaTeX
+\floatstyle{ruled}
+\newfloat{algorithm}{htbp}{loa}[chapter]
+\floatname{algorithm}{Thuật toán}
+
+% =================== GÓI LỆNH NGÔN NGỮ & FONT (DUAL XeTeX / pdfLaTeX) ===================
+\ifPDFTeX
+  \usepackage[utf8]{vietnam}
+  \usepackage{times}
+\else
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}
+  \setsansfont{TeX Gyre Heros}
+  \setmonofont{DejaVu Sans Mono}[Scale=0.88]
+  \usepackage[vietnamese]{babel}
+\fi
+\usepackage{indentfirst}
+
+% =================== GÓI LỆNH MỤC LỤC & TIÊU ĐỀ ===================
+\usepackage{titlesec}
+\usepackage{titletoc}
+\setcounter{secnumdepth}{3}
+
+% =================== GÓI LỆNH TÀI LIỆU THAM KHẢO (IEEE BibTeX) ===================
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{appendix}
+\renewcommand\appendixname{PHỤ LỤC}
+\renewcommand\appendixpagename{PHỤ LỤC}
+\renewcommand\appendixtocname{PHỤ LỤC}
+
+% =================== GÓI CHO MÃ NGUỒN, LIÊN KẾT & KHUNG HỘP ===================
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  showstringspaces=false,
+  captionpos=b
+}
+\usepackage{xurl}
+\usepackage{fancybox}
+\usepackage{subfiles}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\title{\textbf{SUY LUẬN NGUỒN GỐC DI TRUYỀN (BGA) SỬ DỤNG MÔ HÌNH PHÂN TẦNG VÀ TRÍ TUỆ NHÂN TẠO GIẢI THÍCH}}
+\author{Họ và tên sinh viên}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  pdfborder={0 0 0},
+  pdftitle={Đồ án tốt nghiệp - Suy luận nguồn gốc di truyền (BGA) phân tầng}
+}
+\usepackage[all]{hypcap}
+
+% ========== ĐỊNH NGHĨA LẠI CÁC TIÊU ĐỀ (Chương, Mục) ==========
+\titleformat{\chapter}[block]
+  {\filcenter\bfseries\Large}
+  {CHƯƠNG \thechapter.\ }
+  {0pt}
+  {}
+\titlespacing*{\chapter}{0pt}{-20pt}{18pt}
+
+\titleformat{\section}[hang]{\bfseries\large}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1.2ex plus .2ex}
+
+\titleformat{\subsection}[hang]{\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1.3ex plus 1ex minus .2ex}{1.0ex plus .2ex}
+
+\titleformat{\subsubsection}[hang]{\itshape\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{1.1ex plus .8ex minus .2ex}{0.8ex plus .2ex}
+
+% ========== KHOẢNG CÁCH ĐOẠN & CÁC THIẾT LẬP KHÁC ==========
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{15pt}
+% Tự động điều chỉnh giãn cách từ để chống tràn lề phải với các từ khóa kỹ thuật dài
+\emergencystretch=2em
+\tolerance=1000
+\usepackage{outlines}
+
+\begin{document}
+
+	\subfile{Bia}
+	\pagestyle{plain}
+
+%	\newpage
+%	\pagenumbering{gobble}
+%	\subfile{Chuong/0_1_De_tai_TN}
+%
+	\newpage
+	\pagenumbering{gobble}
+	\subfile{Chuong/0_2_Loi_cam_on}
+
+	\newpage
+	\pagenumbering{roman}
+	\setcounter{page}{1}
+	\subfile{Chuong/0_3_Tom_tat_noi_dung}
+
+	\newpage
+	\subfile{Chuong/0_4_Tom_tat_noi_dung_English}
+
+	% ===================================================
+	% --- CÁC TRANG DANH MỤC ---
+	\newpage
+	\ifPDFTeX
+	  \renewcommand*\contentsname{MỤC LỤC}
+	  \renewcommand*\listfigurename{DANH MỤC HÌNH VẼ}
+	  \renewcommand*\listtablename{DANH MỤC BẢNG BIỂU}
+	  \renewcommand*\bibname{TÀI LIỆU THAM KHẢO}
+	\else
+	  \addto\captionsvietnamese{%
+	    \renewcommand*\contentsname{MỤC LỤC}%
+	    \renewcommand*\listfigurename{DANH MỤC HÌNH VẼ}%
+	    \renewcommand*\listtablename{DANH MỤC BẢNG BIỂU}%
+	    \renewcommand*\bibname{TÀI LIỆU THAM KHẢO}%
+	  }
+	  \renewcommand*\contentsname{MỤC LỤC}
+	  \renewcommand*\listfigurename{DANH MỤC HÌNH VẼ}
+	  \renewcommand*\listtablename{DANH MỤC BẢNG BIỂU}
+	  \renewcommand*\bibname{TÀI LIỆU THAM KHẢO}
+	\fi
+
+	\titlecontents{chapter}
+	[0.0cm]
+	{\bfseries\vspace{0.25cm}}
+	{{\bfseries CHƯƠNG \thecontentslabel.\ }}
+	{}
+	{\titlerule*[0.3pc]{.}\contentspage}
+
+	\titlecontents{section}
+	[0.5cm]
+	{\vspace{0.12cm}}
+	{\thecontentslabel\ }
+	{}
+	{\titlerule*[0.3pc]{.}\contentspage}
+
+	\titlecontents{subsection}
+	[1.2cm]
+	{\vspace{0.08cm}}
+	{\thecontentslabel\ }
+	{}
+	{\titlerule*[0.3pc]{.}\contentspage}
+
+	\tableofcontents
+	\thispagestyle{plain}
+	\cleardoublepage
+
+	\newpage
+	{\let\oldnumberline\numberline
+		\renewcommand{\numberline}{Hình~\oldnumberline}
+		\listoffigures}
+	\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC HÌNH VẼ}
+
+	\newpage
+	{\let\oldnumberline\numberline
+		\renewcommand{\numberline}{Bảng~\oldnumberline}
+		\listoftables}
+	\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+
+	\newpage
+	\chapter*{DANH MỤC TỪ VIẾT TẮT}
+	\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC TỪ VIẾT TẮT}
+	\subfile{Chuong/0_5_Danh_muc_viet_tat}
+
+	\newpage
+	\chapter*{DANH MỤC THUẬT NGỮ}
+	\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC THUẬT NGỮ}
+	\subfile{Chuong/0_6_Thuat_ngu}
+
+	% ===================================================
+	% --- NỘI DUNG CHÍNH ---
+	\cleardoublepage
+	\pagenumbering{arabic}
+
+	\pagestyle{fancy}
+	\fancyhf{}
+	\fancyhead[RE, LO]{\small\leftmark}
+	\fancyfoot[RE, LO]{\thepage}
+	\renewcommand{\headrulewidth}{0.4pt}
+
+	\chapter{GIỚI THIỆU ĐỀ TÀI}
+	\label{chapter:Introduction}
+	\subfile{Chuong/1_Gioi_thieu}
+
+	\newpage
+	\chapter{KHẢO SÁT BÀI TOÁN VÀ PHÂN TÍCH DỮ LIỆU}
+	\label{chapter:Related_works}
+	\subfile{Chuong/2_Khao_sat}
+
+	\newpage
+	\chapter{CƠ SỞ LÝ THUYẾT}
+	\label{chapter:Theory}
+	\subfile{Chuong/3_Cong_nghe}
+
+	\newpage
+	\chapter{PHƯƠNG PHÁP ĐỀ XUẤT VÀ KIẾN TRÚC PIPELINE}
+	\label{chapter:Methodology}
+	\subfile{Chuong/4_Ket_qua_thuc_nghiem}
+
+	\newpage
+	\chapter{KẾT QUẢ THỰC NGHIỆM VÀ PHÂN TÍCH CHẨN ĐOÁN}
+	\label{chapter:Experiment}
+	\subfile{Chuong/5_Giai_phap_dong_gop}
+
+	\newpage
+	\chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+	\label{chapter:Conclusion}
+	\subfile{Chuong/6_Ket_luan}
+
+	% ===================================================
+	% --- TÀI LIỆU THAM KHẢO ---
+	\cleardoublepage
+	\phantomsection
+	\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+	\bibliographystyle{ieeetr}
+	\bibliography{Danh_sach_tai_lieu_tham_khao}
+
+	% ===================================================
+	% --- PHỤ LỤC ---
+	\appendixpage
+	\appendices
+	\addappheadtotoc
+    
+    \titleformat{\chapter}[block]
+      {\filcenter\bfseries\Large}
+      {PHỤ LỤC \thechapter.\ }
+      {0pt}
+      {}
+
+%	\titleformat{\chapter}[hang]{\centering\bfseries\Large}{PHỤ LỤC \thechapter.\ }{0pt}{}
+	\titlespacing*{\chapter}{0pt}{-20pt}{18pt}
+
+	\titlecontents{chapter}
+	[0.0cm]
+	{\bfseries\vspace{0.25cm}}
+	{{\bfseries PHỤ LỤC \thecontentslabel.\ }}
+	{}
+	{\titlerule*[0.3pc]{.}\contentspage}
+
+	\chapter{CẤU HÌNH CHI TIẾT VÀ QUY TRÌNH TÁI LẬP HỆ THỐNG}
+	\subfile{Chuong/Phu_luc_A}
+
+\end{document}

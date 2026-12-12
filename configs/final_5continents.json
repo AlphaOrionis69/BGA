@@ -1,0 +1,84 @@
+{
+  "defaults": {
+    "n_splits": 5,
+    "random_state": 42
+  },
+  "continents": {
+    "AFR": {
+      "k": 1500,
+      "fs_method": "Pairwise_Fst",
+      "pool_size": 25000,
+      "fst_params": {
+        "denom_eps": 1e-5,
+        "weight_power": 1.5,
+        "top_m": 500,
+        "max_weight_ratio": 4.0
+      },
+      "fs_params": {}
+    },
+    "AMR": {
+      "k": 1000,
+      "fs_method": "SVM_RFE",
+      "pool_size": 12000,
+      "fst_params": {
+        "denom_eps": 1e-5,
+        "weight_power": 0.0,
+        "top_m": 500,
+        "max_weight_ratio": 1.0
+      },
+      "fs_params": {
+        "C": 0.05,
+        "max_iter": 1000,
+        "dual": true,
+        "drop_frac": 1000,
+        "min_step": 100,
+        "n_features_to_select": 100,
+        "coef_agg": "l2_sq"
+      }
+    },
+    "EAS": {
+      "k": 1000,
+      "fs_method": "Pairwise_Fst",
+      "pool_size": 20000,
+      "fst_params": {
+        "denom_eps": 1e-5,
+        "weight_power": 1.2,
+        "top_m": 500,
+        "max_weight_ratio": 3.5
+      },
+      "fs_params": {}
+    },
+    "EUR": {
+      "k": 3000,
+      "fs_method": "Pairwise_Fst",
+      "pool_size": 15000,
+      "fst_params": {
+        "denom_eps": 1e-5,
+        "weight_power": 1.5,
+        "top_m": 500,
+        "max_weight_ratio": 4.0
+      },
+      "fs_params": {}
+    },
+    "SAS": {
+      "k": 3000,
+      "fs_method": "SVM_RFE",
+      "pool_size": 15000,
+      "fst_params": {
+        "denom_eps": 1e-5,
+        "weight_power": 1.5,
+        "top_m": 500,
+        "max_weight_ratio": 4.0
+      },
+      "fs_params": {
+        "C": 0.05,
+        "max_iter": 1500,
+        "dual": true,
+        "drop_frac": 0.2,
+        "min_step": 100,
+        "n_features_to_select": 100,
+        "coef_agg": "max_abs"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+Chương này trình bày bối cảnh bài toán suy luận nguồn gốc địa sinh học đa cấp độ, phân tích các thách thức kỹ thuật cốt lõi và xác lập mục tiêu, đóng góp chính cùng bố cục tổng thể của báo cáo.
+
+\section{Đặt vấn đề}
+
+Suy luận nguồn gốc địa sinh học (Biogeographical Ancestry -- BGA) là bài toán xác định xuất xứ địa lý và cấu trúc quần thể tổ tiên của một cá thể dựa trên các biến thể đa hình đơn nucleotide (Single Nucleotide Polymorphism -- SNP) trên nhiễm sắc thể thường. Trên hệ quy chiếu chuẩn quốc tế \textit{1000 Genomes Project Phase 3}, cấu trúc di truyền quần thể người được phân chia theo hai cấp độ: cấp độ vĩ mô gồm $5$ siêu quần thể lục địa (\texttt{AFR}, \texttt{AMR}, \texttt{EAS}, \texttt{EUR}, \texttt{SAS}) và cấp độ vi mô gồm $26$ phân quần thể nội vùng chi tiết.
+
+Việc suy luận BGA chính xác ở cả hai cấp độ đóng vai trò nền tảng trong nhiều bài toán tin sinh học và y sinh: giúp hiệu chỉnh nhiễu phân tầng quần thể trong các nghiên cứu kết hợp toàn hệ gen (GWAS), hỗ trợ cá thể hóa dược di truyền theo đặc thù từng nhóm dân cư, và cung cấp bằng chứng định lượng minh bạch trong khoa học hình sự. Đặc biệt, trong các ứng dụng đòi hỏi độ tin cậy cao, hệ thống không thể hoạt động như một mô hình hộp đen thuần túy mà cần giải trình rõ mức độ đóng góp của từng biến thể SNP vào kết quả dự đoán.
+
+\section{Bối cảnh nghiên cứu và các thách thức kỹ thuật}
+
+Các nghiên cứu trước đây đã xây dựng nhiều bộ chỉ thị thông tin tổ tiên (AISNPs) gọn nhẹ như \texttt{Kidd-55}, \texttt{Seldin-128} hay \texttt{Combined-170} kết hợp với các mô hình thống kê và học máy có giám sát (SVM, Logistic Regression, Random Forest). Ở cấp độ $5$ siêu quần thể lục địa, các phương pháp này dễ dàng đạt độ chính xác xấp xỉ $99\%$.
+
+Tuy nhiên, khi mở rộng xuống độ phân giải $26$ phân quần thể nội vùng, các hướng tiếp cận hiện hành gặp bốn thách thức kỹ thuật lớn:
+\begin{enumerate}[label=(\roman*)]
+	\item \textbf{Suy giảm hiệu năng của mô hình phân loại phẳng:} Các bộ AISNP truyền thống được tuyển chọn dựa trên mức độ phân hóa tần số alen giữa các châu lục. Khi dùng trực tiếp trong bài toán phân loại phẳng $26$ lớp, độ chính xác sụt giảm mạnh xuống còn khoảng $44,7\%$ đến $48,3\%$ do thiếu thông tin phân biệt giữa các cộng đồng láng giềng trong cùng một vùng.
+	\item \textbf{Chồng lấn đặc trưng giữa các phân quần thể gần:} Nhiều cặp lớp trong cùng khu vực địa lý có khoảng cách di truyền rất nhỏ (như \texttt{ESN}--\texttt{YRI} tại châu Phi, \texttt{CEU}--\texttt{GBR} tại châu Âu hay \texttt{CHB}--\texttt{CHS} tại Đông Á), đòi hỏi cơ chế chọn lọc đặc trưng ưu tiên riêng cho các cặp lớp khó phân tách.
+	\item \textbf{Nguy cơ rò rỉ dữ liệu trong không gian số chiều lớn ($p \gg n$):} Dữ liệu hệ gen chứa hàng trăm nghìn biến thể trong khi cỡ mẫu mỗi vùng chỉ khoảng vài trăm cá thể. Mọi bước lọc thống kê và chọn đặc trưng bắt buộc phải được cô lập hoàn toàn bên trong từng vòng kiểm định chéo lồng nhau (\textit{Nested Cross-Validation}) để bảo đảm tính khách quan.
+	\item \textbf{Thiếu tính khả giải xuyên suốt các tầng quyết định:} Các hệ thống phân cấp hiện có chủ yếu chỉ xuất nhãn dự đoán cuối cùng mà chưa tích hợp công cụ trí tuệ nhân tạo giải thích (XAI) đồng bộ ở cả tầng lục địa lẫn tầng nội vùng.
+\end{enumerate}
+
+\section{Mục tiêu nghiên cứu và khung giải pháp đề xuất}
+
+Đề tài hướng tới xây dựng hệ thống suy luận BGA phân tầng hai tầng tích hợp giải trình \texttt{LinearSHAP} trên bộ dữ liệu \textit{1000 Genomes Project Phase 3} với bốn nội dung trọng tâm:
+\begin{itemize}[leftmargin=1.1cm]
+	\item \textbf{Tiền xử lý hệ gen hai cấp độ:} Sử dụng bộ công cụ \texttt{PLINK v1.90} để chuẩn hóa tập hợp nhất \texttt{Combined-170} ở cấp độ toàn cầu và lọc nhiễu chất lượng cao ($\text{MAF} \ge 0,05$, $\text{HWE} > 10^{-5}$, cắt tỉa liên kết gen $r^2 < 0,1$) cho dữ liệu toàn hệ gen ở cấp độ nội vùng.
+	\item \textbf{Kiến trúc phân tầng tách biệt không gian đặc trưng:} Tầng~1 rút gọn bộ panel lục địa xuống còn $50$~AISNPs tối thiểu để định tuyến siêu quần thể. Tầng~2 khai phá độc lập năm bộ chỉ thị chuyên biệt theo từng châu lục (tổng $9.500$~SNPs) bằng cách kết hợp chỉ số phân hóa $F_{ST}$ đối kháng có trọng số cặp khó, hồi quy thưa \texttt{L1\_Lasso}, \texttt{SVM-RFE} và cơ chế đồng thuận đa vòng lặp (\textit{Plan-B Stability Selection}).
+	\item \textbf{Kiểm định chống rò rỉ dữ liệu nghiêm ngặt:} Đánh giá toàn bộ quy trình dưới giao thức kiểm định chéo phân tầng lồng nhau 5-Fold (\textit{5-Fold Stratified Nested CV}), đồng thời đối chiếu trực tiếp giữa họ mô hình cây quyết định và mô hình tuyến tính/biệt thức có co rút hiệp phương sai (\texttt{Shrinkage LDA}).
+	\item \textbf{Giải trình \texttt{LinearSHAP} hai tầng:} Tích hợp bộ giải thích \texttt{LinearSHAP} trên nền phân phối đầy đủ nhằm cung cấp biểu đồ đóng góp đặc trưng toàn cục (Beeswarm) và hồ sơ suy luận từng mẫu cá thể (Waterfall) ở cả hai tầng.
+\end{itemize}
+
+\section{Đóng góp chính của Project I}
+
+Project đạt được bốn đóng góp chính sau:
+\begin{enumerate}
+	\item Đề xuất kiến trúc phân loại phân cấp hai tầng chuyên biệt hóa tập đặc trưng, khắc phục triệt để hạn chế suy giảm độ chính xác của mô hình phân loại phẳng trên bài toán $26$ phân quần thể.
+	\item Xây dựng quy trình khai phá chỉ thị nội vùng kết hợp $F_{ST}$ có trọng số, \texttt{L1\_Lasso}, \texttt{SVM-RFE} và cơ chế đồng thuận Plan~B, xác lập bộ panel gồm $9.550$~SNPs ($50$~SNPs Tầng~1 và $9.500$~SNPs Tầng~2) được kiểm chứng chặt chẽ dưới giao thức 5-Fold Nested CV.
+	\item Thực hiện đối chiếu thực nghiệm không rò rỉ giữa họ mô hình cây (\texttt{TreeSHAP}) và mô hình tuyến tính/biệt thức (\texttt{LinearSHAP}), làm rõ ưu thế của mô hình tuyến tính trên bài toán phân giải biến thể đa gen số chiều lớn.
+	\item Hoàn thiện phần mềm tự động hóa toàn trình từ tiền xử lý dữ liệu, kiểm định chéo đến suy luận và xuất báo cáo giải trình \texttt{LinearSHAP} hai tầng.
+\end{enumerate}
+
+\section{Bố cục báo cáo}
+
+Phần còn lại của báo cáo gồm năm chương. Chương~\ref{chapter:Related_works} khảo sát các nghiên cứu liên quan về suy luận nguồn gốc địa sinh học và phân tích đặc điểm bộ dữ liệu \textit{1000 Genomes Project Phase 3}. Chương~\ref{chapter:Theory} trình bày cơ sở lý thuyết về thống kê di truyền quần thể, các thuật toán chọn lọc đặc trưng trong không gian $p \gg n$, mô hình phân loại tuyến tính/biệt thức co rút và giải trình \texttt{LinearSHAP}. Chương~\ref{chapter:Methodology} mô tả chi tiết phương pháp đề xuất, kiến trúc pipeline hai tầng và quy trình huấn luyện, kiểm định của hệ thống. Chương~\ref{chapter:Experiment} trình bày thiết lập thực nghiệm, kết quả đánh giá đối chứng và phân tích giải trình trên các mẫu kiểm thử. Cuối cùng, Chương~\ref{chapter:Conclusion} tổng kết các kết quả đạt được, nêu rõ hạn chế và đề xuất hướng phát triển tiếp theo.
+
+\end{document}

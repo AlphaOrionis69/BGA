@@ -1,0 +1,36 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+\begin{description}[leftmargin=0.6cm, style=nextline, itemsep=6pt]
+	\item[\textbf{Alen (Allele)}]
+	Các biến thể khác nhau của cùng một vị trí di truyền (locus) trên nhiễm sắc thể. Trong dữ liệu SNP nhị phân, mỗi locus có một alen tham chiếu (\textit{Reference allele}) và một alen thay thế (\textit{Alternative allele}).
+
+	\item[\textbf{Mã hóa kiểu gen cộng gộp (Additive Genotype Encoding)}]
+	Phép ánh xạ kiểu gen lưỡng bội của một cá thể tại một locus SNP thành giá trị số nguyên $\{0, 1, 2\}$, biểu thị số bản sao của alen thay thế mà cá thể đó mang ($0$: đồng hợp tử tham chiếu, $1$: dị hợp tử, $2$: đồng hợp tử thay thế).
+
+	\item[\textbf{Đa hình đơn nucleotide giàu thông tin nguồn gốc (AISNP)}]
+	Các biến thể SNP có sự chênh lệch lớn về tần số alen giữa các quần thể người ở những khu vực địa lý khác nhau, cho phép suy luận nguồn gốc tổ tiên của một mẫu ADN.
+
+	\item[\textbf{Mất cân bằng liên kết gen (Linkage Disequilibrium -- LD)}]
+	Hiện tượng các alen tại hai hoặc nhiều locus nằm gần nhau trên cùng một nhiễm sắc thể có xu hướng di truyền cùng nhau với tần suất cao hơn mức kỳ vọng ngẫu nhiên, gây dư thừa thông tin thống kê nếu không được cắt tỉa (\textit{LD pruning}).
+
+	\item[\textbf{Chỉ số cố định quần thể ($F_{ST}$)}]
+	Thước đo chuẩn trong di truyền học quần thể phản ánh tỷ lệ phương sai di truyền giữa các quần thể con so với tổng phương sai di truyền của toàn quần thể. Giá trị $F_{ST}$ càng lớn chứng tỏ mức độ biệt hóa di truyền giữa hai quần thể càng rõ rệt.
+
+	\item[\textbf{Pha trộn di truyền (Genetic Admixture)}]
+	Quá trình hình thành một quần thể mới thông qua sự giao thoa và kết hợp vốn gen từ hai hay nhiều quần thể tổ tiên vốn từng cách ly về mặt địa lý (ví dụ: các quần thể châu Mỹ \texttt{AMR} hoặc người Mỹ gốc Phi \texttt{ASW}).
+
+	\item[\textbf{Tác động đa gen cộng gộp (Polygenic Additive Effects)}]
+	Cơ chế di truyền trong đó đặc điểm phân biệt giữa các quần thể láng giềng không do một vài biến thể đơn lẻ quyết định mà là sự tích lũy tuyến tính của hàng trăm đến hàng nghìn biến thể có hiệu ứng nhỏ trên toàn hệ gen.
+
+%	\item[\textbf{Kiểm định chéo lồng nhau (Nested Cross-Validation)}]
+%	Giao thức đánh giá mô hình học máy trong đó toàn bộ quy trình tiền xử lý, tính chỉ số thống kê và chọn lọc đặc trưng được đóng gói nghiêm ngặt bên trong từng tập huấn luyện của vòng lặp ngoài, ngăn chặn hoàn toàn rò rỉ dữ liệu từ tập kiểm thử.
+%
+%	\item[\textbf{Chọn lọc ổn định đồng thuận (Stability Selection / Plan-B Consensus)}]
+%	Kỹ thuật trích xuất tập đặc trưng cố định bằng cách tổng hợp tần suất xuất hiện và thứ hạng của từng biến thể qua nhiều vòng lặp lấy mẫu con (các fold huấn luyện), giúp loại bỏ nhiễu chọn lọc ngẫu nhiên.
+%
+%	\item[\textbf{Giá trị Shapley và \texttt{LinearSHAP}}]
+%	Phương pháp giải trình lý thuyết trò chơi phân rã chính xác đầu ra log-odds của mô hình tuyến tính thành tổng đóng góp biên của từng biến thể SNP so với kỳ vọng nền của quần thể tham chiếu.
+\end{description}
+
+\end{document}

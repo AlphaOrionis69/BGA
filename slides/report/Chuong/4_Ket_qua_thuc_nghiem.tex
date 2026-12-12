@@ -1,0 +1,227 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+Trên nền tảng các đại lượng thống kê di truyền quần thể, kỹ thuật chọn lọc đặc trưng và lý thuyết giá trị Shapley đã trình bày ở Chương~\ref{chapter:Theory}, chương này đi sâu mô tả phương pháp đề xuất và kiến trúc pipeline hoàn chỉnh của hệ thống suy luận nguồn gốc địa sinh học phân tầng hai tầng. Nội dung chương được tổ chức thành năm phần chính: Mục~4.1 giới thiệu kiến trúc tổng thể của hệ thống từ khâu xử lý dữ liệu thô tới suy luận và giải trình hai tầng; Mục~4.2 trình bày quy trình tiền xử lý, chuẩn hóa kiểu gen và cắt tỉa liên kết gen bằng công cụ \texttt{PLINK v1.90}; Mục~4.3 mô tả cơ chế định tuyến siêu quần thể lục địa tại Tầng~1; Mục~4.4 phân tích chi tiết quy trình khai phá chỉ thị nội vùng tại Tầng~2 với thuật toán xếp hạng $F_{ST}$ đối kháng xoay vòng mượt có trọng số, loại bỏ đặc trưng đệ quy hình học và cơ chế đồng thuận đa fold Plan~B; và Mục~4.5 trình bày việc tích hợp khung trí tuệ nhân tạo giải thích \texttt{LinearSHAP} trên nền phân phối đầy đủ cùng kiến trúc đóng gói mô hình phục vụ suy luận thực tế.
+
+\section{Kiến trúc tổng thể hệ thống suy luận BGA phân tầng hai tầng}
+
+Để khắc phục hiện tượng suy giảm độ chính xác của các bộ phân loại phẳng khi đồng thời phân biệt hai mươi sáu phân quần thể, hệ thống được thiết kế theo kiến trúc phân cấp hai tầng tách biệt hoàn toàn không gian đặc trưng theo quy mô phân hóa di truyền. Gọi $\mathcal{S} = \{\text{AFR}, \text{AMR}, \text{EAS}, \text{EUR}, \text{SAS}\}$ là tập hợp năm siêu quần thể lục địa và $\mathcal{P}_s$ là tập hợp các phân quần thể nội vùng trực thuộc siêu quần thể $s \in \mathcal{S}$ sao cho $\bigsqcup_{s \in \mathcal{S}} \mathcal{P}_s = \mathcal{P}$ với $|\mathcal{P}| = 26$. Đối với một cá thể cần suy luận có vectơ kiểu gen đầu vào $\mathbf{x}$, quy tắc ra quyết định phân tầng được thực hiện tuần tự qua hai giai đoạn:
+\begin{equation}
+	\hat{s} = \arg\max_{s \in \mathcal{S}} P^{(1)}\!\left(y^{(1)} = s \mid \mathbf{x}^{(1)}\right), \qquad
+	\hat{p} = \arg\max_{p \in \mathcal{P}_{\hat{s}}} P^{(2)}_{\hat{s}}\!\left(y^{(2)} = p \mid \mathbf{x}^{(2)}_{\hat{s}}\right),
+	\label{eq:hierarchical_decision_rule}
+\end{equation}
+trong đó $\mathbf{x}^{(1)} \in \{0, 1, 2\}^{50}$ là vectơ kiểu gen trên tập 50~AISNPs định tuyến toàn cầu ở Tầng~1, và $\mathbf{x}^{(2)}_{\hat{s}} \in \{0, 1, 2\}^{k_{\hat{s}}}$ là vectơ kiểu gen trên tập chỉ thị nội vùng chuyên biệt của siêu quần thể $\hat{s}$ ở Tầng~2.
+
+\begin{figure}[htb!]
+	\centering
+	\resizebox{0.94\textwidth}{!}{%
+	\begin{tikzpicture}[
+		font=\small\linespread{1.0}\selectfont,
+		>=Stealth,
+		box/.style={
+			rectangle,
+			rounded corners=4pt,
+			draw=#1!65!black,
+			fill=#1!10,
+			line width=0.85pt,
+			align=center,
+			inner sep=5.5pt
+		},
+		branchbox/.style={
+			box=#1,
+			text width=7.5cm
+		},
+		arrow/.style={
+			->,
+			line width=0.9pt,
+			draw=black!80,
+			rounded corners=3pt
+		}
+	]
+
+		% 1. Khối dữ liệu nguồn trên cùng
+		\node[box=blue, text width=15.2cm] (data) at (0, 0) {
+			\textbf{Dữ liệu hệ gen 1000 Genomes Project Phase 3}: 2.504 mẫu gốc $\rightarrow$ Đồng bộ hóa QC còn \textbf{2.490 mẫu} (26 phân quần thể)
+		};
+
+		% 2. Hàng Tiền xử lý
+		\coordinate (row1_top) at ($(data.south)+(0, -0.48)$);
+		\node[branchbox=teal, anchor=north, minimum height=1.55cm] (prep2) at (5.35, 0 |- row1_top) {
+			\textbf{Tiền xử lý Tầng 2 (\texttt{PLINK v1.90})}\\[1.5pt]
+			Lọc $\text{MAF} \ge 0,05$, $\text{HWE} > 10^{-5}$, $\text{LD} r^2 < 0,1$\\
+			Kho biến thể độc lập: \textbf{420.940 SNPs} (5 vùng)
+		};
+		\node[branchbox=teal, minimum height=1.55cm] (prep1) at (-5.35, 0 |- prep2.center) {
+			\textbf{Tiền xử lý Tầng 1 (Toàn cầu)}\\[1.5pt]
+			Trích xuất Ensembl REST API\\
+			Hợp nhất \texttt{Combined-170} (168 SNPs sạch)
+		};
+
+		% 3. Hàng Mô hình phân loại Tầng 1 & Tầng 2
+		\coordinate (row2_top) at ($(prep2.south)+(0, -0.48)$);
+		\node[branchbox=orange, anchor=north, minimum height=2.05cm] (l2) at (5.35, 0 |- row2_top) {
+			\textbf{Tầng 2: Phân giải nội vùng (9.500 SNPs)}\\[1.5pt]
+			5 mô-đun (\textit{Weighted $F_{ST}$}, \texttt{SVM-RFE}, \textit{Plan B}):\\
+			\texttt{AFR}(1.500), \texttt{AMR}(1.000), \texttt{EAS}(1.000), \texttt{EUR}(3.000), \texttt{SAS}(3.000)\\
+			Bộ phân loại \texttt{Shrinkage LDA / LR (C=1.0)} $\rightarrow$ Nhãn $\hat{p}$
+		};
+		\node[branchbox=orange, minimum height=2.05cm] (l1) at (-5.35, 0 |- l2.center) {
+			\textbf{Tầng 1: Định tuyến siêu quần thể}\\[1.5pt]
+			Chọn lọc \textbf{50 AISNPs} (\texttt{L1-Lasso} / \texttt{SVM-RFE})\\
+			Bộ phân loại \texttt{LR (C=1.0)} $\rightarrow$ Nhãn $\hat{s} \in \mathcal{S}$
+		};
+
+		% 4. Hàng Giải trình LinearSHAP hai tầng
+		\coordinate (row3_top) at ($(l2.south)+(0, -0.48)$);
+		\node[branchbox=purple, anchor=north, minimum height=1.35cm] (shap2) at (5.35, 0 |- row3_top) {
+			\textbf{Giải trình \texttt{LinearSHAP} Tầng 2}\\[1.5pt]
+			Nền đầy đủ theo vùng -- Bằng chứng cấp tiểu quần thể
+		};
+		\node[branchbox=purple, minimum height=1.35cm] (shap1) at (-5.35, 0 |- shap2.center) {
+			\textbf{Giải trình \texttt{LinearSHAP} Tầng 1}\\[1.5pt]
+			Nền đầy đủ ($N = 2.490$) -- Bằng chứng cấp châu lục
+		};
+
+		% 5. Khối Đầu ra tổng hợp bên dưới
+		\coordinate (row4_top) at ($(shap2.south)+(0, -0.48)$);
+		\node[box=green!70!black, text width=16.0cm, anchor=north] (output) at (0, 0 |- row4_top) {
+			\textbf{Đầu ra hệ thống (9.550 SNPs)}: Dự đoán phân quần thể (26 lớp) + Biểu đồ Beeswarm toàn cục \& Waterfall cá thể
+		};
+
+		% ================= ĐƯỜNG NỐI MŨI TÊN =================
+		\coordinate (split_top) at ($(data.south)+(0, -0.24)$);
+		\draw[line width=0.9pt, draw=black!80] (data.south) -- (split_top);
+		\draw[arrow] (split_top) -| (prep1.north);
+		\draw[arrow] (split_top) -| (prep2.north);
+
+		\draw[arrow] (prep1.south) -- (l1.north);
+		\draw[arrow] (prep2.south) -- (l2.north);
+		\draw[arrow] (l1.south) -- (shap1.north);
+		\draw[arrow] (l2.south) -- (shap2.north);
+
+		\draw[arrow, line width=1.05pt, draw=orange!75!black]
+			(l1.east) -- node[above=1.5pt, font=\footnotesize\bfseries, text=black, align=center] {Định tuyến\\$\hat{s}$} (l2.west);
+
+		\coordinate (merge_bot) at ($(output.north)+(0, 0.24)$);
+		\draw[line width=0.9pt, draw=black!80] (shap1.south) |- (merge_bot);
+		\draw[line width=0.9pt, draw=black!80] (shap2.south) |- (merge_bot);
+		\draw[arrow] (merge_bot) -- (output.north);
+
+	\end{tikzpicture}}
+	\caption{Kiến trúc tổng thể hệ thống suy luận nguồn gốc địa sinh học phân tầng hai tầng tích hợp giải trình \texttt{LinearSHAP}.}
+	\label{fig:system_architecture}
+\end{figure}
+
+Toàn bộ luồng xử lý đầu-cuối của hệ thống được minh họa trên Hình~\ref{fig:system_architecture} và chia thành bốn khối chức năng liên kết chặt chẽ: (i) khối tiền xử lý và chuẩn hóa dữ liệu hai cấp độ; (ii) mô-đun định tuyến siêu quần thể Tầng~1 sử dụng 50~AISNPs; (iii) năm mô-đun phân giải phân quần thể Tầng~2 hoạt động độc lập theo từng châu lục với tổng quy mô 9.500~SNPs; và (iv) tầng giải trình trí tuệ nhân tạo \texttt{LinearSHAP} song hành ở cả hai bước suy luận.
+
+\section{Quy trình tiền xử lý và chuẩn hóa dữ liệu hai cấp độ}
+
+Để bảo đảm tính nhất quán giữa dữ liệu huấn luyện, dữ liệu kiểm định chéo và dữ liệu suy luận mẫu đơn lẻ, quy trình tiền xử lý được thiết kế thành hai nhánh song song tương ứng với yêu cầu của từng tầng:
+
+\begin{enumerate}[label=(\roman*)]
+	\item \textbf{Chuẩn hóa ma trận đặc trưng toàn cầu cho Tầng 1:} Từ danh sách 170 biến thể hợp nhất của hai bộ chỉ thị chuẩn \texttt{Kidd-55} và \texttt{Seldin-128} (\texttt{Combined-170})~\cite{pakstis2019population}, hệ thống truy vấn siêu dữ liệu tọa độ nhiễm sắc thể và alen tham chiếu thông qua giao diện lập trình Ensembl REST API trên hệ quy chiếu GRCh37. Sau khi loại bỏ 2 biến thể không thỏa mãn tính chất nhị alen hoặc bị khuyết thông tin ánh xạ, kiểu gen của 2.504 cá thể gốc được mã hóa về các giá trị rời rạc $\{0, 1, 2\}$, thu được ma trận sạch gồm 168 đặc trưng không chứa giá trị khuyết.
+	\item \textbf{Kiểm soát chất lượng và cắt tỉa liên kết gen cho Tầng 2 bằng \texttt{PLINK v1.90}:} Dữ liệu biến thể toàn hệ gen (VCF) của từng siêu quần thể được tách riêng và đưa qua chuỗi bộ lọc chuẩn tin sinh học bằng công cụ \texttt{PLINK v1.90}~\cite{purcell2007plink}. Cụ thể, các biến thể phải thỏa mãn đồng thời bốn điều kiện: giữ lại duy nhất biến thể SNP nhị alen trên 22 cặp nhiễm sắc thể thường; tần số alen phụ $\text{MAF} \ge 0,05$ (\texttt{--maf 0.05}); tỷ lệ gọi kiểu gen trên toàn bộ mẫu đạt trên 99\% (\texttt{--geno 0.01}); và giá trị kiểm định cân bằng Hardy--Weinberg thỏa mãn $p_{\text{HWE}} > 10^{-5}$ (\texttt{--hwe 1e-5}). Ở cấp độ cá thể, các mẫu có tỷ lệ khuyết kiểu gen vượt quá 2\% (\texttt{--mind 0.02}) bị loại bỏ, qua đó chuẩn hóa tập dữ liệu từ 2.504 mẫu gốc xuống còn đúng 2.490 mẫu đồng bộ. Cuối cùng, thuật toán cắt tỉa mất cân bằng liên kết (\texttt{--indep-pairwise 500 kb 50 0.1}) được thực thi với cửa sổ trượt 500~kb, bước nhảy 50 biến thể và ngưỡng tương quan $r^2 < 0,1$, giúp loại bỏ dư thừa cộng tuyến và giữ lại kho biến thể độc lập gồm 420.940~SNPs trên năm châu lục.
+\end{enumerate}
+
+\section{Thiết kế Tầng 1: Định tuyến siêu quần thể lục địa}
+
+Nhiệm vụ của Tầng~1 là phân loại chính xác một cá thể vào một trong năm siêu quần thể lục địa với chi phí xét nghiệm tối thiểu. Thay vì sử dụng toàn bộ 168 biến thể của bộ \texttt{Combined-170}, hệ thống thực hiện khảo sát chọn lọc đặc trưng bên trong giao thức kiểm định chéo lồng nhau 5-Fold (\textit{5-Fold Stratified Nested CV}) qua các mức kích thước $k \in \{5, 10, 15, 20, 30, 40, 50, 75, 100, 125, 150\}$ đối với ba phương pháp xếp hạng: thống kê $F_{ST}$ đối kháng cặp xoay vòng (\texttt{Pairwise\_Fst}), hồi quy điều chuẩn thưa (\texttt{L1\_Lasso}) và loại bỏ đặc trưng đệ quy (\texttt{SVM\_RFE}).
+
+Kết quả đánh giá thực nghiệm trên dữ liệu đồng bộ cho thấy tại ngưỡng kích thước $k = 50$ biến thể (giảm hơn 70\% số lượng chỉ thị so với toàn bộ bộ \texttt{Combined-170}), bộ phân loại hồi quy logistic điều chuẩn $L_2$ với tham số $C = 1,0$ (\texttt{LR\_C1.0}) đạt độ chính xác trung bình trên 98,4\% với độ lệch chuẩn thấp giữa các fold. Trong đó, phương pháp chọn lọc bằng \texttt{L1\_Lasso} đạt hiệu năng tối ưu nhất tại mốc $k = 50$ (98,40\% độ chính xác), nhỉnh hơn so với phương pháp \texttt{SVM\_RFE} được dùng trong cấu hình khởi tạo của pipeline sản phẩm, đồng thời duy trì khả năng nhận diện gần như tuyệt đối trên các nhóm Châu Phi, Đông Á, Châu Âu và Nam Á. Vì vậy, bộ chỉ thị rút gọn gồm 50~AISNPs kết hợp cùng mô hình \texttt{LR\_C1.0} được lựa chọn làm bộ định tuyến chuẩn của Tầng~1.
+
+\section{Thiết kế Tầng 2: Khai phá chỉ thị nội vùng và đồng thuận Plan B}
+
+Khác với Tầng~1 vốn dựa trên các panel toàn cầu có sẵn, Tầng~2 thực hiện khai phá trực tiếp từ kho biến thể độc lập của từng châu lục (từ 60.749 đến 139.367~SNPs) để trích xuất tập đặc trưng tối ưu cho bài toán phân loại nội vùng. Quy trình này gồm ba bước kỹ thuật then chốt.
+
+\subsection{Xếp hạng lọc theo $F_{ST}$ đối kháng xoay vòng mượt có trọng số}
+
+Khi phân loại các phân quần thể trong cùng một châu lục, phương pháp xếp hạng xoay vòng đồng đều theo từng cặp quần thể (\textit{uniform round-robin}) có nhược điểm là phân bổ cùng một hạn ngạch chỉ thị cho cả những cặp rất dễ tách biệt lẫn những cặp có khoảng cách di truyền cực gần. Để khắc phục, hệ thống đề xuất thuật toán \textit{Weighted Smooth Round-Robin Pairwise $F_{ST}$}.
+
+Xét một siêu quần thể $s \in \mathcal{S}$ gồm $K_s$ phân quần thể và tập tất cả các cặp phân quần thể $\mathcal{E}_s = \{(u, v) : 1 \le u < v \le K_s\}$ với $|\mathcal{E}_s| = \binom{K_s}{2}$. Trên tập mẫu huấn luyện, với mỗi cặp $e = (u, v) \in \mathcal{E}_s$ và mỗi biến thể $j$, hệ thống tính chỉ số $F_{ST}^{(e)}(j)$ theo công thức (\ref{eq:pairwise_fst}) (gán bằng $0$ nếu mẫu số $4\bar{p}_e(1 - \bar{p}_e) \le \epsilon_{\text{denom}}$ với $\epsilon_{\text{denom}} = 10^{-5}$) và sắp xếp các biến thể theo thứ tự giảm dần thành danh sách xếp hạng $\pi_e$. Mức độ phân hóa đặc trưng của cặp $e$ được đo bằng giá trị $F_{ST}$ trung bình của $M = \text{top\_m}$ biến thể dẫn đầu ($M = 500$):
+\begin{equation}
+	\bar{F}_{ST,\text{top}}^{(e)} = \frac{1}{M} \sum_{r=1}^{M} F_{ST}^{(e)}\!\left(\pi_e(r)\right).
+	\label{eq:pair_top_fst}
+\end{equation}
+
+Cặp phân quần thể nào có giá trị $\bar{F}_{ST,\text{top}}^{(e)}$ càng nhỏ thì mức độ tương đồng di truyền càng cao và càng cần nhiều biến thể vi sai để phân tách. Do đó, trọng số ưu tiên $w_e$ của cặp $e$ được xác định theo lũy thừa nghịch đảo có giới hạn trần:
+\begin{equation}
+	\tilde{w}_e = \left( \frac{1}{\bar{F}_{ST,\text{top}}^{(e)} + 10^{-6}} \right)^{\gamma}, \qquad
+	w_e = \min\!\left( \frac{\tilde{w}_e}{\min_{e' \in \mathcal{E}_s} \tilde{w}_{e'}}, \, R_{\max} \right),
+	\label{eq:pair_difficulty_weight}
+\end{equation}
+trong đó $\gamma \ge 0$ (\texttt{weight\_power}) điều chỉnh mức độ khuếch đại ưu tiên cho các cặp khó (khi $\gamma = 0$ thì $w_e = 1$ tương ứng với xoay vòng đồng đều) và $R_{\max} > 0$ (\texttt{max\_weight\_ratio}) giới hạn tỷ lệ trọng số tối đa nhằm tránh hiện tượng một cặp cực khó chiếm dụng toàn bộ ngân sách đặc trưng.
+
+Trong quá trình tuyển chọn tập ứng viên kích thước $L_{\text{pool}}$ (\texttt{pool\_size}), hệ thống duy trì bộ đếm $c_e$ ghi nhận số lượng biến thể đã được lấy từ cặp $e$ (khởi tạo $c_e = 0$). Tại mỗi bước lặp, thuật toán chọn cặp $e^*$ có tỷ số phân bổ chuẩn hóa nhỏ nhất:
+\begin{equation}
+	e^* = \arg\min_{e \in \mathcal{E}_s} \frac{c_e}{w_e},
+	\label{eq:smooth_round_robin_pick}
+\end{equation}
+lấy biến thể đứng đầu chưa từng được chọn trong danh sách $\pi_{e^*}$, đưa vào kho ứng viên và cập nhật $c_{e^*} \leftarrow c_{e^*} + 1$. Cơ chế điều phối mượt (\ref{eq:smooth_round_robin_pick}) bảo đảm các biến thể được phân bổ liên tục, không bị giật cục theo khối và tỷ lệ thuận chính xác với độ khó di truyền của từng cặp quần thể.
+
+\subsection{Tinh lọc đa biến và loại bỏ đặc trưng đệ quy hình học}
+
+Sau khi sàng lọc kho ứng viên kích thước $L_{\text{pool}} \in [12.000, 25.000]$ biến thể từ không gian toàn hệ gen nội vùng, hệ thống áp dụng bước tinh lọc thứ hai để rút gọn về đúng $k_s$ chỉ thị tối ưu cho từng châu lục. Đối với các siêu quần thể có cấu trúc phân hóa nhiều chiều như Châu Phi (\texttt{AFR}), Đông Á (\texttt{EAS}) và Châu Âu (\texttt{EUR}), thứ hạng trực tiếp từ \textit{Weighted Smooth Round-Robin Pairwise $F_{ST}$} đã bảo toàn đồng đều thông tin trên toàn bộ các cặp quần thể mà không làm mất các biến thể tín hiệu yếu. Ngược lại, đối với Châu Mỹ (\texttt{AMR}) và Nam Á (\texttt{SAS}), hệ thống kết hợp thêm thuật toán loại bỏ đặc trưng đệ quy hình học (\textit{Geometric Tie-Free SVM-RFE}) trên kho ứng viên để khai thác tương tác tuyến tính đa biến.
+
+Trong thuật toán \textit{Geometric Tie-Free SVM-RFE}, tại mỗi bước lặp trên tập đặc trưng đang hoạt động $A$, mô hình \texttt{LinearSVC} ($C = 0,05$) được huấn luyện trên dữ liệu kiểu gen thô và tính điểm quan trọng của từng biến thể theo tổng bình phương trọng số (\texttt{l2\_sq}) hoặc giá trị tuyệt đối cực đại qua các lớp (\texttt{max\_abs}). Số lượng biến thể bị loại bỏ ở mỗi vòng giảm dần theo tỷ lệ hình học $\Delta = \max(\text{min\_step}, \lfloor \alpha |A| \rfloor)$ (với ngưỡng dừng $\text{min\_step} = 100$ và $n_{\text{keep}} = 100$), kết hợp sắp xếp ổn định (\textit{stable sort}) để loại bỏ hoàn toàn sự phụ thuộc vào thứ tự cột ban đầu khi có các biến thể đồng hạng.
+
+\subsection{Giao thức kiểm định chéo lồng nhau 5-Fold và xuất panel đồng thuận Plan B}
+
+Để đánh giá trung thực hiệu năng phân loại mà không phát sinh bất kỳ rò rỉ thông tin nào từ tập kiểm thử vào quá trình chọn lọc đặc trưng, toàn bộ quy trình Tầng~2 được thực thi trong khung kiểm định chéo phân tầng lồng nhau 5-Fold (\textit{5-Fold Stratified Nested Cross-Validation}). Tại mỗi fold $m \in \{1, \dots, 5\}$, tập dữ liệu nội vùng được chia theo tỷ lệ 80\% huấn luyện ($\mathcal{D}_{\text{train}}^{(m)}$) và 20\% kiểm thử ($\mathcal{D}_{\text{test}}^{(m)}$); mọi phép tính tần số alen, ước lượng trọng số cặp khó $w_e$, sàng lọc kho ứng viên $L_{\text{pool}}$, xếp hạng đặc trưng và huấn luyện bộ phân loại đều chỉ sử dụng duy nhất $\mathcal{D}_{\text{train}}^{(m)}$.
+
+Khi đóng gói hệ thống phục vụ suy luận thực tế và giải trình XAI trên tập dữ liệu mới, hệ thống cần một bộ chỉ thị cố định thay vì năm danh sách biến thể rời rạc theo từng fold. Dựa trên nguyên lý lựa chọn ổn định~\cite{meinshausen2010stability}, chiến lược đồng thuận đa fold (\textbf{Plan B}) tổng hợp kết quả xếp hạng từ cả năm tập huấn luyện nội bộ. Với mỗi biến thể $j$, hệ thống tính tần suất xuất hiện trong nhóm $k_s$ đặc trưng dẫn đầu qua 5 fold:
+\begin{equation}
+	f_j = \sum_{m=1}^{5} \mathbb{I}\!\left(r_j^{(m)} \le k_s\right) \in \{0, 1, \dots, 5\},
+	\label{eq:planb_freq}
+\end{equation}
+và thứ hạng trung bình qua các fold $\bar{r}_j = \frac{1}{5} \sum_{m=1}^{5} r_j^{(m)}$ (nếu biến thể $j$ nằm ngoài kho ứng viên ở fold $m$, thứ hạng phạt $r_j^{(m)} = L_{\text{pool}} + 1000$ được gán thay thế). Các biến thể sau đó được sắp xếp ưu tiên theo tần suất xuất hiện $f_j$ giảm dần, và phân giải đồng hạng theo thứ hạng trung bình $\bar{r}_j$ tăng dần để trích xuất đúng $k_s$ biến thể bền vững nhất.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Cấu hình tham số tối ưu của năm mô-đun phân giải nội vùng tại Tầng 2 (tổng cộng 9.500 SNPs).}
+	\label{tab:chapter4_tier2_configs}
+	\resizebox{\textwidth}{!}{%
+	\begin{tabular}{l c l r c c l}
+		\toprule
+		\textbf{Vùng} & \textbf{Số SNPs ($k_s$)} & \textbf{Thuật toán FS} & \textbf{Kho ($L_{\text{pool}}$)} & \textbf{Tham số $F_{ST}$ ($\gamma, R_{\max}$)} & \textbf{Chiến lược} & \textbf{Bộ phân loại XAI} \\
+		\midrule
+		AFR & 1.500 & \texttt{Pairwise\_Fst} & 25.000 & $\gamma = 1,5;\; R_{\max} = 4,0$ & Plan B (5-Fold) & \texttt{LDA\_Shrinkage} \\
+		AMR & 1.000 & \texttt{SVM\_RFE} (\texttt{l2\_sq}) & 12.000 & $\gamma = 0,0;\; R_{\max} = 1,0$ & Plan B (5-Fold) & \texttt{LR\_C1.0} \\
+		EAS & 1.000 & \texttt{Pairwise\_Fst} & 20.000 & $\gamma = 1,2;\; R_{\max} = 3,5$ & Plan B (5-Fold) & \texttt{LDA\_Shrinkage} \\
+		EUR & 3.000 & \texttt{Pairwise\_Fst} & 15.000 & $\gamma = 1,5;\; R_{\max} = 4,0$ & Plan B (5-Fold) & \texttt{LDA\_Shrinkage} \\
+		SAS & 3.000 & \texttt{SVM\_RFE} (\texttt{max\_abs}) & 15.000 & $\gamma = 1,5;\; R_{\max} = 4,0$ & Plan B (5-Fold) & \texttt{LDA\_Shrinkage} \\
+		\midrule
+		\textbf{Tổng} & \textbf{9.500} & \multicolumn{4}{l}{\textit{Kết hợp cùng 50 AISNPs ở Tầng 1 tạo thành bộ panel hệ thống gồm 9.550 SNPs}} & \textbf{LinearSHAP} \\
+		\bottomrule
+	\end{tabular}%
+	}
+\end{table}
+
+Bảng~\ref{tab:chapter4_tier2_configs} tổng hợp toàn bộ cấu hình siêu tham số cuối cùng của năm siêu quần thể tại Tầng~2. Qua đó, tổng quy mô chỉ thị của cả năm vùng đạt 9.500~SNPs, kết hợp cùng 50~AISNPs định tuyến lục địa ở Tầng~1 hình thành nên bộ panel hoàn chỉnh gồm 9.550~SNPs cho toàn hệ thống.
+
+\section{Tích hợp khung giải trình LinearSHAP hai tầng và đóng gói suy luận}
+
+Một điểm nhấn quan trọng trong thiết kế của project là việc lựa chọn đồng bộ họ mô hình tuyến tính có điều chuẩn cho cả hai tầng phân loại: hồi quy logistic điều chuẩn $L_2$ (\texttt{LR\_C1.0}) cho Tầng~1 cùng phân vùng Châu Mỹ (\texttt{AMR}), và phân tích biệt thức tuyến tính co cụm Ledoit--Wolf (\texttt{LDA\_Shrinkage})~\cite{ledoit2004well} cho bốn vùng còn lại (\texttt{AFR}, \texttt{EAS}, \texttt{EUR}, \texttt{SAS}). Kiến trúc này mang lại hai lợi thế kỹ thuật quyết định: (i) cả hai họ mô hình đều cung cấp trực tiếp phân phối xác suất hậu nghiệm đa lớp được hiệu chỉnh tốt; và (ii) hàm điểm dự đoán của chúng đều tuyến tính trên không gian kiểu gen đã cắt tỉa LD, cho phép áp dụng trực tiếp thuật toán giải thích giải tích chính xác \texttt{LinearSHAP}~\cite{lundberg2017unified} theo công thức (\ref{eq:linear_shap}).
+
+\begin{algorithm}[htbp]
+	\caption{Quy trình suy luận và giải trình \texttt{LinearSHAP} hai tầng cho mẫu cá thể}
+	\label{alg:dual_layer_inference}
+	\small
+	\begin{tabular}{p{0.95\textwidth}}
+		\textbf{Đầu vào:} Vectơ kiểu gen $\mathbf{x}$ của cá thể mới; gói mô hình đã đóng gói $\mathcal{B} = \{\mathcal{M}^{(1)}, \mathcal{E}^{(1)}, \{\mathcal{M}^{(2)}_s, \mathcal{E}^{(2)}_s\}_{s \in \mathcal{S}}\}$. \\
+		\textbf{Đầu ra:} Nhãn siêu quần thể $\hat{s}$, nhãn phân quần thể $\hat{p}$, xác suất hậu nghiệm và hồ sơ đóng góp SHAP hai tầng $(\boldsymbol{\phi}^{(1)}, \boldsymbol{\phi}^{(2)})$. \\
+		\midrule
+		\textbf{Bước 1 (Định tuyến Tầng 1):} Trích xuất 50 đặc trưng kiểu gen $\mathbf{x}^{(1)}$ tương ứng với bộ chỉ thị Tầng~1. \\
+		\textbf{Bước 2:} Tính phân phối xác suất lục địa $\mathbf{P}^{(1)} = \mathcal{M}^{(1)}.\texttt{predict\_proba}(\mathbf{x}^{(1)})$ và xác định $\hat{s} = \arg\max_{s \in \mathcal{S}} P^{(1)}_s$. \\
+		\textbf{Bước 3 (Giải trình Tầng 1):} Gọi bộ giải thích nền đầy đủ $\mathcal{E}^{(1)}(\mathbf{x}^{(1)})$ để tính giá trị cơ sở $\phi_0^{(1)}$ và vectơ đóng góp $\boldsymbol{\phi}^{(1)}_{\hat{s}} \in \mathbb{R}^{50}$ cho từng biến thể tại lớp $\hat{s}$. \\
+		\textbf{Bước 4 (Phân giải Tầng 2):} Nạp mô-đun chuyên biệt của siêu quần thể $\hat{s}$ và trích xuất $k_{\hat{s}}$ đặc trưng kiểu gen nội vùng $\mathbf{x}^{(2)}_{\hat{s}}$. \\
+		\textbf{Bước 5:} Tính phân phối xác suất chi tiết $\mathbf{P}^{(2)} = \mathcal{M}^{(2)}_{\hat{s}}.\texttt{predict\_proba}(\mathbf{x}^{(2)}_{\hat{s}})$ và xác định phân quần thể cuối cùng $\hat{p} = \arg\max_{p \in \mathcal{P}_{\hat{s}}} P^{(2)}_p$. \\
+		\textbf{Bước 6 (Giải trình Tầng 2):} Gọi bộ giải thích nền đầy đủ $\mathcal{E}^{(2)}_{\hat{s}}(\mathbf{x}^{(2)}_{\hat{s}})$ để tính $\phi_0^{(2)}$ và vectơ đóng góp $\boldsymbol{\phi}^{(2)}_{\hat{p}} \in \mathbb{R}^{k_{\hat{s}}}$, xuất biểu đồ Waterfall hai tầng và bảng xếp hạng các biến thể SNP dẫn dắt quyết định.
+	\end{tabular}
+\end{algorithm}
+
+Để tránh sai số lấy mẫu ngẫu nhiên thường gặp khi thư viện \texttt{SHAP} tự động rút gọn tập nền xuống 100 mẫu mặc định, hệ thống khởi tạo bộ che độc lập sử dụng 100\% kích thước tập nền huấn luyện thông qua lớp \texttt{shap.maskers.Independent(X\_bg, max\_samples=len(X\_bg))} cho cả sáu bộ giải thích (một bộ ở Tầng~1 trên toàn bộ 2.490 mẫu và năm bộ ở Tầng~2 trên từng tập vùng tương ứng). Toàn bộ sáu mô hình phân loại cùng sáu bộ giải thích nền đầy đủ sau khi huấn luyện hoàn chỉnh được tuần tự hóa và đóng gói thành một tệp nhị phân duy nhất (\texttt{models/bga\_nested\_plan\_b\_pipeline.joblib}). Quy trình suy luận và giải trình hai tầng trên từng mẫu độc lập được tóm tắt trong Thuật toán~\ref{alg:dual_layer_inference}, cho phép người dùng truy xuất đồng thời kết quả phân loại 26 lớp và bằng chứng di truyền trực quan tới từng biến thể rsID chỉ với một lệnh thực thi.
+
+Chương này đã trình bày chi tiết phương pháp đề xuất và kiến trúc pipeline hai tầng hoàn chỉnh của hệ thống, làm rõ quy trình chuẩn hóa dữ liệu bằng \texttt{PLINK v1.90}, cơ chế định tuyến 50~AISNPs ở Tầng~1, thuật toán khai phá chỉ thị nội vùng kết hợp xếp hạng $F_{ST}$ đối kháng xoay vòng mượt có trọng số và đồng thuận Plan~B ở Tầng~2, cũng như việc tích hợp khung giải trình \texttt{LinearSHAP} trên nền phân phối đầy đủ. Trong Chương~\ref{chapter:Experiment} tiếp theo, toàn bộ các thành phần này sẽ được kiểm chứng thực nghiệm và đối chiếu định lượng trên bộ dữ liệu \textit{1000 Genomes Project Phase 3}.
+
+\end{document}

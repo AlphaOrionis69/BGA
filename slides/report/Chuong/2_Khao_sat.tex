@@ -1,0 +1,98 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+Chương này khảo sát các công trình nghiên cứu liên quan về thiết kế bộ chỉ thị nguồn gốc di truyền và phân tích đặc trưng dữ liệu thực nghiệm từ dự án \textit{1000 Genomes Project Phase 3}~\cite{1000genomes2015global}. Nội dung chương gồm ba phần: Mục~2.1 tổng hợp các nghiên cứu tiêu biểu cùng khoảng trống kỹ thuật cần giải quyết; Mục~2.2 thống kê cấu trúc mẫu sau tiền xử lý của bộ dữ liệu tham chiếu; và Mục~2.3 tóm tắt các tập chỉ thị đầu vào ở hai tầng làm cơ sở cho thiết kế mô hình.
+
+\section{Các nghiên cứu liên quan}
+
+Các công trình nghiên cứu về suy luận nguồn gốc địa sinh học (BGA) trong di truyền quần thể và tin sinh học pháp y tập trung theo hai hướng chính: tuyển chọn các bộ chỉ thị thông tin tổ tiên (AISNP) gọn nhẹ và phát triển các mô hình thống kê, học máy để phân loại quần thể.
+
+\subsection{Các nghiên cứu thiết kế bộ chỉ thị AISNP}
+
+Nhằm phục vụ các xét nghiệm mục tiêu với chi phí giải trình tự thấp, nhiều nhóm tác giả đã đề xuất các bộ panel AISNP dựa trên độ chênh lệch tần số alen giữa các vùng địa lý:
+\begin{itemize}[leftmargin=1.1cm]
+	\item \textbf{Nhóm chỉ thị quy mô lục địa:} Kidd và cộng sự~\cite{kidd2014progress} đề xuất bộ \texttt{Kidd-55} ($55$~AISNPs) nhằm phân tách ổn định các siêu quần thể lớn trên nhiều nền tảng giải trình tự; Kosoy và cộng sự~\cite{kosoy2009ancestry} xây dựng bộ \texttt{Seldin-128} ($128$~AISNPs) phục vụ xác định nguồn gốc châu lục và tỷ lệ pha trộn tại châu Mỹ; sau đó Pakstis và cộng sự~\cite{pakstis2019population} hợp nhất hai bộ này thành \texttt{Combined-170} ($170$~AISNPs) để nâng cao độ tin cậy liên lục địa.
+	\item \textbf{Nhóm chỉ thị chuyên biệt theo vùng:} Nhận thấy các bộ chỉ thị toàn cầu khó phân tách các nhóm dân cư láng giềng, Li và cộng sự~\cite{li2016panel74} đã thiết kế bộ \texttt{74-AISNPs} chuyên biệt nhằm cải thiện khả năng phân biệt các quần thể nội vùng Đông Á.
+\end{itemize}
+
+Tuy nhiên, các bộ panel quy mô vài chục đến hơn một trăm biến thể này chủ yếu được tối ưu cho cấp độ siêu quần thể hoặc chỉ giải quyết cục bộ một khu vực đơn lẻ, chưa đủ độ phân giải khi mở rộng đồng thời ra toàn bộ $26$ phân quần thể toàn cầu.
+
+\subsection{Các phương pháp thống kê và học máy trong suy luận BGA}
+
+Về phương diện thuật toán phân tích quần thể, nhiều hướng tiếp cận đã được các nhóm nghiên cứu triển khai và đánh giá trên dữ liệu hệ gen:
+\begin{itemize}[leftmargin=1.1cm]
+	\item \textbf{Mô hình thống kê và phân cụm không giám sát:} Phân tích thành phần chính (PCA) cùng mô hình ước lượng cấu trúc di truyền dựa trên hợp lý cực đại \texttt{ADMIXTURE} của Alexander và cộng sự~\cite{alexander2009fast} được sử dụng rộng rãi để trực quan hóa cấu trúc quần thể và ước lượng tỷ lệ tổ tiên pha trộn. Dẫu vậy, các phương pháp này không tạo ra ranh giới quyết định trực tiếp cho bài toán phân loại có giám sát và phải tính toán lại trên toàn tập tham chiếu khi dự đoán mẫu mới.
+	\item \textbf{Tiêu chí chọn lọc biến thể và học máy có giám sát:} Rosenberg và cộng sự~\cite{rosenberg2003informativeness} đề xuất thước đo độ thông tin tổ tiên $I_n$ để xếp hạng các SNP phân hóa quần thể, bên cạnh chỉ số cố định $F_{ST}$ kinh điển của Weir và Cockerham~\cite{weir1984estimating}. Trên cơ sở đó, nhiều nghiên cứu trong di truyền học pháp y~\cite{phillips2015forensic} đã áp dụng các bộ phân loại như hồi quy logistic đa thức, máy vectơ hỗ trợ (SVM), rừng ngẫu nhiên (Random Forest) hoặc mạng Bayes (như hệ thống \textit{Snipper}) để gán nhãn nguồn gốc địa lý từ dữ liệu kiểu gen.
+\end{itemize}
+
+\textbf{Khoảng trống nghiên cứu:} Phần lớn các hệ thống học máy BGA hiện có vẫn vận hành theo kiến trúc \emph{phân loại phẳng một tầng} (dùng chung một tập đặc trưng cho mọi quần thể), chưa kiểm soát chặt chẽ hiện tượng rò rỉ dữ liệu trong quá trình chọn lọc đặc trưng trên không gian $p \gg n$~\cite{cawley2010overfitting}, và chưa tích hợp cơ chế trí tuệ nhân tạo giải thích (\texttt{LinearSHAP}~\cite{lundberg2017unified}) đồng bộ ở cả hai cấp độ định tuyến lục địa và phân giải nội vùng.
+
+\section{Khảo sát bộ dữ liệu 1000 Genomes Project Phase 3}
+
+Dữ liệu thực nghiệm được trích xuất từ giai đoạn 3 của dự án \textit{1000 Genomes Project}~\cite{1000genomes2015global}, gồm $2.504$ cá thể không có quan hệ huyết thống gần thuộc $26$ phân quần thể của $5$ siêu quần thể lục địa (danh mục chi tiết từng phân quần thể được liệt kê tại Phụ lục~\ref{app:1000g_pops}). Phạm vi dữ liệu được giới hạn trên các biến thể SNP nhị alen nằm trên $22$ cặp nhiễm sắc thể thường, biểu diễn dưới dạng kiểu gen cộng gộp $x_{ij} \in \{0, 1, 2\}$ (số bản sao alen thay thế).
+
+Sau khi thực hiện kiểm soát chất lượng (QC) và cắt tỉa mất cân bằng liên kết (LD pruning) bằng \texttt{PLINK v1.90}~\cite{purcell2007plink}, hệ thống loại bỏ $14$ mẫu khuyết dữ liệu ($0,56\%$) và thu được tập dữ liệu đồng bộ gồm $2.490$ cá thể xuất hiện đầy đủ ở cả hai tầng (Bảng~\ref{tab:chapter2_superpop_summary}).
+
+\begin{table}[htb!]
+	\centering
+	\caption{Thống kê số lượng phân quần thể, cỡ mẫu và biến thể độc lập theo năm siêu quần thể.}
+	\label{tab:chapter2_superpop_summary}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c c r}
+		\toprule
+		\textbf{Siêu quần thể} & \textbf{Số lớp} & \textbf{Mẫu gốc} & \textbf{Mẫu đồng bộ} & \textbf{Loại QC} & \textbf{SNPs độc lập Tầng 2} \\
+		\midrule
+		Châu Phi (\texttt{AFR}) & 7 & 661 & 652 & 9 & 139.367 \\
+		Châu Mỹ (\texttt{AMR}) & 4 & 347 & 347 & 0 & 70.521 \\
+		Đông Á (\texttt{EAS}) & 5 & 504 & 504 & 0 & 60.749 \\
+		Châu Âu (\texttt{EUR}) & 5 & 503 & 503 & 0 & 74.276 \\
+		Nam Á (\texttt{SAS}) & 5 & 489 & 484 & 5 & 76.027 \\
+		\midrule
+		\textbf{Tổng cộng} & \textbf{26} & \textbf{2.504} & \textbf{2.490} & \textbf{14} & \textbf{420.940} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Số liệu ở Bảng~\ref{tab:chapter2_superpop_summary} và phân bố chi tiết trên Hình~\ref{fig:eda_pop_dist} cho thấy hai đặc điểm dữ liệu đáng chú ý:
+\begin{itemize}[leftmargin=1.1cm]
+	\item \textbf{Mất cân bằng cỡ mẫu giữa các phân quần thể:} Nhóm lớn nhất là \texttt{GWD} ($113$ mẫu, $4,54\%$) lớn gấp đôi nhóm nhỏ nhất là \texttt{ASW} ($55$ mẫu, $2,21\%$) và \texttt{MXL} ($64$ mẫu, $2,57\%$). Do đó, quá trình đánh giá thực nghiệm cần kết hợp thêm chỉ số \texttt{Macro-F1} và \texttt{Balanced Accuracy} bên cạnh \texttt{Accuracy} tổng thể.
+	\item \textbf{Quy mô kho biến thể độc lập lớn:} Nhóm \texttt{AFR} giữ lại $139.367$~SNPs độc lập (gần gấp đôi các châu lục khác) do mức độ đa dạng di truyền cao và khối liên kết gen ngắn hơn.
+\end{itemize}
+
+\begin{figure}[htb!]
+	\centering
+	\includegraphics[width=0.92\textwidth]{eda_population_distribution.png}
+	\caption{Phân bố cỡ mẫu của 26 phân quần thể trên năm siêu quần thể lục địa sau đồng bộ dữ liệu ($N = 2.490$).}
+	\label{fig:eda_pop_dist}
+\end{figure}
+
+\section{Đặc trưng đầu vào hai tầng của hệ thống}
+
+Từ dữ liệu khảo sát, không gian đặc trưng đầu vào của hệ thống được tổ chức thành hai cấp độ tách biệt:
+\begin{itemize}[leftmargin=1.1cm]
+	\item \textbf{Dữ liệu đầu vào Tầng~1 (Cấp lục địa):} Kiểu gen thực tế của $2.504$ mẫu được trích xuất từ hệ thống Ensembl REST API cho bốn bộ panel chuẩn và đối chiếu tọa độ trên hệ gen tham chiếu để loại bỏ các biến thể lỗi (Bảng~\ref{tab:chapter2_layer1_panels}). Tập hợp nhất sạch \texttt{Combined-170} ($168$~SNPs) được dùng làm không gian ứng viên để rút gọn xuống panel định tuyến $50$~AISNPs.
+	\item \textbf{Dữ liệu đầu vào Tầng~2 (Cấp nội vùng):} Gồm $5$ ma trận biến thể độc lập đã qua lọc QC và cắt tỉa liên kết gen (tổng cộng $420.940$~SNPs trên $2.490$ mẫu đồng bộ), đặt bài toán vào chế độ số chiều siêu lớn ($p \gg n$, với tỷ lệ $p/n \approx 120\text{--}214$) đòi hỏi cơ chế chọn lọc đặc trưng chặt chẽ chống quá khớp.
+\end{itemize}
+
+\begin{table}[htb!]
+	\centering
+	\caption{Thống kê số lượng biến thể sạch của các bộ chỉ thị đầu vào ở Tầng 1.}
+	\label{tab:chapter2_layer1_panels}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c l}
+		\toprule
+		\textbf{Tên bộ chỉ thị} & \textbf{SNPs lý thuyết} & \textbf{SNPs sạch} & \textbf{Số mẫu} & \textbf{Nguồn tham chiếu chính} \\
+		\midrule
+		\texttt{5-AISNP} & 5 & 5 & 2.504 & Bộ chỉ thị tối thiểu liên lục địa \\
+		\texttt{Kidd-55} & 55 & 54 & 2.504 & Kidd và cộng sự (2014)~\cite{kidd2014progress} \\
+		\texttt{Seldin-128} & 128 & 127 & 2.504 & Kosoy và cộng sự (2009)~\cite{kosoy2009ancestry} \\
+		\texttt{Combined-170} & 170 & 168 & 2.504 & Pakstis và cộng sự (2019)~\cite{pakstis2019population} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Chương này đã tổng hợp các hướng tiếp cận liên quan, thống kê cấu trúc $2.490$ mẫu đồng bộ của bộ dữ liệu \textit{1000 Genomes Project Phase 3} và xác định đặc điểm không gian đặc trưng đầu vào ở hai tầng. Trên cơ sở đó, Chương~\ref{chapter:Theory} tiếp theo sẽ trình bày nền tảng toán học và thuật toán cho quá trình tiền xử lý, chọn lọc đặc trưng, phân loại và giải trình mô hình.
+
+\end{document}

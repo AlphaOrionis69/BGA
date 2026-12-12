@@ -1,0 +1,36 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+\begin{center}
+	{\Large\textbf{NHIỆM VỤ PROJECT I}}
+\end{center}
+\vspace{0.8cm}
+
+\noindent\textbf{Thông tin sinh viên thực hiện:}
+\begin{itemize}[leftmargin=1.2cm, nosep]
+	\item \textbf{Họ và tên sinh viên:} Nguyễn Tuấn Long \hfill \textbf{MSSV:} 202416269
+	\item \textbf{Khóa / Ngành:} CTTN - KHMT - K69 \hfill \textbf{Trường:} Công nghệ Thông tin và Truyền thông
+	\item \textbf{Giảng viên hướng dẫn:} TS. Nguyễn Thị Thu Giang
+\end{itemize}
+
+\vspace{0.4cm}
+\noindent\textbf{Tên đề tài:} Nghiên cứu và xây dựng hệ thống suy luận nguồn gốc địa sinh học (BGA) phân tầng từ dữ liệu đa hình đơn nucleotide (SNP) tích hợp trí tuệ nhân tạo giải thích.
+
+\vspace{0.4cm}
+\noindent\textbf{Mục tiêu và nội dung chính:}
+\begin{itemize}[leftmargin=1.0cm]
+	\item Khảo sát bài toán suy luận nguồn gốc địa sinh học (Biogeographical Ancestry -- BGA) ở hai cấp độ phân giải (5 siêu quần thể lục địa và 26 phân quần thể nội vùng) trên bộ dữ liệu tham chiếu 1000 Genomes Project Phase 3.
+	\item Xây dựng quy trình tiền xử lý dữ liệu hệ gen bằng PLINK v1.90 (lọc MAF, kiểm định cân bằng Hardy--Weinberg và cắt tỉa liên kết gen LD) cùng cơ chế kiểm định chéo lồng nhau (5-Fold Nested Cross-Validation) nhằm loại bỏ hoàn toàn hiện tượng rò rỉ dữ liệu trong chọn lọc đặc trưng.
+	\item Thiết kế kiến trúc suy luận phân tầng hai tầng: Tầng 1 tối thiểu hóa bộ chỉ thị từ panel hợp nhất \texttt{Combined-170} để định tuyến siêu quần thể; Tầng 2 khai phá và tinh chỉnh các tập chỉ thị nội vùng cho từng châu lục thông qua chỉ số $F_{ST}$ đối kháng mượt có trọng số, hồi quy LASSO $L_1$, SVM-RFE và cơ chế đồng thuận 5-Fold (Plan~B) cho toàn hệ thống.
+	\item Tích hợp khung giải trình trí tuệ nhân tạo \texttt{LinearSHAP} hai tầng trên nền phân phối đầy đủ (\textit{Full-Background Independent Masker}) cho phép chẩn đoán đóng góp di truyền của từng biến thể đối với kết quả dự đoán cuối cùng.
+\end{itemize}
+
+\vspace{0.4cm}
+\noindent\textbf{Thời gian thực hiện:} Từ ngày 20/10/2026 đến ngày 30/12/2026.
+
+\vspace{1.2cm}
+\begin{flushright}
+	Hà Nội, ngày 08 tháng 12 năm 2026\\[0.4cm]
+	\textbf{Giảng viên hướng dẫn}\\
+	\textit{(Ký và ghi rõ họ tên)}
+\end{flushright}
+\end{document}

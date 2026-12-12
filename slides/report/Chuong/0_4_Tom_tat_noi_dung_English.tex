@@ -1,0 +1,19 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+\begin{center}
+	{\Large\textbf{TÓM TẮT NỘI DUNG}}
+\end{center}
+\vspace{0.8cm}
+
+Suy luận nguồn gốc địa sinh học (Biogeographical Ancestry -- BGA) từ dữ liệu đa hình đơn nucleotide (SNP) giữ vai trò then chốt trong giám định pháp y và y học quần thể, song các bộ chỉ thị truyền thống như Kidd-55, Seldin-128 hay Combined-170 dù đạt độ chính xác trên 97\% ở cấp độ 5 đại lục lại suy giảm nghiêm trọng xuống còn khoảng 38\%--45\% khi phân loại phẳng 26 phân quần thể nội vùng do hiện tượng cố định alen và khoảng cách di truyền giữa các nhóm lân cận quá nhỏ ($F_{ST}$ toàn hệ gen dưới $0{,}005$). Bên cạnh đó, việc chọn lọc đặc trưng trên toàn tập dữ liệu trước kiểm định chéo gây rò rỉ dữ liệu và thổi phồng kết quả đánh giá giả tạo, trong khi các mô hình phi tuyến dạng cây thường kém ổn định với dữ liệu di truyền đa gen chiều cao và khó giải thích tường minh từng biến thể. Project này đề xuất kiến trúc BGA phân tầng hai lớp được xây dựng và kiểm định trên dữ liệu 1000 Genomes Project Phase 3 thông qua hệ công cụ PLINK v1.90, Python/scikit-learn và thư viện SHAP. Ở Tầng 1, mô hình hồi quy logistic điều chuẩn $L_2$ kết hợp 50~SNPs rút gọn bằng RFE từ bộ 168 chỉ thị sạch của Combined-170 định tuyến mẫu về đúng siêu quần thể lục địa. Ở Tầng 2, từ dữ liệu toàn hệ gen đã lọc MAF, cân bằng Hardy--Weinberg và cắt tỉa liên kết gen LD, nhóm tác giả áp dụng cơ chế sàng lọc $F_{ST}$ đối kháng mượt có trọng số kết hợp SVM-RFE, thuật toán đồng thuận 5-Fold (Plan~B) và các bộ phân loại tuyến tính (\texttt{LDA\_Shrinkage} và \texttt{LR\_C1.0}) với cấu hình tinh chỉnh riêng cho từng châu lục gồm 9.500~SNPs (AFR 1.500, AMR 1.000, EAS 1.000, EUR 3.000, SAS 3.000), đồng thời tích hợp tầng giải trình \texttt{LinearSHAP} trên nền đầy đủ (\textit{Full-Background}). Kết quả kiểm định 5-Fold Nested Cross-Validation không rò rỉ dữ liệu trên 2.490 mẫu căn chỉnh cho thấy Tầng 1 đạt $97{,}63\% \pm 0{,}87\%$ và toàn pipeline đầu cuối 26 lớp đạt độ chính xác $82{,}69\% \pm 1{,}35\%$ cùng Macro-F1 $82{,}55\% \pm 1{,}45\%$, đồng thời kiểm chứng pipeline đóng gói trên panel cố định và minh họa trực quan các ca chẩn đoán hai tầng giúp định hướng phát triển ứng dụng phân tích nguồn gốc di truyền có khả năng giải trình cao.
+
+\vspace{0.8cm}
+\begin{flushright}
+	Sinh viên thực hiện\\
+	\begin{tabular}{@{}c@{}}
+		\textit{(Ký và ghi rõ họ tên)}
+	\end{tabular}
+\end{flushright}
+
+\end{document}

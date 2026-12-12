@@ -1,0 +1,107 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+Phụ lục này cung cấp danh mục giải mã đầy đủ $26$ phân quần thể trong bộ dữ liệu 1000 Genomes Project Phase 3, tệp cấu hình siêu tham số chuẩn hóa của hệ thống (\texttt{panel\_manifest.json}) và quy trình dòng lệnh để tái lập toàn bộ thực nghiệm.
+
+\section{Danh mục 26 phân quần thể tham chiếu 1000 Genomes Phase 3}
+\label{app:1000g_pops}
+
+Bảng~\ref{tab:app_26pops} liệt kê mã ký hiệu, tên đầy đủ, siêu quần thể trực thuộc và số lượng mẫu đồng bộ ($N_{\text{aligned}} = 2.490$) của toàn bộ $26$ phân quần thể được sử dụng trong hệ thống.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Giải mã 26 phân quần thể thuộc 5 siêu quần thể lục địa trong bộ dữ liệu 1000 Genomes Project Phase 3.}
+	\label{tab:app_26pops}
+	\scriptsize
+	\setlength{\tabcolsep}{4.5pt}
+	\begin{tabular}{lllc|lllc}
+		\toprule
+		\textbf{Vùng} & \textbf{Mã} & \textbf{Mô tả quần thể} & \textbf{Mẫu} & \textbf{Vùng} & \textbf{Mã} & \textbf{Mô tả quần thể} & \textbf{Mẫu} \\
+		\midrule
+		\texttt{AFR} & \texttt{ACB} & Người Caribe gốc Phi tại Barbados & 95 & \texttt{EAS} & \texttt{CHS} & Người Hán miền Nam Trung Quốc & 105 \\
+		\texttt{AFR} & \texttt{ASW} & Người Mỹ gốc Phi tại Tây Nam Hoa Kỳ & 55 & \texttt{EAS} & \texttt{JPT} & Người Nhật tại Tokyo, Nhật Bản & 104 \\
+		\texttt{AFR} & \texttt{ESN} & Người Esan tại Nigeria & 99 & \texttt{EAS} & \texttt{KHV} & Người Kinh tại TP. Hồ Chí Minh, Việt Nam & 99 \\
+		\texttt{AFR} & \texttt{GWD} & Người Mandinka tại Gambia & 113 & \texttt{EUR} & \texttt{CEU} & Cư dân Utah gốc Bắc và Tây Âu & 99 \\
+		\texttt{AFR} & \texttt{LWK} & Người Luhya tại Webuye, Kenya & 97 & \texttt{EUR} & \texttt{FIN} & Người Phần Lan tại Phần Lan & 99 \\
+		\texttt{AFR} & \texttt{MSL} & Người Mende tại Sierra Leone & 85 & \texttt{EUR} & \texttt{GBR} & Người Anh tại Anh và Scotland & 91 \\
+		\texttt{AFR} & \texttt{YRI} & Người Yoruba tại Ibadan, Nigeria & 108 & \texttt{EUR} & \texttt{IBS} & Cộng đồng người Iberia tại Tây Ban Nha & 107 \\
+		\texttt{AMR} & \texttt{CLM} & Người Colombia tại Medellín, Colombia & 94 & \texttt{EUR} & \texttt{TSI} & Người Toscani tại Ý & 107 \\
+		\texttt{AMR} & \texttt{MXL} & Người gốc Mexico tại Los Angeles & 64 & \texttt{SAS} & \texttt{BEB} & Người Bengal tại Bangladesh & 86 \\
+		\texttt{AMR} & \texttt{PEL} & Người Peru tại Lima, Peru & 85 & \texttt{SAS} & \texttt{GIH} & Người Ấn Độ Gujarati tại Houston & 101 \\
+		\texttt{AMR} & \texttt{PUR} & Người Puerto Rico tại Puerto Rico & 104 & \texttt{SAS} & \texttt{ITU} & Người Ấn Độ Telugu tại Anh & 102 \\
+		\texttt{EAS} & \texttt{CDX} & Người Thái tại Tây Song Bản Nạp & 93 & \texttt{SAS} & \texttt{PJL} & Người Punjab tại Lahore, Pakistan & 96 \\
+		\texttt{EAS} & \texttt{CHB} & Người Hán tại Bắc Kinh, Trung Quốc & 103 & \texttt{SAS} & \texttt{STU} & Người Tamil Sri Lanka tại Anh & 99 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Cấu hình chuẩn hóa bộ chỉ thị 9.550 SNPs (\texttt{panel\_manifest.json})}
+\label{app:manifest}
+
+Đoạn mã JSON dưới đây lưu trữ toàn bộ siêu tham số đã được tối ưu hóa cho $5$ nhánh Tầng~2 ($9.500$~SNPs), kết hợp cùng $50$~AISNPs Tầng~1 để tạo thành cấu hình sản xuất hoàn chỉnh của hệ thống:
+
+\begin{lstlisting}[caption={Nội dung cấu hình chuẩn hóa \texttt{panel\_manifest.json}.}, label={lst:panel_manifest}]
+{
+  "mode": "plan_b",
+  "continents": {
+    "AFR": {
+      "k": 1500, "fs_method": "Pairwise_Fst", "pool_size": 25000,
+      "fst_params": {"denom_eps": 1e-05, "weight_power": 1.5, "top_m": 500, "max_weight_ratio": 4.0},
+      "classifier": "LDA_Shrinkage"
+    },
+    "AMR": {
+      "k": 1000, "fs_method": "SVM_RFE", "pool_size": 12000,
+      "fst_params": {"denom_eps": 1e-05, "weight_power": 0.0, "top_m": 500, "max_weight_ratio": 1.0},
+      "fs_params": {"C": 0.05, "drop_frac": 1000, "min_step": 100, "coef_agg": "l2_sq"},
+      "classifier": "LR_C1.0"
+    },
+    "EAS": {
+      "k": 1000, "fs_method": "Pairwise_Fst", "pool_size": 20000,
+      "fst_params": {"denom_eps": 1e-05, "weight_power": 1.2, "top_m": 500, "max_weight_ratio": 3.5},
+      "classifier": "LDA_Shrinkage"
+    },
+    "EUR": {
+      "k": 3000, "fs_method": "Pairwise_Fst", "pool_size": 15000,
+      "fst_params": {"denom_eps": 1e-05, "weight_power": 1.5, "top_m": 500, "max_weight_ratio": 4.0},
+      "classifier": "LDA_Shrinkage"
+    },
+    "SAS": {
+      "k": 3000, "fs_method": "SVM_RFE", "pool_size": 15000,
+      "fst_params": {"denom_eps": 1e-05, "weight_power": 1.5, "top_m": 500, "max_weight_ratio": 4.0},
+      "fs_params": {"C": 0.05, "drop_frac": 0.2, "min_step": 100, "coef_agg": "max_abs"},
+      "classifier": "LDA_Shrinkage"
+    }
+  }
+}
+\end{lstlisting}
+
+\section{Quy trình dòng lệnh tái lập thực nghiệm}
+\label{app:reproducibility}
+
+Để tái lập toàn bộ quy trình từ khâu tiền xử lý hệ gen đến huấn luyện, kiểm định chéo lồng nhau và suy luận giải trình từng mẫu, hệ thống được thực thi tuần tự theo bốn bước sau:
+
+\begin{lstlisting}[language=bash, caption={Chuỗi lệnh tái lập toàn bộ pipeline BGA phân tầng và giải trình \texttt{LinearSHAP}.}, label={lst:repro_commands}]
+# Buoc 1: Kiem soat chat luong (QC) va cat tia lien ket gen (LD pruning) bang PLINK v1.90
+plink --bfile data/raw/1000G_SP --snps-only just-acgt --maf 0.05 \
+      --geno 0.01 --hwe 1e-5 --indep-pairwise 500 50 0.1 --out data/processed/sp_qc
+
+# Buoc 2: Trich xuat bo chi thi dong thuan 5-Fold (Plan B - 9.500 SNPs Tang 2)
+.venv/bin/python src/export.py --mode plan_b \
+  --k-map AFR:1500,AMR:1000,EAS:1000,EUR:3000,SAS:3000 \
+  --fs-map AFR:Pairwise_Fst,AMR:SVM_RFE,EAS:Pairwise_Fst,EUR:Pairwise_Fst,SAS:SVM_RFE \
+  --pool-map AFR:25000,AMR:12000,EAS:20000,EUR:15000,SAS:15000 \
+  --out-dir results/panels_nested/plan_b_final
+
+# Buoc 3: Huan luyen pipeline 2 tang, tich hop LinearSHAP va sinh bieu do Beeswarm/Waterfall
+.venv/bin/python src/train_pipeline.py \
+  --manifest results/panels_nested/plan_b_final/panel_manifest.json \
+  --clf-map AFR:LDA_Shrinkage,AMR:LR_C1.0,EAS:LDA_Shrinkage,EUR:LDA_Shrinkage,SAS:LDA_Shrinkage \
+  --tag plan_b_final
+
+# Buoc 4: Suy luan va giai trinh cuc bo cho mot ca the cu the (vi du: mau KHV HG02137)
+.venv/bin/python src/predict_and_explain_sample.py \
+  --bundle models/bga_nested_plan_b_final_pipeline.joblib \
+  --sample-id HG02137
+\end{lstlisting}
+
+\end{document}

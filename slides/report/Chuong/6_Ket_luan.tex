@@ -1,0 +1,45 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+Chương này tổng kết các kết quả chính đạt được trong quá trình thiết kế và đánh giá thực nghiệm hệ thống suy luận nguồn gốc địa sinh học phân tầng tích hợp giải trình \texttt{LinearSHAP}, đồng thời nêu rõ những hạn chế hiện tại và đề xuất hướng phát triển tiếp theo của đề tài.
+
+\section{Tổng kết các kết quả đạt được}
+\label{sec:conclusion_summary}
+
+Project đã giải quyết trọn vẹn bài toán suy luận nguồn gốc địa sinh học (BGA) trên bộ dữ liệu tham chiếu 1000 Genomes Project Phase 3 ($N = 2.504$ mẫu, $26$ phân quần thể thuộc $5$ siêu quần thể lục địa)~\cite{1000genomes2015global} với bốn đóng góp trọng tâm sau:
+
+\begin{enumerate}[leftmargin=1.1cm]
+	\item \textbf{Kiểm chứng hạn chế của phân loại phẳng và panel liên lục địa:}
+	Thực nghiệm đối chứng cho thấy bộ chỉ thị \texttt{Combined-170} ($168$ SNPs) tuy đạt độ chính xác \textbf{98,80\% $\pm$ 0,46\%} ở cấp độ $5$ siêu quần thể lục địa, nhưng sụp đổ xuống còn \textbf{44,77\% $\pm$ 1,73\%} khi phân loại phẳng $26$ lớp và chỉ đạt trung bình \textbf{50,73\%} khi tái sử dụng cho bài toán nội vùng. Kết quả này khẳng định tính tất yếu của kiến trúc phân tầng tách biệt hai không gian đặc trưng.
+
+	\item \textbf{Thiết kế kiến trúc phân tầng hai tầng và bộ chỉ thị 9.550~SNPs:}
+	Dưới giao thức kiểm định chéo phân tầng lồng nhau 5-Fold chống rò rỉ dữ liệu~\cite{cawley2010overfitting}, project đã xây dựng hoàn chỉnh pipeline gồm:
+	\begin{itemize}[leftmargin=0.8cm]
+		\item \textbf{Tầng~1 (Định tuyến siêu quần thể):} Rút gọn bằng hồi quy thưa \texttt{L1\_Lasso} xuống còn \textbf{50~AISNPs} (giảm $70,2\%$ số lượng chỉ thị) nhưng vẫn đạt độ chính xác định tuyến \textbf{98,40\% $\pm$ 0,56\%}.
+		\item \textbf{Tầng~2 (Phân giải nội vùng):} Kết hợp đánh trọng số nghịch đảo $F_{ST}$ giữa các cặp lớp khó với \texttt{Pairwise\_Fst}, \texttt{SVM\_RFE} và bộ phân loại \texttt{LDA\_Shrinkage}~\cite{ledoit2004well}, nâng độ chính xác trung bình nội vùng tăng thêm \textbf{+36,58 điểm phần trăm}. Cơ chế đồng thuận đa vòng lặp (\textit{Plan-B Stability Selection}) trích xuất được bộ panel cố định gồm \textbf{9.500~SNPs} Tầng~2 (\texttt{AFR}: $1.500$, \texttt{AMR}: $1.000$, \texttt{EAS}: $1.000$, \texttt{EUR}: $3.000$, \texttt{SAS}: $3.000$), hợp thành tổng cộng \textbf{9.550~SNPs}.
+	\end{itemize}
+
+	\item \textbf{Chứng minh ưu thế của mô hình tuyến tính/biệt thức trên không gian $p \gg n$:}
+	Đối chiếu không rò rỉ giữa $9$ thuật toán cây (\texttt{TreeSHAP}) và họ mô hình tuyến tính/biệt thức (\texttt{LinearSHAP}) chứng minh rằng ở Tầng~2, \texttt{LDA\_Shrinkage} và \texttt{LR\_C1.0} vượt trội các mô hình cây từ \textbf{12,90\% đến 16,32\%}. Khi ghép nối đầu-cuối trên $26$ phân quần thể ($N = 2.490$), hệ thống đạt độ chính xác \textbf{82,69\% $\pm$ 1,35\%} ($\text{Macro-F1} = 82,55\%$, gấp $1,85$ lần phân loại phẳng) dưới Nested CV ngoài mẫu và \textbf{97,79\%} ($\text{Macro-F1} = 98,39\%$) trên tập kiểm thử Hold-out.
+
+	\item \textbf{Tích hợp khung giải trình \texttt{LinearSHAP} hai tầng minh bạch:}
+	Thuật toán \texttt{LinearSHAP} trên nền phân phối đầy đủ cung cấp lời giải thích giải tích chính xác ở cả mức toàn cục (biểu đồ Beeswarm) lẫn từng cá thể cụ thể (biểu đồ Waterfall), làm rõ vai trò đóng góp của từng biến thể trong quyết định phân loại ở cả hai tầng.
+\end{enumerate}
+
+\section{Hạn chế còn tồn tại và hướng phát triển}
+\label{sec:limitations_and_future}
+
+\subsection{Hạn chế còn tồn tại}
+\begin{enumerate}[leftmargin=1.1cm]
+	\item \textbf{Độ phân giải trên các cặp lớp có độ chồng lấn đặc trưng cao:} Các nhóm có mức độ giao thoa di truyền lớn hoặc chung nguồn gốc gần như \texttt{ASW} ($\text{F1} = 44,74\%$), \texttt{GBR--CEU} và \texttt{CHB--CHS} vẫn còn tỷ lệ nhầm lẫn đáng kể khi chỉ sử dụng các biến thể SNP độc lập.
+	\item \textbf{Cơ chế định tuyến cứng (Hard Routing) ở Tầng~1:} Các mẫu pha trộn đa lục địa (như một số cá thể thuộc \texttt{PUR} hoặc \texttt{ASW}) nếu bị định tuyến sai sang siêu quần thể lân cận ở Tầng~1 ($2,37\%$ tổng số mẫu) sẽ không thể khôi phục nhãn đúng ở Tầng~2.
+	\item \textbf{Quy mô bộ chỉ thị Tầng~2:} Tổng $9.550$~SNPs phù hợp cho giải trình tự mục tiêu, nhưng còn lớn đối với các bộ kit xét nghiệm nhanh quy mô nhỏ.
+\end{enumerate}
+
+\subsection{Hướng phát triển trong tương lai}
+\begin{enumerate}[leftmargin=1.1cm]
+	\item \textbf{Định tuyến mềm theo xác suất (Soft Probabilistic Routing):} Tính xác suất hậu nghiệm tổng hợp theo công thức xác suất toàn phần $P(y = c \mid \mathbf{x}) = \sum_{s=1}^{5} P_1(S = s \mid \mathbf{x}_{\text{L1}}) \cdot P_{2,s}(y = c \mid \mathbf{x}_{\text{L2}, s})$ đối với các mẫu có độ bất định cao ở Tầng~1, đồng thời mở rộng sang bài toán ước lượng tỷ lệ pha trộn tổ tiên liên tục.
+	\item \textbf{Khai thác cụm đơn bội (Microhaplotypes):} Kết hợp các đoạn \textit{microhaplotype} đa alen để tăng khả năng tách các cặp lớp gần (\texttt{GBR--CEU}, \texttt{CHB--CHS}).
+\end{enumerate}
+
+\end{document}

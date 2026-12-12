@@ -1,0 +1,402 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+Chương này trình bày các kết quả thực nghiệm đánh giá hệ thống suy luận nguồn gốc địa sinh học (BGA) phân tầng hai tầng và khung giải trình \texttt{LinearSHAP} trên bộ dữ liệu tham chiếu 1000 Genomes Project Phase 3~\cite{1000genomes2015global}. Nội dung được tổ chức theo sáu phần: (i) thiết lập môi trường và giao thức kiểm định; (ii) đối chứng phân loại phẳng 26 lớp và việc tái sử dụng panel lục địa ở Tầng~2; (iii) kết quả tối ưu hóa Tầng~1; (iv) kết quả phân giải nội vùng Tầng~2; (v) đối chiếu mô hình cây (\texttt{TreeSHAP}) và mô hình tuyến tính (\texttt{LinearSHAP}); và (vi) đánh giá hiệu năng đầu-cuối 26 lớp cùng minh họa giải trình cục bộ.
+
+\section{Thiết lập thực nghiệm và giao thức đánh giá}
+\label{sec:exp_setup}
+
+\subsection{Môi trường triển khai và dữ liệu thực nghiệm}
+Toàn bộ quy trình xử lý dữ liệu và huấn luyện mô hình được triển khai bằng \texttt{Python 3.12}, công cụ \texttt{PLINK v1.90}~\cite{purcell2007plink} và các thư viện học máy \texttt{scikit-learn}~\cite{pedregosa2011scikit}, \texttt{XGBoost}, \texttt{LightGBM}, \texttt{CatBoost} cùng \texttt{SHAP}~\cite{lundberg2017unified}.
+
+Dữ liệu thực nghiệm gồm $N = 2.504$ mẫu thuộc $26$ phân quần thể trong $5$ siêu quần thể lục địa: \texttt{AFR} ($661$ mẫu, $7$ lớp), \texttt{AMR} ($347$ mẫu, $4$ lớp), \texttt{EAS} ($504$ mẫu, $5$ lớp), \texttt{EUR} ($503$ mẫu, $5$ lớp) và \texttt{SAS} ($489$ mẫu, $5$ lớp). Tập dữ liệu $2.504$ mẫu được dùng cho đánh giá Tầng~1 độc lập; khi ghép nối đầu-cuối giữa Tầng~1 và Tầng~2, tập mẫu đồng bộ qua bước kiểm soát chất lượng (QC) và cắt tỉa liên kết gen (LD pruning) gồm $N_{\text{aligned}} = 2.490$ mẫu ($652$ \texttt{AFR}, $347$ \texttt{AMR}, $504$ \texttt{EAS}, $503$ \texttt{EUR}, $484$ \texttt{SAS}).
+
+\subsection{Giao thức kiểm định và chỉ số đánh giá}
+Để chống rò rỉ đặc trưng (\textit{feature selection leakage}) trong không gian số chiều lớn ($p \gg n$)~\cite{cawley2010overfitting}, hệ thống sử dụng \textbf{Kiểm định chéo phân tầng lồng nhau 5-Fold} (\textit{5-Fold Stratified Nested CV}, \texttt{random\_state = 42}):
+\begin{itemize}[leftmargin=1.1cm]
+	\item Tại mỗi vòng lặp $f \in \{1, \dots, 5\}$, dữ liệu được chia thành $80\%$ huấn luyện ($\mathcal{D}_{\text{train}}^{(f)}$) và $20\%$ kiểm thử độc lập ($\mathcal{D}_{\text{test}}^{(f)}$) giữ nguyên tỷ lệ các lớp.
+	\item Toàn bộ quá trình tính $F_{ST}$~\cite{weir1984estimating}, xếp hạng biến thể (\texttt{L1\_Lasso}, \texttt{SVM-RFE}) và ước lượng tham số mô hình chỉ thực hiện trên $\mathcal{D}_{\text{train}}^{(f)}$; tập $\mathcal{D}_{\text{test}}^{(f)}$ hoàn toàn tách biệt.
+	\item Song song với Nested CV ngoài mẫu, bộ chỉ thị đồng thuận 5-Fold (\textit{Plan-B Stability Selection}~\cite{meinshausen2010stability}, tổng $9.550$~SNPs) được đánh giá trên tập kiểm thử Hold-out $20\%$ ($N_{\text{test}} = 498$).
+\end{itemize}
+
+Các chỉ số đánh giá chính gồm: \texttt{Accuracy}, \texttt{Macro-F1}, \texttt{Balanced Accuracy} (\texttt{Bal-Acc}), hệ số tương quan Matthews (\texttt{MCC}) và \texttt{Recall} trên từng lớp.
+
+\section{Đối chứng phân loại phẳng và tái sử dụng panel lục địa ở Tầng 2}
+\label{sec:exp_flat_baseline}
+
+Project tiến hành thực nghiệm đối chứng trên bốn bộ chỉ thị chuẩn: \texttt{5-AISNP} ($5$ SNPs), \texttt{Kidd-55} ($54$ SNPs)~\cite{kidd2014progress}, \texttt{Seldin-128} ($127$ SNPs)~\cite{kosoy2009ancestry} và \texttt{Combined-170} ($168$ SNPs)~\cite{pakstis2019population} cho cả hai bài toán phân loại $5$ siêu quần thể và phân loại phẳng $26$ lớp (Bảng~\ref{tab:flat_benchmark}).
+
+\begin{table}[htbp]
+	\centering
+	\caption{So sánh hiệu năng giữa bài toán phân loại $5$ siêu quần thể lục địa và bài toán phân loại phẳng $26$ phân quần thể trên các bộ chỉ thị chuẩn (Hold-out Test 20\% và 5-Fold CV trên $N=2.504$).}
+	\label{tab:flat_benchmark}
+	\footnotesize
+	\setlength{\tabcolsep}{3.5pt}
+	\resizebox{\textwidth}{!}{%
+	\begin{tabular}{llcccccc}
+		\toprule
+		\textbf{Bộ chỉ thị} & \textbf{Mô hình} & \textbf{Mục tiêu} & \textbf{Test Acc} & \textbf{Test F1} & \textbf{Test MCC} & \textbf{5-Fold CV Acc} & \textbf{CV Macro-F1} \\
+		\midrule
+		\multirow{2}{*}{\texttt{5-AISNP} (5)}
+		& Linear SVM & 5 lớp & 91,22\% & 88,57\% & 0,8902 & 90,06\% $\pm$ 0,64\% & 87,66\% \\
+		& Linear SVM & 26 lớp & 27,74\% & 20,03\% & 0,2553 & 27,52\% $\pm$ 1,12\% & 18,71\% \\
+		\midrule
+		\multirow{2}{*}{\texttt{Kidd-55} (54)}
+		& Logistic Reg. & 5 lớp & 98,00\% & 97,58\% & 0,9748 & 97,56\% $\pm$ 0,53\% & 97,04\% \\
+		& Random Forest & 26 lớp & 42,51\% & 39,98\% & 0,4021 & 40,77\% $\pm$ 1,01\% & 39,05\% \\
+		\midrule
+		\multirow{2}{*}{\texttt{Seldin-128} (127)}
+		& Logistic Reg. & 5 lớp & 97,60\% & 97,10\% & 0,9699 & 97,72\% $\pm$ 0,47\% & 97,26\% \\
+		& Linear SVM & 26 lớp & 38,32\% & 38,03\% & 0,3588 & 38,74\% $\pm$ 2,13\% & 39,05\% \\
+		\midrule
+		\multirow{4}{*}{\texttt{Combined-170} (168)}
+		& Logistic Reg. & 5 lớp & \textbf{99,00\%} & \textbf{98,80\%} & \textbf{0,9875} & \textbf{98,80\% $\pm$ 0,46\%} & \textbf{98,55\%} \\
+		& Random Forest & 26 lớp & 48,90\% & 46,60\% & 0,4688 & 44,77\% $\pm$ 1,73\% & 41,95\% \\
+		& Linear SVM & 26 lớp & 48,10\% & 47,65\% & 0,4604 & 44,53\% $\pm$ 2,72\% & 44,46\% \\
+		& Logistic Reg. & 26 lớp & 44,51\% & 43,98\% & 0,4228 & 44,17\% $\pm$ 1,62\% & 43,66\% \\
+		\bottomrule
+	\end{tabular}}
+\end{table}
+
+\begin{itemize}[leftmargin=1.1cm]
+	\item \textbf{Phân loại $5$ lớp vs. $26$ lớp phẳng:} Trên bài toán $5$ siêu quần thể, \texttt{Combined-170} đạt \textbf{98,80\% $\pm$ 0,46\%} (5-Fold CV) và \textbf{99,00\%} (Hold-out Test). Tuy nhiên, khi phân loại phẳng $26$ lớp, độ chính xác sụt giảm mạnh xuống còn \textbf{27,52\%} (\texttt{5-AISNP}) và cao nhất chỉ đạt \textbf{44,77\% $\pm$ 1,73\%} (\texttt{Combined-170}).
+	\item \textbf{Tái sử dụng \texttt{Combined-170} cho Tầng~2:} Khi dùng trực tiếp bộ $168$ SNPs này để phân loại các lớp con bên trong từng siêu quần thể (Bảng~\ref{tab:tier2_combined170_baseline}), độ chính xác trung bình chỉ đạt \textbf{50,73\%} (thấp nhất tại \texttt{SAS}: $41,50\%$ và \texttt{AFR}: $41,92\%$). Nguyên nhân là các đặc trưng phân tách tốt ở mức liên lục địa lại thiếu tính phân biệt giữa các lớp con trong cùng một vùng, đòi hỏi phải chọn lọc tập đặc trưng riêng cho Tầng~2.
+\end{itemize}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Hiệu năng đường cơ sở (5-Fold CV) khi tái sử dụng trực tiếp panel lục địa \texttt{Combined-170} cho phân loại tiểu quần thể nội vùng Tầng~2.}
+	\label{tab:tier2_combined170_baseline}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X l c c c c}
+		\toprule
+		\textbf{Siêu quần thể} & \textbf{Bộ phân loại tốt nhất} & \textbf{Lớp} & \textbf{5-Fold CV Acc} & \textbf{Macro-F1} & \textbf{Bal-Acc} \\
+		\midrule
+		\texttt{AFR} (Châu Phi) & Logistic Regression & 7 & 41,92\% $\pm$ 3,96\% & 41,55\% & 41,84\% \\
+		\texttt{AMR} (Châu Mỹ) & Logistic Regression & 4 & 67,14\% $\pm$ 4,94\% & 64,77\% & 65,13\% \\
+		\texttt{EAS} (Đông Á) & Logistic Regression & 5 & 47,80\% $\pm$ 6,05\% & 48,13\% & 47,81\% \\
+		\texttt{EUR} (Châu Âu) & Random Forest & 5 & 55,27\% $\pm$ 1,35\% & 53,52\% & 54,57\% \\
+		\texttt{SAS} (Nam Á) & Random Forest & 5 & 41,50\% $\pm$ 4,70\% & 39,09\% & 40,78\% \\
+		\midrule
+		\multicolumn{3}{l}{\textbf{Trung bình cộng trên 5 siêu quần thể (\texttt{Combined-170})}} & \textbf{50,73\%} & \textbf{49,41\%} & \textbf{50,03\%} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\section{Kết quả tối ưu hóa Tầng 1: Định tuyến siêu quần thể}
+\label{sec:exp_layer1}
+
+Tại Tầng~1, tập \texttt{Combined-170} ($168$ SNPs) được rút gọn dần theo kích thước $k_1 \in [5, 168]$ dưới giao thức 5-Fold Nested CV với bộ phân loại \texttt{LR\_C1.0} (Bảng~\ref{tab:layer1_nested_k}).
+
+\begin{table}[htbp]
+	\centering
+	\caption{Hiệu năng định tuyến siêu quần thể Tầng~1 theo số lượng chỉ thị $k_1$ dưới giao thức 5-Fold Nested CV ($N = 2.504$ cá thể, mô hình \texttt{LR\_C1.0}).}
+	\label{tab:layer1_nested_k}
+	\footnotesize
+	\setlength{\tabcolsep}{3.5pt}
+	\resizebox{\textwidth}{!}{%
+	\begin{tabular}{clcccccccc}
+		\toprule
+		$k_1$ & \textbf{Thuật toán FS} & \textbf{CV Acc} & \textbf{Macro-F1} & \textbf{Bal-Acc} & \textbf{AFR} & \textbf{AMR} & \textbf{EAS} & \textbf{EUR} & \textbf{SAS} \\
+		\midrule
+		5 & \texttt{Pairwise\_Fst} & 88,82\% $\pm$ 3,79\% & 86,29\% & 86,19\% & 98,79\% & 57,33\% & 97,82\% & 96,21\% & 80,80\% \\
+		10 & \texttt{SVM\_RFE} & 93,69\% $\pm$ 1,18\% & 92,38\% & 92,12\% & 98,94\% & 73,77\% & 99,41\% & 95,22\% & 93,25\% \\
+		15 & \texttt{L1\_Lasso} & 95,53\% $\pm$ 0,81\% & 94,62\% & 94,44\% & 98,49\% & 80,97\% & 99,60\% & 95,82\% & 97,34\% \\
+		20 & \texttt{L1\_Lasso} & 96,33\% $\pm$ 0,55\% & 95,64\% & 95,52\% & 98,64\% & 85,60\% & 99,80\% & 96,41\% & 97,14\% \\
+		30 & \texttt{L1\_Lasso} & 97,24\% $\pm$ 0,82\% & 96,72\% & 96,59\% & 99,09\% & 88,46\% & 100,00\% & 96,61\% & 98,77\% \\
+		40 & \texttt{L1\_Lasso} & 97,96\% $\pm$ 0,76\% & 97,56\% & 97,44\% & 99,24\% & 90,77\% & 100,00\% & 97,81\% & 99,38\% \\
+		\rowcolor{gray!12}
+		\textbf{50} & \texttt{L1\_Lasso} & \textbf{98,40\% $\pm$ 0,56\%} & \textbf{98,10\%} & \textbf{97,98\%} & \textbf{99,39\%} & \textbf{92,50\%} & \textbf{100,00\%} & \textbf{98,60\%} & \textbf{99,39\%} \\
+		75 & \texttt{L1\_Lasso} & 98,84\% $\pm$ 0,34\% & 98,62\% & 98,46\% & 99,55\% & 93,36\% & 100,00\% & 99,60\% & 99,80\% \\
+		100 & \texttt{SVM\_RFE} & 98,80\% $\pm$ 0,67\% & 98,57\% & 98,46\% & 99,39\% & 93,93\% & 100,00\% & 99,40\% & 99,59\% \\
+		125 & \texttt{L1\_Lasso} & 98,92\% $\pm$ 0,37\% & 98,70\% & 98,54\% & 99,55\% & 93,36\% & 100,00\% & 100,00\% & 99,80\% \\
+		150 & \texttt{Pairwise\_Fst} & 98,96\% $\pm$ 0,51\% & 98,74\% & 98,62\% & 99,55\% & 93,93\% & 100,00\% & 99,80\% & 99,80\% \\
+		168 & Toàn bộ panel & 98,80\% $\pm$ 0,46\% & 98,55\% & 98,38\% & 99,55\% & 92,78\% & 100,00\% & 99,80\% & 99,80\% \\
+		\bottomrule
+	\end{tabular}}
+\end{table}
+
+\begin{itemize}[leftmargin=1.1cm]
+	\item Tại ngưỡng $k_1 = 50$ với thuật toán chọn đặc trưng \texttt{L1\_Lasso}, mô hình đạt độ chính xác \textbf{98,40\% $\pm$ 0,56\%} ($\text{Macro-F1} = 98,10\%$), trong đó độ nhạy của lớp khó nhất là \texttt{AMR} đạt \textbf{92,50\%} và bốn lớp còn lại đều đạt từ \textbf{98,60\%} đến \textbf{100,00\%}.
+	\item Khi tăng tiếp từ $50$ lên $168$ đặc trưng, độ chính xác chỉ tăng thêm $0,40\%$ ($98,80\%$). Do đó, $k_1^* = 50$ được chọn làm điểm tối ưu, giúp giảm \textbf{70,2\%} số lượng đặc trưng đầu vào cho Tầng~1.
+\end{itemize}
+
+\section{Kết quả phân giải nội vùng Tầng 2 theo từng châu lục}
+\label{sec:exp_layer2}
+
+Tại Tầng~2, các biến thể sau bước cắt tỉa LD được chọn lọc độc lập trong từng siêu quần thể bằng \texttt{Pairwise\_Fst} có trọng số hoặc \texttt{SVM-RFE}, kết hợp bộ phân loại \texttt{LDA\_Shrinkage} hoặc \texttt{LR\_C1.0}. Bảng~\ref{tab:tier2_regional_nested} tổng hợp kết quả tại cấu hình hệ thống ($9.500$ SNPs Tầng~2) và ngưỡng đỉnh khi mở rộng số đặc trưng lên $2.000\text{--}5.000$.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Kết quả phân loại tiểu quần thể nội vùng Tầng~2 dưới giao thức 5-Fold Nested CV trên từng siêu quần thể.}
+	\label{tab:tier2_regional_nested}
+	\footnotesize
+	\setlength{\tabcolsep}{3.2pt}
+	\resizebox{\textwidth}{!}{%
+	\begin{tabular}{lcccccccl}
+		\toprule
+		\textbf{Vùng} & \textbf{Pool / $\gamma$} & \textbf{FS Method} & $k_2$ & \textbf{Mô hình} & \textbf{CV Acc} & \textbf{Macro-F1} & \textbf{Tăng vs C170} & \textbf{Ghi chú} \\
+		\midrule
+		\multirow{2}{*}{\texttt{AFR}}
+		& 25k / 1,5 & \texttt{Pairwise\_Fst} & \textbf{1.500} & \texttt{LDA\_Shrinkage} & \textbf{86,96\% $\pm$ 1,86\%} & \textbf{84,00\%} & \textbf{+45,04\%} & Hệ thống \\
+		& 25k / 1,5 & \texttt{L1\_Lasso} & 2.000 & \texttt{LDA\_Shrinkage} & 87,57\% $\pm$ 1,82\% & 83,90\% & +45,65\% & Đỉnh AFR \\
+		\midrule
+		\multirow{2}{*}{\texttt{AMR}}
+		& 12k / 0,0 & \texttt{SVM\_RFE} & \textbf{1.000} & \texttt{LR\_C1.0} & \textbf{93,67\% $\pm$ 2,31\%} & \textbf{93,38\%} & \textbf{+26,53\%} & Hệ thống \\
+		& 12k / 0,5 & \texttt{SVM\_RFE} & 5.000 & \texttt{LinearSVM} & 95,69\% $\pm$ 2,39\% & 95,64\% & +28,55\% & Đỉnh AMR \\
+		\midrule
+		\multirow{2}{*}{\texttt{EAS}}
+		& 20k / 1,2 & \texttt{Pairwise\_Fst} & \textbf{1.000} & \texttt{LDA\_Shrinkage} & \textbf{88,29\% $\pm$ 0,75\%} & \textbf{88,28\%} & \textbf{+40,49\%} & Hệ thống \\
+		& 20k / 1,2 & \texttt{Pairwise\_Fst} & 2.500 & \texttt{LDA\_Shrinkage} & 89,88\% $\pm$ 1,96\% & 90,01\% & +42,08\% & Đỉnh EAS \\
+		\midrule
+		\multirow{2}{*}{\texttt{EUR}}
+		& 15k / 1,5 & \texttt{Pairwise\_Fst} & \textbf{3.000} & \texttt{LDA\_Shrinkage} & \textbf{82,90\% $\pm$ 2,05\%} & \textbf{81,86\%} & \textbf{+27,63\%} & Hệ thống \\
+		& 12k / 1,5 & \texttt{L1\_Lasso} & 5.000 & \texttt{LR\_C0.1} & 84,49\% $\pm$ 1,61\% & 83,68\% & +29,22\% & Đỉnh EUR \\
+		\midrule
+		\multirow{2}{*}{\texttt{SAS}}
+		& 15k / 1,5 & \texttt{SVM\_RFE} & \textbf{3.000} & \texttt{LDA\_Shrinkage} & \textbf{84,71\% $\pm$ 5,59\%} & \textbf{85,03\%} & \textbf{+43,21\%} & Hệ thống \\
+		& 12k / 1,5 & \texttt{L1\_Lasso} & 5.000 & \texttt{LR\_C0.05} & 86,78\% $\pm$ 1,35\% & 87,10\% & +45,28\% & Đỉnh SAS \\
+		\midrule
+		\multicolumn{3}{l}{\textbf{Tổng / Trung bình cấu hình hệ thống}} & \textbf{9.500} & \textbf{Tuyến tính / LDA} & \textbf{87,31\%} & \textbf{86,51\%} & \textbf{+36,58\%} & \textbf{Tối ưu} \\
+		\bottomrule
+	\end{tabular}}
+\end{table}
+
+\begin{itemize}[leftmargin=1.1cm]
+	\item Tại cấu hình vận hành tổng cộng $9.500$~SNPs, độ chính xác trung bình trên $5$ khu vực đạt \textbf{87,31\%} ($\text{Macro-F1} = 86,51\%$), tăng \textbf{+36,58 điểm phần trăm} so với việc dùng lại \texttt{Combined-170} (mức tăng mạnh nhất đạt \textbf{+45,04\%} ở \texttt{AFR} và \textbf{+43,21\%} ở \texttt{SAS}).
+	\item Nhánh \texttt{AMR} đạt độ chính xác cao nhất (\textbf{93,67\%} với $1.000$~SNPs bằng \texttt{SVM-RFE} + \texttt{LR\_C1.0}), trong khi hai vùng có độ chồng lấn đặc trưng cao hơn là \texttt{EUR} và \texttt{SAS} đạt lần lượt \textbf{82,90\%} và \textbf{84,71\%} khi mở rộng lên $3.000$~SNPs với \texttt{LDA\_Shrinkage}.
+\end{itemize}
+
+\section{Đối chiếu mô hình cây (\texttt{TreeSHAP}) và mô hình tuyến tính (\texttt{LinearSHAP})}
+\label{sec:exp_treeshap_vs_linear}
+
+Để kiểm chứng cơ sở lựa chọn kiến trúc mô hình, project thực hiện đánh giá 5-Fold Nested CV trên cùng các tập đặc trưng ($50$~SNPs Tầng~1 và $9.500$~SNPs Tầng~2) giữa $9$ cấu hình mô hình cây tương thích \texttt{TreeSHAP} (\texttt{CatBoost}, \texttt{LightGBM}, \texttt{XGBoost}, \texttt{HistGradientBoosting}, \texttt{RandomForest}, \texttt{ExtraTrees}) và họ mô hình tuyến tính/biệt thức tương thích \texttt{LinearSHAP} (\texttt{LR\_C1.0}, \texttt{LDA\_Shrinkage}).
+
+\begin{table}[htb!]
+	\centering
+	\caption{Đối chiếu hiệu năng 5-Fold Nested CV giữa họ mô hình cây tốt nhất (\texttt{TreeSHAP}) và mô hình tuyến tính/biệt thức tốt nhất (\texttt{LinearSHAP}) trên bộ chỉ thị 9.550~SNPs.}
+	\label{tab:treeshap_vs_linear}
+	\footnotesize
+	\setlength{\tabcolsep}{3.5pt}
+	\resizebox{\textwidth}{!}{%
+	\begin{tabular}{lccccccc}
+		\toprule
+		\textbf{Tầng / Vùng} & $k$ & \textbf{Mô hình cây tốt nhất} & \textbf{Tree Acc} & \textbf{Tree F1} & \textbf{Mô hình tuyến tính} & \textbf{Linear Acc} & \textbf{Chênh lệch} \\
+		\midrule
+		\texttt{Layer1\_50} & 50 & \texttt{CatBoost\_d4} & 97,95\% & 97,53\% & \texttt{LR\_C1.0} & \textbf{98,27\%} & \textbf{+0,32\%} \\
+		\texttt{L2\_AFR\_1500} & 1.500 & \texttt{CatBoost\_d2} & 72,39\% & 69,90\% & \texttt{LDA\_Shrinkage} & \textbf{86,96\%} & \textbf{+14,57\%} \\
+		\texttt{L2\_AMR\_1000} & 1.000 & \texttt{CatBoost\_d4} & 78,10\% & 73,76\% & \texttt{LR\_C1.0} & \textbf{93,67\%} & \textbf{+15,57\%} \\
+		\texttt{L2\_EAS\_1000} & 1.000 & \texttt{ExtraTrees\_300} & 75,39\% & 75,12\% & \texttt{LDA\_Shrinkage} & \textbf{88,29\%} & \textbf{+12,90\%} \\
+		\texttt{L2\_EUR\_3000} & 3.000 & \texttt{ExtraTrees\_300} & 68,39\% & 66,49\% & \texttt{LDA\_Shrinkage} & \textbf{82,90\%} & \textbf{+14,51\%} \\
+		\texttt{L2\_SAS\_3000} & 3.000 & \texttt{XGBoost\_d2} & 68,39\% & 68,63\% & \texttt{LDA\_Shrinkage} & \textbf{84,71\%} & \textbf{+16,32\%} \\
+		\bottomrule
+	\end{tabular}}
+\end{table}
+
+% Đưa phần nhận xét xen vào giữa để lấp đầy trang
+Số liệu trong Bảng~\ref{tab:treeshap_vs_linear} và Hình~\ref{fig:treeshap_vs_linear} cho thấy sự phân hóa rõ rệt giữa hai họ thuật toán theo quy mô số chiều:
+\begin{itemize}[leftmargin=1.1cm]
+	\item Tại Tầng~1 ($k_1 = 50$), các mô hình cây như \texttt{CatBoost\_d4} ($97,95\%$) bám sát \texttt{LR\_C1.0} ($98,27\%$, chênh lệch chỉ $0,32\%$).
+	\item Tại Tầng~2 ($k_2 \in [1.000, 3.000]$), toàn bộ các mô hình cây giảm từ \textbf{12,90 đến 16,32 điểm phần trăm} so với \texttt{LDA\_Shrinkage} và \texttt{LR\_C1.0} do cơ chế chia nhánh theo từng trục tọa độ làm phân mảnh không gian mẫu khi $p > n$, trong khi mô hình tuyến tính tổng hợp đồng thời tín hiệu cộng gộp trên hàng nghìn biến thể.
+\end{itemize}
+
+\begin{figure}[htb!]
+	\centering
+	\includegraphics[width=0.88\textwidth]{nested_treeshap_vs_linear_comparison.png}
+	\caption{So sánh trực quan độ chính xác 5-Fold Nested CV của các họ thuật toán cây (\texttt{TreeSHAP}) và thuật toán tuyến tính/biệt thức (\texttt{LinearSHAP}) qua Tầng~1 và 5 khu vực Tầng~2.}
+	\label{fig:treeshap_vs_linear}
+\end{figure}
+%\begin{itemize}[leftmargin=1.1cm]
+%	\item Ở Tầng~1 ($k_1 = 50$), mô hình cây tốt nhất (\texttt{CatBoost\_d4}: $97,95\%$) đạt hiệu năng gần tương đương \texttt{LR\_C1.0} ($98,27\%$, chênh lệch $0,32\%$).
+%	\item Tuy nhiên, ở Tầng~2 ($1.000\text{--}3.000$ đặc trưng nhưng cỡ mẫu mỗi vùng chỉ $347\text{--}652$), tất cả các mô hình cây đều kém hơn mô hình tuyến tính/LDA từ \textbf{12,90\% đến 16,32\%}. Về mặt thuật toán, cây quyết định chia cắt không gian theo từng ngưỡng trục tọa độ đơn lẻ nên dễ bị phân mảnh trong không gian $p \gg n$ khi tín hiệu phân loại phân bố cộng gộp trên hàng nghìn biến thể, trong khi \texttt{LDA\_Shrinkage} và \texttt{Logistic Regression} tổng hợp đồng thời toàn bộ véc-tơ đặc trưng và hỗ trợ giải trình \texttt{LinearSHAP} chính xác.
+%\end{itemize}
+
+\section{Đánh giá hiệu năng hệ thống đầu-cuối 26 lớp}
+\label{sec:exp_e2e}
+
+Bảng~\ref{tab:e2e_summary} tổng hợp kết quả ghép nối hoàn chỉnh hai tầng ($9.550$~SNPs) trên $26$ phân quần thể dưới cả hai chế độ kiểm định: 5-Fold Nested CV không rò rỉ ($N = 2.490$) và bộ chỉ thị đồng thuận Plan-B trên tập kiểm thử Hold-out ($N_{\text{test}} = 498$). Bảng~\ref{tab:e2e_per_pop} trình bày chỉ số chi tiết của từng lớp.
+
+\begin{table}[htb!]
+	\centering
+	\caption{Tổng hợp hiệu năng đầu-cuối 26 phân quần thể (End-to-End 26-Class) của kiến trúc phân tầng 9.550~SNPs dưới hai chế độ đánh giá.}
+	\label{tab:e2e_summary}
+	\footnotesize
+	\setlength{\tabcolsep}{3.5pt}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X c c c c}
+		\toprule
+		\textbf{Chế độ kiểm định} & \textbf{Giai đoạn / Phạm vi} & \textbf{SNPs} & \textbf{Accuracy} & \textbf{Macro-F1} & \textbf{Bal-Acc} \\
+		\midrule
+		\multirow{2}{2.5cm}{\textbf{5-Fold Nested CV}\\($N = 2.490$)}
+		& Định tuyến Tầng~1 (5 siêu quần thể) & 50 & 97,63\% $\pm$ 0,87\% & 97,18\% $\pm$ 1,03\% & 97,13\% \\
+		& \textbf{Đầu-cuối 26 phân quần thể} & \textbf{9.550} & \textbf{82,69\% $\pm$ 1,35\%} & \textbf{82,55\% $\pm$ 1,45\%} & \textbf{81,51\%} \\
+		\midrule
+		\multirow{7}{2.5cm}{\textbf{Plan-B Hold-out}\\($N_{\text{test}} = 498$)}
+		& Định tuyến Tầng~1 (5 siêu quần thể) & 50 & 98,39\% & 98,12\% & 98,18\% \\
+		& Tầng~2 Nội vùng \texttt{AFR} ($N=131$) & 1.500 & 97,71\% & 97,29\% & 97,20\% \\
+		& Tầng~2 Nội vùng \texttt{AMR} ($N=70$) & 1.000 & 100,00\% & 100,00\% & 100,00\% \\
+		& Tầng~2 Nội vùng \texttt{EAS} ($N=101$) & 1.000 & 100,00\% & 100,00\% & 100,00\% \\
+		& Tầng~2 Nội vùng \texttt{EUR} ($N=100$) & 3.000 & 100,00\% & 100,00\% & 100,00\% \\
+		& Tầng~2 Nội vùng \texttt{SAS} ($N=96$) & 3.000 & 100,00\% & 100,00\% & 100,00\% \\
+		& \textbf{Đầu-cuối 26 phân quần thể} & \textbf{9.550} & \textbf{97,79\%} & \textbf{98,39\%} & \textbf{97,60\%} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\begin{itemize}[leftmargin=1.1cm]
+	\item \textbf{Hiệu năng tổng thể:} Dưới giao thức 5-Fold Nested CV ngoài mẫu, hệ thống đạt \textbf{82,69\% $\pm$ 1,35\%} ($\text{Macro-F1} = 82,55\%$), cao gấp \textbf{1,85 lần} so với phân loại phẳng ($44,77\%$). Với bộ chỉ thị đồng thuận Plan-B cố định trên tập Hold-out, độ chính xác đạt \textbf{97,79\%} ($\text{Macro-F1} = 98,39\%$).
+	\item \textbf{Phân bố lỗi theo lớp:} Có $13/26$ lớp đạt $\text{F1} > 88\%$ (như \texttt{LWK}: $100,00\%$, \texttt{JPT}: $99,52\%$, \texttt{FIN}: $98,98\%$, \texttt{KHV}: $88,44\%$). Phần lớn sai số tập trung ở các cặp lớp có độ chồng lấn đặc trưng tự nhiên cao như \texttt{ASW}--\texttt{ACB}--\texttt{YRI} trong \texttt{AFR}, \texttt{GBR}--\texttt{CEU} trong \texttt{EUR}, và \texttt{CHB}--\texttt{CHS} trong \texttt{EAS}.
+\end{itemize}
+
+\begin{table}[htb!]
+	\centering
+	\caption{Hiệu năng chi tiết theo từng phân quần thể trong đánh giá đầu-cuối 26 lớp (5-Fold Nested CV không rò rỉ, $N = 2.490$).}
+	\label{tab:e2e_per_pop}
+	\footnotesize
+	\setlength{\tabcolsep}{3pt}
+	\resizebox{\textwidth}{!}{%
+	\begin{tabular}{llccccc|llccccc}
+		\toprule
+		\textbf{Vùng} & \textbf{Quần thể} & \textbf{Mẫu} & \textbf{L1 Acc} & \textbf{Recall} & \textbf{Prec.} & \textbf{F1} & \textbf{Vùng} & \textbf{Quần thể} & \textbf{Mẫu} & \textbf{L1 Acc} & \textbf{Recall} & \textbf{Prec.} & \textbf{F1} \\
+		\midrule
+		\texttt{AFR} & \texttt{ACB} & 95 & 97,89\% & 70,53\% & 67,68\% & 69,07\% & \texttt{EAS} & \texttt{CHS} & 105 & 100,00\% & 83,81\% & 69,84\% & 76,19\% \\
+		\texttt{AFR} & \texttt{ASW} & 55 & 92,73\% & 30,91\% & 80,95\% & 44,74\% & \texttt{EAS} & \texttt{JPT} & 104 & 100,00\% & 99,04\% & 100,00\% & \textbf{99,52\%} \\
+		\texttt{AFR} & \texttt{ESN} & 99 & 100,00\% & 77,78\% & 81,91\% & 79,79\% & \texttt{EAS} & \texttt{KHV} & 99 & 100,00\% & 88,89\% & 88,00\% & 88,44\% \\
+		\texttt{AFR} & \texttt{GWD} & 113 & 100,00\% & 100,00\% & 94,96\% & \textbf{97,41\%} & \texttt{EUR} & \texttt{CEU} & 99 & 100,00\% & 71,72\% & 61,21\% & 66,05\% \\
+		\texttt{AFR} & \texttt{LWK} & 97 & 100,00\% & 100,00\% & 100,00\% & \textbf{100,00\%} & \texttt{EUR} & \texttt{FIN} & 99 & 97,98\% & 97,98\% & 100,00\% & \textbf{98,98\%} \\
+		\texttt{AFR} & \texttt{MSL} & 85 & 100,00\% & 89,41\% & 100,00\% & \textbf{94,41\%} & \texttt{EUR} & \texttt{GBR} & 91 & 98,90\% & 50,55\% & 64,79\% & 56,79\% \\
+		\texttt{AFR} & \texttt{YRI} & 108 & 100,00\% & 89,81\% & 69,29\% & 78,23\% & \texttt{EUR} & \texttt{IBS} & 107 & 92,52\% & 87,85\% & 92,16\% & 89,95\% \\
+		\texttt{AMR} & \texttt{CLM} & 94 & 91,49\% & 80,85\% & 86,36\% & 83,52\% & \texttt{EUR} & \texttt{TSI} & 107 & 98,13\% & 92,52\% & 95,19\% & \textbf{93,84\%} \\
+		\texttt{AMR} & \texttt{MXL} & 64 & 96,88\% & 67,19\% & 97,73\% & 79,63\% & \texttt{SAS} & \texttt{BEB} & 86 & 100,00\% & 93,02\% & 95,24\% & \textbf{94,12\%} \\
+		\texttt{AMR} & \texttt{PEL} & 85 & 98,82\% & 97,65\% & 95,40\% & \textbf{96,51\%} & \texttt{SAS} & \texttt{GIH} & 101 & 95,05\% & 75,25\% & 95,00\% & 83,98\% \\
+		\texttt{AMR} & \texttt{PUR} & 104 & 79,81\% & 79,81\% & 86,46\% & 83,00\% & \texttt{SAS} & \texttt{ITU} & 102 & 100,00\% & 79,41\% & 72,32\% & 75,70\% \\
+		\texttt{EAS} & \texttt{CDX} & 93 & 100,00\% & 87,10\% & 89,01\% & 88,04\% & \texttt{SAS} & \texttt{PJL} & 96 & 97,92\% & 90,62\% & 86,14\% & 88,32\% \\
+		\texttt{EAS} & \texttt{CHB} & 103 & 100,00\% & 65,05\% & 79,76\% & 71,66\% & \texttt{SAS} & \texttt{STU} & 99 & 98,99\% & 72,73\% & 72,73\% & 72,73\% \\
+		\bottomrule
+	\end{tabular}}
+\end{table}
+
+
+\section{Phân tích giải trình \texttt{LinearSHAP} hai tầng}
+\label{sec:exp_xai}
+
+Khung giải trình \texttt{LinearSHAP} trên toàn bộ tập nền huấn luyện (\textit{Full-Background Independent Masker}) cung cấp đóng góp log-odds $\phi_j$ của từng biến thể ở cả mức toàn cục (biểu đồ Beeswarm, Hình~\ref{fig:xai_beeswarm}) lẫn mức cục bộ trên từng cá thể kiểm thử (Bảng~\ref{tab:xai_case_studies}, Hình~\ref{fig:waterfall_khv} và Hình~\ref{fig:waterfall_esn}).
+
+\begin{figure}[htb!]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{nested_plan_b_final/layer1_beeswarm_EAS.png}
+		\caption{Tầng~1: Siêu quần thể Đông Á (\texttt{EAS})}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{nested_plan_b_final/layer1_beeswarm_AFR.png}
+		\caption{Tầng~1: Siêu quần thể châu Phi (\texttt{AFR})}
+	\end{subfigure}
+	\vspace{0.3cm}
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{nested_plan_b_final/layer2_beeswarm_EAS_KHV.png}
+		\caption{Tầng~2: Phân quần thể \texttt{KHV}}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{nested_plan_b_final/layer2_beeswarm_AFR_ESN.png}
+		\caption{Tầng~2: Phân quần thể \texttt{ESN}}
+	\end{subfigure}
+	\caption{Biểu đồ giải trình toàn cục \texttt{LinearSHAP} (Beeswarm) tại Tầng~1 và Tầng~2. Màu sắc biểu diễn giá trị đầu vào ($0, 1, 2$) và trục hoành thể hiện giá trị đóng góp SHAP $\phi_j$.}
+	\label{fig:xai_beeswarm}
+\end{figure}
+
+\begin{table}[htb!]
+	\centering
+	\caption{Tổng hợp kết quả suy luận và Top-3 đặc trưng SNP đóng góp Shapley lớn nhất ở hai tầng trên 6 mẫu kiểm thử đại diện.}
+	\label{tab:xai_case_studies}
+	\footnotesize
+	\setlength{\tabcolsep}{3.5pt}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabularx}{\textwidth}{l l c >{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}X}
+		\toprule
+		\textbf{Mẫu} & \textbf{Nhãn} & \textbf{T1 Tin cậy} & \textbf{Top-3 SNP Tầng 1 ($\phi_j$)} & \textbf{T2 (Tin cậy)} & \textbf{Top-3 SNP Tầng 2 ($\phi_j$)} \\
+		\midrule
+		\texttt{HG02137} & \texttt{EAS/KHV} & 100,00\% &
+		\texttt{rs1229984} (+1,855)\newline \texttt{rs1800414} (+1,506)\newline \texttt{rs1876482} (+0,938) &
+		\texttt{KHV}\newline (100,00\%) &
+		\texttt{rs56017929} (+4,800)\newline \texttt{rs7786314} (+4,107)\newline \texttt{rs12970289} (+3,839) \\
+		\midrule
+		\texttt{HG03280} & \texttt{AFR/ESN} & 99,99\% &
+		\texttt{rs2814778} (+1,510)\newline \texttt{rs7326934} (+1,400)\newline \texttt{rs3823159} (+1,327) &
+		\texttt{ESN}\newline (100,00\%) &
+		\texttt{rs886266} (+5,333)\newline \texttt{rs6668833} (+3,282)\newline \texttt{rs2050190} (+3,045) \\
+		\midrule
+		\texttt{NA18511} & \texttt{AFR/YRI} & 99,99\% &
+		\texttt{rs2814778} (+1,510)\newline \texttt{rs3823159} (+1,327)\newline \texttt{rs10497191} (+1,201) &
+		\texttt{YRI}\newline (100,00\%) &
+		\texttt{rs464028} (+3,611)\newline \texttt{rs11901692} (+3,048)\newline \texttt{rs7156146} (+2,946) \\
+		\midrule
+		\texttt{HG00129} & \texttt{EUR/GBR} & 98,73\% &
+		\texttt{rs16891982} (+2,396)\newline \texttt{rs1426654} (+1,510)\newline \texttt{rs9522149} (+1,384) &
+		\texttt{GBR}\newline (100,00\%) &
+		\texttt{rs79801821} (+3,619)\newline \texttt{rs72941591} (+3,402)\newline \texttt{rs629807} (+3,282) \\
+		\midrule
+		\texttt{HG01970} & \texttt{AMR/PEL} & 99,86\% &
+		\texttt{rs3827760} (+1,643)\newline \texttt{rs1569175} (+1,481)\newline \texttt{rs174570} (+1,301) &
+		\texttt{PEL}\newline (98,44\%) &
+		\texttt{rs1486751} (+0,060)\newline \texttt{rs7843737} (+0,057)\newline \texttt{rs2288041} (+0,057) \\
+		\midrule
+		\texttt{NA20862} & \texttt{SAS/GIH} & 83,84\% &
+		\texttt{rs1040404} (+0,633)\newline \texttt{rs3827760} (+0,442)\newline \texttt{rs2814778} (+0,417) &
+		\texttt{GIH}\newline (100,00\%) &
+		\texttt{rs13001192} (+8,095)\newline \texttt{rs12889516} (+3,897)\newline \texttt{rs1030350} (+3,091) \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+
+
+\begin{figure}[htb!]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{nested_plan_b_final/waterfall_HG02137_KHV_layer1.png}
+		\caption{Tầng~1: Định tuyến \texttt{EAS} ($P_1 = 100,00\%$)}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{nested_plan_b_final/waterfall_HG02137_KHV_layer2.png}
+		\caption{Tầng~2: Phân giải \texttt{KHV} ($P_2 = 100,00\%$)}
+	\end{subfigure}
+	\caption{Biểu đồ thác nước (Waterfall) \texttt{LinearSHAP} hai tầng cho mẫu kiểm thử \texttt{HG02137} (\texttt{EAS} $\to$ \texttt{KHV}).}
+	\label{fig:waterfall_khv}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.1cm]
+	\item \textbf{Phân tách rõ rệt tập đặc trưng giữa hai tầng:} Tại Tầng~1, mô hình dựa vào nhóm đặc trưng liên lục địa chủ chốt (như \texttt{rs2814778} cho \texttt{AFR}, \texttt{rs3827760} và \texttt{rs1229984} cho \texttt{EAS}, \texttt{rs16891982} cho \texttt{EUR}) để định tuyến siêu quần thể. Khi chuyển sang Tầng~2, các đặc trưng mới trong bộ $9.500$~SNPs chuyên biệt tiếp tục đóng góp điểm số lớn để phân tách hai mẫu cùng vùng nhưng khác lớp con (như \texttt{HG03280} thuộc \texttt{ESN} và \texttt{NA18511} thuộc \texttt{YRI} đều đạt xác suất $100,00\%$).
+	\item \textbf{Củng cố độ tin cậy qua cơ chế phân tầng:} Với mẫu \texttt{NA20862} (\texttt{SAS/GIH}), xác suất định tuyến ở Tầng~1 đạt $83,84\%$, nhưng sau khi được chuyển vào bộ phân loại chuyên biệt của vùng \texttt{SAS} ở Tầng~2, tổng đóng góp từ các đặc trưng nội vùng nâng độ tin cậy dự đoán lớp \texttt{GIH} lên mức \textbf{100,00\%}.
+\end{itemize}
+
+\begin{figure}[htb!]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{nested_plan_b_final/waterfall_HG03280_ESN_layer1.png}
+		\caption{Tầng~1: Định tuyến \texttt{AFR} ($P_1 = 99,99\%$)}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{nested_plan_b_final/waterfall_HG03280_ESN_layer2.png}
+		\caption{Tầng~2: Phân giải \texttt{ESN} ($P_2 = 100,00\%$)}
+	\end{subfigure}
+	\caption{Biểu đồ thác nước (Waterfall) \texttt{LinearSHAP} hai tầng cho mẫu kiểm thử \texttt{HG03280} (\texttt{AFR} $\to$ \texttt{ESN}).}
+	\label{fig:waterfall_esn}
+\end{figure}
+
+
+
+\end{document}
